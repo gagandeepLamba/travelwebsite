@@ -1,10 +1,29 @@
 import type { TourPackage } from "@/lib/types";
+import { getThemeForSlug } from "@/lib/data/theme-registry";
+import { goldenTrianglePackages } from "@/lib/data/packages/golden-triangle";
+import { rajasthanPackages } from "@/lib/data/packages/rajasthan";
+import { charDhamPackages } from "@/lib/data/packages/char-dham";
+import { doDhamPackages } from "@/lib/data/packages/do-dham";
+import { ayodhyaRamayanaPackages } from "@/lib/data/packages/ayodhya-ramayana";
+import { kashmirPackages } from "@/lib/data/packages/kashmir";
+import { sikkimPackages } from "@/lib/data/packages/sikkim";
+import { goaPackages } from "@/lib/data/packages/goa";
+import { keralaPackages } from "@/lib/data/packages/kerala";
+import { tamilNaduPackages } from "@/lib/data/packages/tamil-nadu";
+import { jyotirlingaPackages } from "@/lib/data/packages/jyotirlinga";
+import { lehLadakhPackages } from "@/lib/data/packages/leh-ladakh";
+import { buddhistCircuitPackages } from "@/lib/data/packages/buddhist-circuit";
+import { himachalPackages } from "@/lib/data/packages/himachal";
+import { nepalPackages } from "@/lib/data/packages/nepal";
+import { uttarakhandPackages } from "@/lib/data/packages/uttarakhand";
+import { yogaPackages } from "@/lib/data/packages/yoga";
+import { andamanLakshadweepPackages } from "@/lib/data/packages/andaman-lakshadweep";
 
 function img(id: string, alt: string, w = 1600) {
   return { url: `https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`, alt };
 }
 
-export const tourPackages: TourPackage[] = [
+const coreTourPackages: TourPackage[] = [
   {
     slug: "golden-triangle-tour",
     title: "Golden Triangle Tour",
@@ -627,6 +646,28 @@ export const tourPackages: TourPackage[] = [
   },
 ];
 
+export const tourPackages: TourPackage[] = [
+  ...coreTourPackages,
+  ...goldenTrianglePackages,
+  ...rajasthanPackages,
+  ...charDhamPackages,
+  ...doDhamPackages,
+  ...ayodhyaRamayanaPackages,
+  ...kashmirPackages,
+  ...sikkimPackages,
+  ...goaPackages,
+  ...keralaPackages,
+  ...tamilNaduPackages,
+  ...jyotirlingaPackages,
+  ...lehLadakhPackages,
+  ...buddhistCircuitPackages,
+  ...himachalPackages,
+  ...nepalPackages,
+  ...uttarakhandPackages,
+  ...yogaPackages,
+  ...andamanLakshadweepPackages,
+];
+
 export function getPackageBySlug(slug: string) {
   return tourPackages.find((p) => p.slug === slug);
 }
@@ -641,7 +682,17 @@ export function getFeaturedPackages() {
 }
 
 export function getRelatedPackages(pkg: TourPackage, limit = 3) {
-  return tourPackages
-    .filter((p) => p.slug !== pkg.slug && p.category === pkg.category)
-    .slice(0, limit);
+  const pool = tourPackages.filter((p) => p.slug !== pkg.slug);
+  const theme = getThemeForSlug(pkg.slug);
+
+  if (theme) {
+    const sameTheme = pool.filter((p) => theme.slugs.includes(p.slug));
+    if (sameTheme.length >= limit) return sameTheme.slice(0, limit);
+    const sameCategory = pool.filter(
+      (p) => p.category === pkg.category && !theme.slugs.includes(p.slug)
+    );
+    return [...sameTheme, ...sameCategory].slice(0, limit);
+  }
+
+  return pool.filter((p) => p.category === pkg.category).slice(0, limit);
 }

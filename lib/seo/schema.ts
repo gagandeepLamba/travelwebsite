@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/constants/site";
+import { getPackageHref } from "@/lib/data/theme-registry";
 import type { FaqItem, TourPackage } from "@/lib/types";
 
 export function organizationSchema() {
@@ -38,7 +39,7 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
   };
 }
 
-export function faqSchema(items: FaqItem[]) {
+export function faqSchema(items: Pick<FaqItem, "question" | "answer">[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -71,13 +72,12 @@ export function touristTripSchema(pkg: TourPackage) {
       price: pkg.price.amount,
       priceCurrency: pkg.price.currency,
       availability: "https://schema.org/InStock",
-      url: `${siteConfig.url}/packages/${pkg.slug}`,
+      url: `${siteConfig.url}${getPackageHref(pkg.slug)}`,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: pkg.rating,
-      reviewCount: pkg.reviewCount,
-    },
+    // No aggregateRating here deliberately: the star ratings shown in the UI
+    // are placeholder content, not genuine user-submitted reviews. Emitting
+    // them as AggregateRating structured data would violate Google's review
+    // markup policy — replace this once real review data exists.
   };
 }
 

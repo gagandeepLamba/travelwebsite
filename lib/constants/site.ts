@@ -146,6 +146,28 @@ export const packageCategories = [
 
 export type PackageCategorySlug = (typeof packageCategories)[number]["slug"];
 
+// Dedicated tab/hub pages for individual destination circuits, appended here
+// as each one is built out (see lib/data/packages/*.ts).
+export const themeTours = [
+  { label: "Golden Triangle Tour", href: "/golden-triangle-tour" },
+  { label: "Rajasthan Tour Packages", href: "/rajasthan-tour-packages" },
+  { label: "Char Dham Yatra", href: "/char-dham-yatra" },
+  { label: "Do Dham Yatra", href: "/do-dham-yatra" },
+  { label: "Kashmir Tour Packages", href: "/kashmir-tour-packages" },
+  { label: "Sikkim Tour Packages", href: "/sikkim-tour-packages" },
+  { label: "Goa Tour Packages", href: "/goa-tour-packages" },
+  { label: "Kerala Tour Packages", href: "/kerala-tour-packages" },
+  { label: "Tamil Nadu Tour Packages", href: "/tamil-nadu-tour-packages" },
+  { label: "Jyotirlinga Yatra", href: "/jyotirlinga-yatra" },
+  { label: "Leh Ladakh Tour Packages", href: "/leh-ladakh-tour-packages" },
+  { label: "Buddhist Circuit Tour", href: "/buddhist-circuit-tour" },
+  { label: "Himachal Tour Packages", href: "/himachal-tour-packages" },
+  { label: "Nepal Tour Packages", href: "/nepal-tour-packages" },
+  { label: "Uttarakhand Tour Packages", href: "/uttarakhand-tour-packages" },
+  { label: "Yoga Retreat Packages", href: "/yoga-retreat-packages" },
+  { label: "Andaman & Lakshadweep", href: "/andaman-lakshadweep-packages" },
+] as const;
+
 export const footerLinks = {
   corporate: [
     { label: "About Us", href: "/about" },

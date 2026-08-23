@@ -51,12 +51,17 @@ export function Footer() {
       <Container className="py-14">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="flex size-9 items-center justify-center rounded-full bg-primary font-heading text-base font-semibold text-primary-foreground">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 font-heading text-base font-semibold tracking-tight text-primary-foreground ring-1 ring-primary/15">
                 PT
               </span>
-              <span className="font-heading text-lg font-semibold text-foreground">
-                {siteConfig.shortName}
+              <span className="flex flex-col leading-none">
+                <span className="font-heading text-lg font-semibold tracking-tight text-foreground">
+                  {siteConfig.shortName}
+                </span>
+                <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Pvt. Ltd.
+                </span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">

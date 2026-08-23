@@ -94,7 +94,7 @@ export function Hero() {
       </Carousel>
 
       <div className="relative flex h-[86dvh] min-h-[34rem] flex-col justify-end sm:h-[92dvh]">
-        <Container className="pb-28 sm:pb-32">
+        <Container className="pb-6 sm:pb-8">
           <motion.p
             key={`eyebrow-${current}`}
             initial={{ opacity: 0, y: 12 }}
@@ -126,7 +126,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.25 }}
-            className="mt-7 flex flex-wrap items-center gap-3"
+            className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7"
           >
             <Button
               size="lg"
@@ -147,7 +147,7 @@ export function Hero() {
             </Button>
           </motion.div>
 
-          <div className="mt-2 flex gap-1.5 pt-8">
+          <div className="mt-2 flex gap-1.5 pt-4 sm:pt-8">
             {slides.map((slide, i) => (
               <button
                 key={slide.image}
@@ -160,13 +160,9 @@ export function Hero() {
             ))}
           </div>
         </Container>
-      </div>
 
-      <div className="relative z-10">
-        <Container>
-          <div className="pb-6 sm:-mt-14 sm:pb-0">
-            <QuickSearch />
-          </div>
+        <Container className="relative z-10 pb-10 sm:pb-14">
+          <QuickSearch />
         </Container>
       </div>
     </section>

@@ -5,6 +5,8 @@ import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 import { testimonials } from "@/lib/data/testimonials";
 import { siteConfig } from "@/lib/constants/site";
 
@@ -17,6 +19,12 @@ export const metadata: Metadata = {
 export default function TestimonialsPage() {
   return (
     <div className="pb-16">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: siteConfig.url },
+          { name: "Testimonials", url: `${siteConfig.url}/testimonials` },
+        ])}
+      />
       <PageBanner
         eyebrow="Traveller stories"
         title="Loved by thousands of travellers"

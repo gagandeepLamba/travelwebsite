@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Container } from "@/components/layout/container";
+import { PageBanner } from "@/components/layout/page-banner";
+import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
+import { ThemeOverview } from "@/components/packages/theme-overview";
+import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schema";
+import { getPackageBySlug } from "@/lib/data/packages";
+import { goldenTriangleSlugs } from "@/lib/data/packages/golden-triangle";
+import { themeContent } from "@/lib/data/theme-content";
+import { siteConfig } from "@/lib/constants/site";
+
+export const metadata: Metadata = {
+  title: "Golden Triangle Tour Packages",
+  description:
+    "Compare every Golden Triangle tour package — from a quick 3N/4D Delhi-Agra-Jaipur run to the 10N/11D grand circuit with Udaipur, Jodhpur and Jaisalmer.",
+  alternates: { canonical: "/golden-triangle-tour" },
+};
+
+export default function GoldenTriangleTourPage() {
+  const packages = goldenTriangleSlugs
+    .map((slug) => getPackageBySlug(slug))
+    .filter((pkg) => pkg !== undefined);
+
+  return (
+    <div className="pb-16">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: siteConfig.url },
+          { name: "Golden Triangle Tour", url: `${siteConfig.url}/golden-triangle-tour` },
+        ])}
+      />
+      <PageBanner
+        eyebrow="India's classic circuit"
+        title="Golden Triangle Tour Packages"
+        description="Delhi, Agra and Jaipur, in as many days as you have — pick a duration below to see the full itinerary, or add on Ranthambore, Udaipur, Pushkar and more."
+        image="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1920&q=80&auto=format&fit=crop"
+        imageAlt="The Taj Mahal at sunrise, Agra"
+      />
+      <Container className="pt-12 sm:pt-16">
+        <ThemeTourTabs packages={packages} />
+        <ThemeOverview {...themeContent["golden-triangle-tour"]} />
+      </Container>
+      <div className="mt-16">
+        <CtaBanner />
+      </div>
+    </div>
+  );
+}

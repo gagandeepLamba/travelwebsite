@@ -5,8 +5,10 @@ import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { Button } from "@/components/ui/button";
 import { Reveal, StaggerGroup } from "@/components/motion/reveal";
+import { ThemeOverview } from "@/components/packages/theme-overview";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
+import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
@@ -104,6 +106,8 @@ export default function FlightBookingPage() {
             </div>
           </div>
         </Reveal>
+
+        <ThemeOverview {...themeContent["flight-booking"]} />
       </Container>
     </div>
   );

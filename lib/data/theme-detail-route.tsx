@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PackageDetail } from "@/components/packages/package-detail";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, touristTripSchema } from "@/lib/seo/schema";
+import { getPackageBySlug, getRelatedPackages } from "@/lib/data/packages";
+import { getThemeForSlug } from "@/lib/data/theme-registry";
+import { siteConfig } from "@/lib/constants/site";
+
+interface ThemeDetailRouteConfig {
+  themePath: string;
+  themeLabel: string;
+  slugs: readonly string[];
+}
+
+// Some slugs are listed by more than one theme (e.g. Do Dham reuses two Char
+// Dham packages). Only the theme that actually owns a slug (per the
+// registry) gets a page for it here — every link in the app is generated
+// via getPackageHref() so it already points at the owning theme's URL.
+// A request for a slug this theme doesn't own is a dead link, not a
+// redirect target, so it 404s.
+export function createThemeDetailRoute({ themePath, themeLabel, slugs }: ThemeDetailRouteConfig) {
+  const ownSlugs = slugs.filter((slug) => getThemeForSlug(slug)?.path === themePath);
+  const ownSlugSet = new Set(ownSlugs);
+
+  function generateStaticParams() {
+    return ownSlugs.map((slug) => ({ slug }));
+  }
+
+  async function generateMetadata({
+    params,
+  }: {
+    params: Promise<{ slug: string }>;
+  }): Promise<Metadata> {
+    const { slug } = await params;
+    if (!ownSlugSet.has(slug)) return {};
+
+    const pkg = getPackageBySlug(slug);
+    if (!pkg) return {};
+
+    return {
+      title: pkg.title,
+      description: pkg.summary,
+      alternates: { canonical: `/${themePath}/${pkg.slug}` },
+      openGraph: {
+        title: pkg.title,
+        description: pkg.summary,
+        images: [{ url: pkg.heroImage.url, width: 1200, height: 800, alt: pkg.heroImage.alt }],
+      },
+    };
+  }
+
+  async function Page({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    if (!ownSlugSet.has(slug)) notFound();
+
+    const pkg = getPackageBySlug(slug);
+    if (!pkg) notFound();
+
+    const related = getRelatedPackages(pkg);
+
+    return (
+      <div className="pb-16">
+        <JsonLd data={touristTripSchema(pkg)} />
+        <JsonLd
+          data={breadcrumbSchema([
+            { name: "Home", url: siteConfig.url },
+            { name: themeLabel, url: `${siteConfig.url}/${themePath}` },
+            { name: pkg.title, url: `${siteConfig.url}/${themePath}/${pkg.slug}` },
+          ])}
+        />
+        <PackageDetail pkg={pkg} related={related} />
+      </div>
+    );
+  }
+
+  return { generateStaticParams, generateMetadata, Page };
+}

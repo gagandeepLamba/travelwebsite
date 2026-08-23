@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Container } from "@/components/layout/container";
+import { PageBanner } from "@/components/layout/page-banner";
+import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
+import { ThemeOverview } from "@/components/packages/theme-overview";
+import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schema";
+import { getPackageBySlug } from "@/lib/data/packages";
+import { nepalSlugs } from "@/lib/data/packages/nepal";
+import { themeContent } from "@/lib/data/theme-content";
+import { siteConfig } from "@/lib/constants/site";
+
+export const metadata: Metadata = {
+  title: "Nepal Tour Packages",
+  description:
+    "Every Nepal tour package in one place — Kathmandu, Pokhara, Chitwan and Lumbini in any combination, plus Muktinath pilgrimage, Everest scenic flights and a dedicated Nepal honeymoon tour.",
+  alternates: { canonical: "/nepal-tour-packages" },
+};
+
+export default function NepalTourPage() {
+  const packages = nepalSlugs
+    .map((slug) => getPackageBySlug(slug))
+    .filter((pkg) => pkg !== undefined);
+
+  return (
+    <div className="pb-16">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: siteConfig.url },
+          { name: "Nepal Tour Packages", url: `${siteConfig.url}/nepal-tour-packages` },
+        ])}
+      />
+      <PageBanner
+        eyebrow="Rooftop of the world"
+        title="Nepal Tour Packages"
+        description="Kathmandu's temples, Pokhara's lakeside views and the birthplace of the Buddha at Lumbini — pick a duration below."
+        image="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1920&q=80&auto=format&fit=crop"
+        imageAlt="Prayer flags in the Himalayas"
+      />
+      <Container className="pt-12 sm:pt-16">
+        <ThemeTourTabs packages={packages} />
+        <ThemeOverview {...themeContent["nepal-tour-packages"]} />
+      </Container>
+      <div className="mt-16">
+        <CtaBanner />
+      </div>
+    </div>
+  );
+}

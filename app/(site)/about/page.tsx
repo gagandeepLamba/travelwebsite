@@ -12,6 +12,8 @@ import { PageBanner } from "@/components/layout/page-banner";
 import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/motion/animated-counter";
 import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
@@ -50,6 +52,12 @@ const values = [
 export default function AboutPage() {
   return (
     <div className="pb-16">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: siteConfig.url },
+          { name: "About Us", url: `${siteConfig.url}/about` },
+        ])}
+      />
       <PageBanner
         eyebrow="About us"
         title="We plan trips the way we’d want them planned for us"

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getFeaturedPackages } from "@/lib/data/packages";
+import { getPackageHref } from "@/lib/data/theme-registry";
 import { faqs } from "@/lib/data/faqs";
 import { packageCategories, siteConfig } from "@/lib/constants/site";
 import { cn } from "@/lib/utils";
@@ -137,7 +138,7 @@ export function ChatWidget() {
           {featured.map((pkg) => (
             <Link
               key={pkg.slug}
-              href={`/packages/${pkg.slug}`}
+              href={getPackageHref(pkg.slug)}
               className="rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
             >
               {pkg.title}

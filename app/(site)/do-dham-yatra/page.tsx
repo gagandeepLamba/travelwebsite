@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Container } from "@/components/layout/container";
+import { PageBanner } from "@/components/layout/page-banner";
+import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
+import { ThemeOverview } from "@/components/packages/theme-overview";
+import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schema";
+import { getPackageBySlug } from "@/lib/data/packages";
+import { doDhamSlugs } from "@/lib/data/packages/do-dham";
+import { themeContent } from "@/lib/data/theme-content";
+import { siteConfig } from "@/lib/constants/site";
+
+export const metadata: Metadata = {
+  title: "Do Dham Yatra Packages",
+  description:
+    "Kedarnath & Badrinath Do Dham Yatra packages — from a quick 5N/6D circuit to combinations with Auli, Chopta, Valley of Flowers, Hemkund Sahib and Triyugi Narayan.",
+  alternates: { canonical: "/do-dham-yatra" },
+};
+
+export default function DoDhamYatraPage() {
+  const packages = doDhamSlugs
+    .map((slug) => getPackageBySlug(slug))
+    .filter((pkg) => pkg !== undefined);
+
+  return (
+    <div className="pb-16">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: siteConfig.url },
+          { name: "Do Dham Yatra", url: `${siteConfig.url}/do-dham-yatra` },
+        ])}
+      />
+      <PageBanner
+        eyebrow="Kedarnath & Badrinath"
+        title="Do Dham Yatra Packages"
+        description="The two-shrine pilgrimage — Kedarnath and Badrinath — with routes from Haridwar or Delhi, and add-ons from Auli to Valley of Flowers."
+        image="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1920&q=80&auto=format&fit=crop"
+        imageAlt="Prayer flags in the Himalayas"
+      />
+      <Container className="pt-12 sm:pt-16">
+        <ThemeTourTabs packages={packages} />
+        <ThemeOverview {...themeContent["do-dham-yatra"]} />
+      </Container>
+      <div className="mt-16">
+        <CtaBanner />
+      </div>
+    </div>
+  );
+}
