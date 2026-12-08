@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/chat/whatsapp-button";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import { JsonLd } from "@/components/seo/json-ld";
 import { GoogleAnalytics } from "@/components/seo/google-analytics";
+import { WebMcpTools } from "@/components/seo/webmcp-tools";
 import { organizationSchema } from "@/lib/seo/schema";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -22,6 +23,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <WhatsAppButton />
       <ChatWidget />
       <BackToTop />
+      <WebMcpTools />
       <Toaster theme="light" />
     </TooltipProvider>
   );

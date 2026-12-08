@@ -48,6 +48,11 @@ export function QuickInquiryForm({ className }: { className?: string }) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
+      // Declarative WebMCP: lets in-browser agents recognise this form.
+      {...{
+        toolname: "quick_trip_enquiry",
+        tooldescription: "Ask Plan Our Travel's planners to call back about a trip: name, email, phone, travel date, days, travellers and comments.",
+      }}
       className={cn(
         "grid grid-cols-1 gap-4 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/5 sm:grid-cols-2 sm:p-8",
         className

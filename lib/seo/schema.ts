@@ -5,7 +5,9 @@ import type { FaqItem, TourPackage } from "@/lib/types";
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
+    // TravelAgency is a schema.org LocalBusiness; Organization is listed too
+    // so any parser looking for the plain type finds the business node.
+    "@type": ["TravelAgency", "Organization"],
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
@@ -13,8 +15,33 @@ export function organizationSchema() {
     logo: `${siteConfig.url}/icon.svg`,
     image: `${siteConfig.url}/icon.svg`,
     description: siteConfig.description,
+    foundingDate: String(siteConfig.founded),
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
+    areaServed: ["IN", "NP", "BT"],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: siteConfig.contact.phone,
+        email: siteConfig.contact.email,
+        areaServed: "IN",
+        availableLanguage: ["English", "Hindi"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "reservations",
+        telephone: siteConfig.contact.whatsapp,
+        description: "WhatsApp",
+        availableLanguage: ["English", "Hindi"],
+      },
+    ],
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:30",
+      closes: "18:30",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.contact.address.line1,

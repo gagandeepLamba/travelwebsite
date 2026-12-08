@@ -92,6 +92,9 @@ function buildLlmsTxt(): string {
   return lines.join("\n");
 }
 
+// Built once at deploy time and served as a static file.
+export const dynamic = "force-static";
+
 export async function GET() {
   return new Response(buildLlmsTxt(), {
     headers: {
