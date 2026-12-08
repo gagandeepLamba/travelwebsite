@@ -15,6 +15,7 @@ import {
 } from "@/lib/validations/inquiry";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { Honeypot, honeypotValue } from "@/components/forms/honeypot";
 
 export function QuickInquiryForm({ className }: { className?: string }) {
   const [submitting, setSubmitting] = useState(false);
@@ -25,13 +26,13 @@ export function QuickInquiryForm({ className }: { className?: string }) {
     formState: { errors },
   } = useForm<QuickInquiryInput>({ resolver: zodResolver(quickInquirySchema) });
 
-  async function onSubmit(data: QuickInquiryInput) {
+  async function onSubmit(data: QuickInquiryInput, event?: React.BaseSyntheticEvent) {
     setSubmitting(true);
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, source: "quick-inquiry" }),
+        body: JSON.stringify({ ...data, source: "quick-inquiry", website: honeypotValue(event) }),
       });
       if (!res.ok) throw new Error("Request failed");
       trackEvent("generate_lead", { form: "quick_inquiry" });
@@ -54,10 +55,11 @@ export function QuickInquiryForm({ className }: { className?: string }) {
         tooldescription: "Ask Plan Our Travel's planners to call back about a trip: name, email, phone, travel date, days, travellers and comments.",
       }}
       className={cn(
-        "grid grid-cols-1 gap-4 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/5 sm:grid-cols-2 sm:p-8",
+        "relative grid grid-cols-1 gap-4 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/5 sm:grid-cols-2 sm:p-8",
         className
       )}
     >
+      <Honeypot />
       <div className="sm:col-span-2">
         <h3 className="font-heading text-xl font-semibold text-foreground">
           Plan your trip in 60 seconds

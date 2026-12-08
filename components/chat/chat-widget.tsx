@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Bot, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getFeaturedPackages } from "@/lib/data/packages";
 import { getPackageHref } from "@/lib/data/theme-registry";
@@ -39,6 +39,10 @@ const whatsappHref = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const BOT_NAME = "POT";
+const TEASER_KEY = "pot-teaser-seen";
+const TEASER_DELAY_MS = 12000;
+
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [hasOpenedOnce, setHasOpenedOnce] = useState(false);
@@ -48,6 +52,7 @@ export function ChatWidget() {
   const [botTyping, setBotTyping] = useState(false);
   const [flowStep, setFlowStep] = useState<FlowStep>("idle");
   const [leadData, setLeadData] = useState<LeadData>({});
+  const [teaser, setTeaser] = useState(false);
   // Quick-reply callbacks (e.g. the "Skip" button) are created inside an
   // earlier render's closure, so they can't rely on the `leadData` state
   // variable staying fresh — a ref sidesteps that stale-closure trap.
@@ -61,6 +66,7 @@ export function ChatWidget() {
   }
 
   function handleToggle() {
+    setTeaser(false);
     if (!open) {
       trackEvent("chat_widget_open");
       if (!hasOpenedOnce) {
@@ -70,6 +76,30 @@ export function ChatWidget() {
     }
     setOpen((v) => !v);
   }
+
+  // POT says hello on its own after a short while, once per visit, unless the
+  // visitor has already opened the chat or the enquiry popup is on screen.
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = !!sessionStorage.getItem(TEASER_KEY);
+    } catch {}
+    if (seen || hasOpenedOnce) return;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    const showTimer = setInterval(() => {
+      if (document.querySelector('[data-slot="dialog-content"]')) return; // wait for the popup to close
+      clearInterval(showTimer);
+      setTeaser(true);
+      try {
+        sessionStorage.setItem(TEASER_KEY, "1");
+      } catch {}
+      hideTimer = setTimeout(() => setTeaser(false), 20000);
+    }, TEASER_DELAY_MS);
+    return () => {
+      clearInterval(showTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, [hasOpenedOnce]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -92,11 +122,28 @@ export function ChatWidget() {
   }
 
   async function startConversation() {
+    await pushBotTyping(`Namaste! 🤖 I'm ${BOT_NAME}, the travel robot at ${siteConfig.shortName}.`, 500);
     await pushBotTyping(
-      `Namaste! I'm the ${siteConfig.shortName} assistant. Let's find the right trip for you — what are you interested in?`,
-      500
+      "We're a Delhi travel company: India tours, Char Dham yatras, yoga retreats in Rishikesh, luxury trains and holidays abroad, with a real planner on the phone from first message to drive home.",
+      900
     );
-    setQuickReplies(tripTypeQuickReplies());
+    await pushBotTyping(
+      <p>
+        💡 <strong>Tip:</strong> share your trip details (takes under a minute) and our planners send you their{" "}
+        <strong>best deal and rate</strong>, built around your dates and budget. Shall we start?
+      </p>,
+      900
+    );
+    setQuickReplies(rootQuickReplies());
+  }
+
+  function dealReply(): QuickReply {
+    return { label: "🎁 Get my best deal", onSelect: showQuote };
+  }
+
+  /** POT's nudge after answering something: bring the visitor back to the enquiry. */
+  async function nudgeToDeal(text = "Want the best rate on this? Share a few details and a planner sends you a personalised quote, no obligation.") {
+    await pushBotTyping(text, 500);
   }
 
   function tripTypeQuickReplies(): QuickReply[] {
@@ -121,8 +168,8 @@ export function ChatWidget() {
 
   function rootQuickReplies(): QuickReply[] {
     return [
+      dealReply(),
       { label: "🏝️ Popular packages", onSelect: showPackages },
-      { label: "💬 Get a custom quote", onSelect: showQuote },
       { label: "❓ FAQs", onSelect: showFaqCategories },
       { label: "📱 Talk to a human", onSelect: showWhatsApp },
     ];
@@ -150,23 +197,26 @@ export function ChatWidget() {
         </div>
       </div>
     );
+    await nudgeToDeal("Prices above are starting rates. Tell me your dates and group size and our planners will send you their best deal. 🎁");
     setQuickReplies([
+      dealReply(),
       { label: "See all packages", onSelect: () => (window.location.href = "/packages") },
       ...backToMenu(),
     ]);
   }
 
   async function showQuote() {
-    pushUser("I want a custom quote");
-    await pushBotTyping("Sure — what kind of trip are you interested in?");
+    pushUser("Get me the best deal");
+    await pushBotTyping("Brilliant! 🙌 First, what kind of trip are you planning?");
     setQuickReplies(tripTypeQuickReplies());
   }
 
   async function showWhatsApp() {
     pushUser("Talk to a human");
-    await pushBotTyping("Sure — tap below to continue this conversation with our travel team on WhatsApp.");
+    await pushBotTyping("Sure, tap below to chat with our travel team on WhatsApp. Or leave your details here and a planner calls you back with the best rate.");
     setQuickReplies([
       { label: "Open WhatsApp", onSelect: () => window.open(whatsappHref, "_blank") },
+      dealReply(),
       ...backToMenu(),
     ]);
   }
@@ -197,7 +247,9 @@ export function ChatWidget() {
         ))}
       </div>
     );
+    await nudgeToDeal();
     setQuickReplies([
+      dealReply(),
       { label: "See full FAQ page", onSelect: () => (window.location.href = "/faq") },
       ...backToMenu(),
     ]);
@@ -209,7 +261,7 @@ export function ChatWidget() {
 
   async function showMainMenu() {
     setFlowStep("idle");
-    await pushBotTyping("What else can I help with?");
+    await pushBotTyping("What else can I help with? Remember, the quickest way to the best rate is to share your trip details. 🎁");
     setQuickReplies(rootQuickReplies());
   }
 
@@ -234,7 +286,7 @@ export function ChatWidget() {
       if (!res.ok) throw new Error("Request failed");
       trackEvent("generate_lead", { form: "chatbot", trip_type: lead.tripType });
       await pushBotTyping(
-        `All set, ${lead.name?.split(" ")[0] ?? "there"}! A travel expert will reach out to you at ${lead.email} shortly. 🎉`
+        `All set, ${lead.name?.split(" ")[0] ?? "there"}! 🎉 A planner will get back to you at ${lead.email} or on your phone shortly with the best deal for your trip.`
       );
       setQuickReplies(backToMenu());
     } catch {
@@ -257,7 +309,7 @@ export function ChatWidget() {
     setInputValue("");
 
     if (flowStep === "awaiting-name") {
-      if (trimmed.length < 2) {
+      if (trimmed.length < 2 || trimmed.length > 100) {
         await pushBotTyping("That doesn't quite look like a name — could you share your full name?");
         return;
       }
@@ -268,7 +320,7 @@ export function ChatWidget() {
     }
 
     if (flowStep === "awaiting-email") {
-      if (!EMAIL_RE.test(trimmed)) {
+      if (!EMAIL_RE.test(trimmed) || trimmed.length > 254) {
         await pushBotTyping("Hmm, that doesn't look like a valid email — mind double-checking?");
         return;
       }
@@ -280,7 +332,7 @@ export function ChatWidget() {
 
     if (flowStep === "awaiting-phone") {
       const digits = trimmed.replace(/\D/g, "");
-      if (digits.length < 7) {
+      if (digits.length < 7 || trimmed.length < 8 || trimmed.length > 25 || !/^[0-9+()\-.\s]+$/.test(trimmed)) {
         await pushBotTyping("That number looks too short — could you share a valid phone number?");
         return;
       }
@@ -315,17 +367,19 @@ export function ChatWidget() {
           <p>{best.f.answer}</p>
         </div>
       );
+      await nudgeToDeal();
       setQuickReplies([
+        dealReply(),
         { label: "That helped, thanks!", onSelect: () => showMainMenu() },
         ...backToMenu(),
       ]);
     } else {
       await pushBotTyping(
-        "I couldn't find an exact answer for that. Our travel team can help directly — chat on WhatsApp or leave your details on the contact form."
+        "Hmm, I don't have an exact answer for that one. 🤔 Our planners do! Leave your details and they'll answer it along with your best-rate quote, or chat with them on WhatsApp."
       );
       setQuickReplies([
+        dealReply(),
         { label: "Open WhatsApp", onSelect: () => window.open(whatsappHref, "_blank") },
-        { label: "Open contact form", onSelect: () => (window.location.href = "/contact") },
         ...backToMenu(),
       ]);
     }
@@ -344,30 +398,55 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* Slim "Enquire" tab pinned to the left edge, vertically centred. */}
-      <div className="fixed top-1/2 left-0 z-40 -translate-y-1/2">
+      {/* POT launcher: round robot button bottom-left on phones (above the
+          sticky call bar), slim "Ask POT" tab on the left edge on larger screens. */}
+      <div className="fixed bottom-20 left-3 z-40 sm:top-1/2 sm:bottom-auto sm:left-0 sm:-translate-y-1/2">
         <motion.button
           type="button"
-          aria-label={open ? "Close chat" : "Open chat to enquire"}
+          aria-label={open ? "Close chat with POT" : "Chat with POT, our travel robot"}
           aria-expanded={open}
           onClick={handleToggle}
-          className="relative flex flex-col items-center gap-2 rounded-r-2xl bg-primary px-2 py-3.5 text-primary-foreground shadow-lg shadow-primary/30"
+          className="relative flex size-14 flex-col items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 sm:size-auto sm:rounded-l-none sm:rounded-r-2xl sm:px-2 sm:py-3.5"
           initial={{ x: -60, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 20 }}
           whileHover={{ x: 3 }}
           whileTap={{ scale: 0.96 }}
         >
-          {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
-          <span className="text-xs font-semibold tracking-wide [writing-mode:vertical-rl] rotate-180">
-            {open ? "Close" : "Enquire"}
+          {open ? <X className="size-6 sm:size-5" /> : <Bot className="size-7 sm:size-5" />}
+          <span className="hidden rotate-180 text-xs font-semibold tracking-wide [writing-mode:vertical-rl] sm:block">
+            {open ? "Close" : `Ask ${BOT_NAME}`}
           </span>
           {!open && !hasOpenedOnce && (
-            <span className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-gold-foreground">
+            <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-gold-foreground sm:-top-1.5 sm:-right-1.5">
               1
             </span>
           )}
         </motion.button>
+
+        <AnimatePresence>
+          {teaser && !open && (
+            <motion.div
+              initial={{ opacity: 0, y: 8, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.95 }}
+              className="absolute bottom-full left-0 mb-3 w-60 rounded-2xl border border-border bg-popover p-3 pr-8 text-sm text-popover-foreground shadow-xl sm:bottom-auto sm:left-full sm:top-1/2 sm:mb-0 sm:ml-3 sm:-translate-y-1/2"
+            >
+              <button type="button" onClick={handleToggle} className="text-left">
+                <span className="font-semibold">Hi, I&apos;m {BOT_NAME}! 🤖</span>{" "}
+                Want the best deal and rate on your trip? Tap to chat, it takes a minute.
+              </button>
+              <button
+                type="button"
+                onClick={() => setTeaser(false)}
+                aria-label="Dismiss"
+                className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
+              >
+                <X className="size-3.5" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <AnimatePresence>
@@ -379,17 +458,17 @@ export function ChatWidget() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -24, scale: 0.96 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-20 left-3 z-50 flex h-[min(32rem,70vh)] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl sm:bottom-6 sm:left-16"
+            className="fixed bottom-20 left-3 z-50 flex h-[min(32rem,calc(100dvh-7rem))] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl sm:bottom-6 sm:left-16"
           >
             <div className="flex items-center gap-3 bg-primary px-4 py-3.5 text-primary-foreground">
               <span className="flex size-9 items-center justify-center rounded-full bg-white/15">
-                <Sparkles className="size-4.5" />
+                <Bot className="size-5" />
               </span>
               <div className="min-w-0">
                 <p id={titleId} className="truncate font-heading text-sm font-semibold">
-                  {siteConfig.shortName} Assistant
+                  {BOT_NAME} · {siteConfig.shortName}
                 </p>
-                <p className="text-xs text-primary-foreground/80">Usually replies instantly</p>
+                <p className="text-xs text-primary-foreground/80">Your travel robot · replies instantly</p>
               </div>
               <button
                 type="button"

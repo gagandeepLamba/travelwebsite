@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { welcomePopupSchema, type WelcomePopupInput } from "@/lib/validations/inquiry";
 import { trackEvent } from "@/lib/analytics";
+import { Honeypot, honeypotValue } from "@/components/forms/honeypot";
 
 const SHOW_DELAY_MS = 4000;
 const SEEN_KEY = "pot-welcome-popup-seen"; // sessionStorage: once per visit
@@ -47,13 +48,13 @@ export function WelcomePopup() {
     return () => clearTimeout(timer);
   }, [pathname]);
 
-  async function onSubmit(data: WelcomePopupInput) {
+  async function onSubmit(data: WelcomePopupInput, event?: React.BaseSyntheticEvent) {
     setSubmitting(true);
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, source: "welcome-popup" }),
+        body: JSON.stringify({ ...data, source: "welcome-popup", website: honeypotValue(event) }),
       });
       if (!res.ok) throw new Error("Request failed");
       trackEvent("generate_lead", { form: "welcome_popup" });
@@ -80,7 +81,8 @@ export function WelcomePopup() {
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-3">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative grid gap-3">
+          <Honeypot />
           <PopupField id="wp-name" label="Full name" error={errors.name?.message}>
             <Input id="wp-name" {...register("name")} placeholder="Your name" autoComplete="name" aria-invalid={!!errors.name} />
           </PopupField>

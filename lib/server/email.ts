@@ -136,7 +136,7 @@ export async function sendLeadEmail(source: string, payload: Record<string, unkn
     from,
     to: TO,
     replyTo,
-    subject: `${kind}: ${name}`,
+    subject: `${kind}: ${name}`.replace(/[\r\n\t]+/g, " ").slice(0, 150),
     html: renderLeadHtml(source, payload),
     text: `${kind}\n\n${Object.entries(payload)
       .map(([k, v]) => `${label(k)}: ${renderText(v)}`)

@@ -4,6 +4,16 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
 import { urlForImage } from "@/lib/sanity/image";
 
+/** Only allow web, mail, phone and on-site links from CMS content (blocks javascript:, data: etc.). */
+function safeHref(href: unknown): string {
+  if (typeof href !== "string") return "#";
+  const trimmed = href.trim();
+  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+  if (trimmed.startsWith("#")) return trimmed;
+  return "#";
+}
+
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
@@ -25,16 +35,20 @@ const components: PortableTextComponents = {
     ),
   },
   marks: {
-    link: ({ children, value }) => (
-      <Link
-        href={value?.href ?? "#"}
-        className="text-primary underline underline-offset-2 hover:text-primary/80"
-        target={value?.href?.startsWith("http") ? "_blank" : undefined}
-        rel={value?.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-      >
-        {children}
-      </Link>
-    ),
+    link: ({ children, value }) => {
+      const href = safeHref(value?.href);
+      const external = href.startsWith("http");
+      return (
+        <Link
+          href={href}
+          className="text-primary underline underline-offset-2 hover:text-primary/80"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer nofollow" : undefined}
+        >
+          {children}
+        </Link>
+      );
+    },
   },
   types: {
     image: ({ value }) => {

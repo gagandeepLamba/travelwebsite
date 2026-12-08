@@ -6,8 +6,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { newsletterSchema, type NewsletterInput } from "@/lib/validations/inquiry";
 import { trackEvent } from "@/lib/analytics";
+import { Honeypot, honeypotValue } from "@/components/forms/honeypot";
 
 export function NewsletterForm({ className }: { className?: string }) {
   const [submitting, setSubmitting] = useState(false);
@@ -18,13 +20,13 @@ export function NewsletterForm({ className }: { className?: string }) {
     formState: { errors },
   } = useForm<NewsletterInput>({ resolver: zodResolver(newsletterSchema) });
 
-  async function onSubmit(data: NewsletterInput) {
+  async function onSubmit(data: NewsletterInput, event?: React.BaseSyntheticEvent) {
     setSubmitting(true);
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, website: honeypotValue(event) }),
       });
       if (!res.ok) throw new Error("Request failed");
       trackEvent("newsletter_signup");
@@ -38,7 +40,8 @@ export function NewsletterForm({ className }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={className} noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className={cn("relative", className)} noValidate>
+      <Honeypot />
       <div className="flex gap-2">
         <input
           {...register("email")}
