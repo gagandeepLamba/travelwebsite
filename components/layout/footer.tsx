@@ -54,8 +54,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 font-heading text-base font-semibold tracking-tight text-primary-foreground ring-1 ring-primary/15">
-                PT
+              <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 font-heading text-[13px] font-semibold tracking-tighter text-primary-foreground ring-1 ring-primary/15">
+                POT
               </span>
               <span className="flex flex-col leading-none">
                 <span className="font-heading text-lg font-semibold tracking-tight text-foreground">

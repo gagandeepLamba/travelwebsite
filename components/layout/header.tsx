@@ -107,8 +107,8 @@ export function Header() {
       >
         <Container className="flex h-14 items-center justify-between gap-4 sm:h-16">
           <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-full bg-background px-2.5 py-1.5 shadow-sm sm:px-3.5">
-            <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 font-heading text-base font-semibold tracking-tight text-primary-foreground ring-1 ring-primary/15 sm:size-10">
-              PT
+            <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 font-heading text-[13px] font-semibold tracking-tighter text-primary-foreground ring-1 ring-primary/15 sm:size-10 sm:text-sm">
+              POT
             </span>
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-heading text-lg font-semibold tracking-tight text-foreground">

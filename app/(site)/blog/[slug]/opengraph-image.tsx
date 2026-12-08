@@ -39,11 +39,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 24,
+              fontSize: 19,
               fontWeight: 700,
             }}
           >
-            PT
+            POT
           </div>
           <div style={{ fontSize: 26, fontWeight: 600 }}>{siteConfig.shortName}</div>
         </div>

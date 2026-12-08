@@ -32,11 +32,11 @@ export default async function Image() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 28,
+              fontSize: 22,
               fontWeight: 700,
             }}
           >
-            PT
+            POT
           </div>
           <div style={{ fontSize: 30, fontWeight: 600 }}>{siteConfig.name}</div>
         </div>
