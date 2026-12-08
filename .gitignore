@@ -44,5 +44,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Verified Unsplash place photos (~227 MB, original resolution) are uploaded manually
-/public/images/places/
+# Archives dropped next to the place photos are never committed
+/public/images/places/*.zip
