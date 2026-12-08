@@ -12,6 +12,15 @@ export const quickInquirySchema = z.object({
 
 export type QuickInquiryInput = z.infer<typeof quickInquirySchema>;
 
+export const welcomePopupSchema = z.object({
+  name: z.string().min(2, "Please enter your full name"),
+  phone: z.string().min(8, "Enter a valid phone number"),
+  email: z.email("Enter a valid email address"),
+  destination: z.string().max(200).optional(),
+});
+
+export type WelcomePopupInput = z.infer<typeof welcomePopupSchema>;
+
 export const tripPlannerSchema = z.object({
   tripType: z.enum([
     "india-tours",
@@ -19,6 +28,7 @@ export const tripPlannerSchema = z.object({
     "yoga-retreats",
     "luxury-trains",
     "honeymoon",
+    "spiritual-tours",
     "custom",
   ]),
   interest: z.string().min(1, "Please tell us what you're interested in"),
@@ -39,6 +49,7 @@ export const chatbotInquirySchema = z.object({
     "yoga-retreats",
     "luxury-trains",
     "honeymoon",
+    "spiritual-tours",
     "custom",
   ]),
   name: z.string().min(2, "Please enter your full name"),

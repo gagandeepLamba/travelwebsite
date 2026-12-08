@@ -344,45 +344,42 @@ export function ChatWidget() {
 
   return (
     <>
-      <motion.button
-        type="button"
-        aria-label={open ? "Close chat" : "Open chat"}
-        onClick={handleToggle}
-        className="fixed right-5 bottom-42 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 sm:bottom-24"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 15 }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={open ? "close" : "chat"}
-            initial={{ rotate: -45, opacity: 0 }}
-            animate={{ rotate: 0, opacity: 1 }}
-            exit={{ rotate: 45, opacity: 0 }}
-            transition={{ duration: 0.15 }}
-          >
-            {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
-          </motion.span>
-        </AnimatePresence>
-        {!open && !hasOpenedOnce && (
-          <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-gold-foreground">
-            1
+      {/* Slim "Enquire" tab pinned to the left edge, vertically centred. */}
+      <div className="fixed top-1/2 left-0 z-40 -translate-y-1/2">
+        <motion.button
+          type="button"
+          aria-label={open ? "Close chat" : "Open chat to enquire"}
+          aria-expanded={open}
+          onClick={handleToggle}
+          className="relative flex flex-col items-center gap-2 rounded-r-2xl bg-primary px-2 py-3.5 text-primary-foreground shadow-lg shadow-primary/30"
+          initial={{ x: -60, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 20 }}
+          whileHover={{ x: 3 }}
+          whileTap={{ scale: 0.96 }}
+        >
+          {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
+          <span className="text-xs font-semibold tracking-wide [writing-mode:vertical-rl] rotate-180">
+            {open ? "Close" : "Enquire"}
           </span>
-        )}
-      </motion.button>
+          {!open && !hasOpenedOnce && (
+            <span className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-gold-foreground">
+              1
+            </span>
+          )}
+        </motion.button>
+      </div>
 
       <AnimatePresence>
         {open && (
           <motion.div
             role="dialog"
             aria-labelledby={titleId}
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
+            initial={{ opacity: 0, x: -24, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -24, scale: 0.96 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-3 bottom-58 z-40 flex h-[min(32rem,70vh)] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl sm:right-5 sm:bottom-40"
+            className="fixed bottom-20 left-3 z-50 flex h-[min(32rem,70vh)] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl sm:bottom-6 sm:left-16"
           >
             <div className="flex items-center gap-3 bg-primary px-4 py-3.5 text-primary-foreground">
               <span className="flex size-9 items-center justify-center rounded-full bg-white/15">
@@ -394,6 +391,14 @@ export function ChatWidget() {
                 </p>
                 <p className="text-xs text-primary-foreground/80">Usually replies instantly</p>
               </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+                className="ml-auto flex size-8 items-center justify-center rounded-full hover:bg-white/15"
+              >
+                <X className="size-4" />
+              </button>
             </div>
 
             <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">

@@ -5,6 +5,7 @@ import {
   customItinerarySchema,
   quickInquirySchema,
   tripPlannerSchema,
+  welcomePopupSchema,
 } from "@/lib/validations/inquiry";
 import { saveLead } from "@/lib/server/leads";
 import { deliver } from "@/lib/server/deliver";
@@ -14,6 +15,7 @@ const inquirySchema = z.union([
   tripPlannerSchema.extend({ source: z.literal("trip-planner") }),
   chatbotInquirySchema.extend({ source: z.literal("chatbot") }),
   customItinerarySchema.extend({ source: z.literal("custom-itinerary") }),
+  welcomePopupSchema.extend({ source: z.literal("welcome-popup") }),
 ]);
 
 export async function POST(request: Request) {

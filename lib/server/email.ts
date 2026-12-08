@@ -44,6 +44,7 @@ const sourceLabels: Record<string, string> = {
   chatbot: "Chat widget",
   "custom-itinerary": "Custom itinerary request",
   newsletter: "Newsletter sign-up",
+  "welcome-popup": "Welcome popup enquiry",
 };
 
 const fieldLabels: Record<string, string> = {

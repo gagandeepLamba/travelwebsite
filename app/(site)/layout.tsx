@@ -6,6 +6,7 @@ import { BackToTop } from "@/components/layout/back-to-top";
 import { StickyMobileCta } from "@/components/layout/sticky-mobile-cta";
 import { WhatsAppButton } from "@/components/chat/whatsapp-button";
 import { ChatWidget } from "@/components/chat/chat-widget";
+import { WelcomePopup } from "@/components/forms/welcome-popup";
 import { JsonLd } from "@/components/seo/json-ld";
 import { GoogleAnalytics } from "@/components/seo/google-analytics";
 import { WebMcpTools } from "@/components/seo/webmcp-tools";
@@ -22,6 +23,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <StickyMobileCta />
       <WhatsAppButton />
       <ChatWidget />
+      <WelcomePopup />
       <BackToTop />
       <WebMcpTools />
       <Toaster theme="light" />
