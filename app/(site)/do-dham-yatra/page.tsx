@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { doDhamSlugs } from "@/lib/data/packages/do-dham";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Badrinath", 0);
 
 export const metadata: Metadata = {
   title: "Do Dham Yatra Packages",
@@ -36,8 +39,8 @@ export default function DoDhamYatraPage() {
         eyebrow="Kedarnath & Badrinath"
         title="Do Dham Yatra Packages"
         description="The two-shrine pilgrimage — Kedarnath and Badrinath — with routes from Haridwar or Delhi, and add-ons from Auli to Valley of Flowers."
-        image="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Prayer flags in the Himalayas"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

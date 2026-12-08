@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { nepalSlugs } from "@/lib/data/packages/nepal";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Kathmandu", 0);
 
 export const metadata: Metadata = {
   title: "Nepal Tour Packages",
@@ -36,8 +39,8 @@ export default function NepalTourPage() {
         eyebrow="Rooftop of the world"
         title="Nepal Tour Packages"
         description="Kathmandu's temples, Pokhara's lakeside views and the birthplace of the Buddha at Lumbini — pick a duration below."
-        image="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Prayer flags in the Himalayas"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

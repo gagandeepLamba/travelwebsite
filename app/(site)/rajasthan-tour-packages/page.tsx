@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { rajasthanSlugs } from "@/lib/data/packages/rajasthan";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Jaisalmer", 0);
 
 export const metadata: Metadata = {
   title: "Rajasthan Tour Packages",
@@ -36,8 +39,8 @@ export default function RajasthanTourPage() {
         eyebrow="Land of Kings"
         title="Rajasthan Tour Packages"
         description="Forts, palaces and desert dunes — from a quick Jaipur weekend to the full 12-day Grand Rajasthan circuit. Pick a duration below."
-        image="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Hawa Mahal, the Palace of Winds, Jaipur"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

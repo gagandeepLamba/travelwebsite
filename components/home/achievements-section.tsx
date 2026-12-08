@@ -1,10 +1,10 @@
-import { CalendarDays, Globe2, Route, Users } from "lucide-react";
+import { CalendarDays, Globe2, Map, Route } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/motion/animated-counter";
 import { siteConfig } from "@/lib/constants/site";
 
-const icons = [CalendarDays, Users, Globe2, Route];
+const icons = [CalendarDays, Map, Globe2, Route];
 
 export function AchievementsSection() {
   const yearsActive = new Date().getFullYear() - siteConfig.founded;

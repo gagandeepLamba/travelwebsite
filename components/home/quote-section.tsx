@@ -33,7 +33,7 @@ export function QuoteSection() {
       <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <Reveal>
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            {siteConfig.stats[1].value.toLocaleString("en-IN")}+ happy travellers
+            Planning trips since {siteConfig.founded}
           </p>
           <h2 className="mt-2 font-heading text-3xl font-semibold text-foreground sm:text-4xl">
             Tell us your dream trip. We&rsquo;ll handle the rest.

@@ -9,6 +9,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Varanasi", 1);
 
 export const metadata: Metadata = {
   title: "Our NGO Initiative",
@@ -51,8 +54,8 @@ export default function NgoPage() {
         eyebrow="Our initiative"
         title="A small contribution to society"
         description="Real happiness is in sharing and spreading happiness — real joy of life is to enjoy together."
-        image="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Volunteers working together in a rural community"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
 
       <Container className="pt-12 sm:pt-16">

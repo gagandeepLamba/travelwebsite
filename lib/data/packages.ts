@@ -1,5 +1,6 @@
 import type { TourPackage } from "@/lib/types";
 import { getThemeForSlug } from "@/lib/data/theme-registry";
+import { withVerifiedImages } from "@/lib/data/package-images";
 import { goldenTrianglePackages } from "@/lib/data/packages/golden-triangle";
 import { rajasthanPackages } from "@/lib/data/packages/rajasthan";
 import { charDhamPackages } from "@/lib/data/packages/char-dham";
@@ -606,7 +607,7 @@ const coreTourPackages: TourPackage[] = [
   },
 ];
 
-export const tourPackages: TourPackage[] = [
+const allPackages: TourPackage[] = [
   ...coreTourPackages,
   ...goldenTrianglePackages,
   ...rajasthanPackages,
@@ -627,6 +628,9 @@ export const tourPackages: TourPackage[] = [
   ...yogaPackages,
   ...andamanLakshadweepPackages,
 ];
+
+// Every package's hero and gallery come from the verified place photo library.
+export const tourPackages: TourPackage[] = withVerifiedImages(allPackages, (slug) => getThemeForSlug(slug)?.path);
 
 export function getPackageBySlug(slug: string) {
   return tourPackages.find((p) => p.slug === slug);

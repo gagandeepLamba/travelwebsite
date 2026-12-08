@@ -15,6 +15,9 @@ import { CtaBanner } from "@/components/home/cta-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Taj Mahal", 1);
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -31,7 +34,7 @@ const values = [
   },
   {
     icon: Compass,
-    title: "Government-approved, registered travel agency",
+    title: "A registered private limited company",
     description:
       "A nationwide network of ground handling partners and associate offices across India, plus international desks in Dubai, Kathmandu, Paris and St. Petersburg.",
   },
@@ -61,8 +64,8 @@ export default function AboutPage() {
       <PageBanner
         eyebrow="About us"
         title="We plan trips the way we’d want them planned for us"
-        image="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Amber Fort, a royal Rajasthan hill fort"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
 
       <Container>

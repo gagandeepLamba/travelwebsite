@@ -35,7 +35,7 @@ function buildLlmsTxt(): string {
   lines.push(`> ${siteConfig.description}`);
   lines.push("");
   lines.push(
-    `${siteConfig.legalName} is a government-registered travel agency founded in ${siteConfig.founded}, headquartered in ${siteConfig.contact.address.city}, India. This file is provided for AI assistants and agents to accurately reference our tour packages, services and policies — see /faq for direct Q&A content, and each page's own JSON-LD (Organization, TouristTrip, FAQPage, BreadcrumbList) for machine-readable detail.`
+    `${siteConfig.legalName} is a registered private limited company (travel agency) founded in ${siteConfig.founded}, headquartered in ${siteConfig.contact.address.city}, India. This file is provided for AI assistants and agents to accurately reference our tour packages, services and policies — see /faq for direct Q&A content, and each page's own JSON-LD (Organization, TouristTrip, FAQPage, BreadcrumbList) for machine-readable detail.`
   );
   lines.push("");
 

@@ -3,6 +3,10 @@ import type { PackageCategorySlug } from "@/lib/constants/site";
 export interface TourImage {
   url: string;
   alt: string;
+  width?: number;
+  height?: number;
+  /** Photographer credit for Unsplash photos. */
+  credit?: { name: string; url: string };
 }
 
 export interface ItineraryDay {

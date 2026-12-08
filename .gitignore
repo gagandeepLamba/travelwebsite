@@ -43,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Verified Unsplash place photos (~227 MB, original resolution) are uploaded manually
+/public/images/places/

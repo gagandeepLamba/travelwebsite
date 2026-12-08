@@ -7,6 +7,9 @@ import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { getAllCategories, getAllPosts } from "@/lib/sanity/queries";
 import { isSanityConfigured } from "@/sanity/env";
 import { cn } from "@/lib/utils";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Udaipur", 1);
 
 export const metadata: Metadata = {
   title: "Travel Blog",
@@ -47,8 +50,8 @@ export default async function BlogPage({
         eyebrow="Journal"
         title="Travel stories & guides"
         description="Itinerary ideas, destination deep-dives and practical tips from our travel experts."
-        image="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Open journal and camera on a travel desk"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         {categories.length > 0 && (

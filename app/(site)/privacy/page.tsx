@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Nainital", 0);
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -17,8 +20,8 @@ export default function PrivacyPage() {
         eyebrow="Legal"
         title="Privacy Policy"
         description="How we collect, use and protect your personal information."
-        image="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Laptop and documents on a desk"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="prose prose-neutral mx-auto max-w-3xl pt-12 sm:pt-16">
         <p className="text-sm text-muted-foreground">Last updated: {new Date().getFullYear()}</p>

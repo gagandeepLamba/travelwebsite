@@ -7,6 +7,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Munnar", 0);
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -27,8 +30,8 @@ export default function ContactPage() {
         eyebrow="Contact us"
         title="Let’s plan your trip"
         description="Answer a few quick questions and a travel expert will reach out with a tailored itinerary — or reach us directly using the details below."
-        image="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Traveller checking a map by a scenic viewpoint"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-5">

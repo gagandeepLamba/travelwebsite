@@ -10,6 +10,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Leh", 0);
 
 export const metadata: Metadata = {
   title: "Flight Booking",
@@ -54,8 +57,8 @@ export default function FlightBookingPage() {
         eyebrow="Flight booking"
         title="Book flight tickets at the best price"
         description="Discounted fares, expert consultation and a quote within 3 hours — for every kind of traveller."
-        image="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Airplane wing above the clouds"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
 
       <Container className="pt-12 sm:pt-16">

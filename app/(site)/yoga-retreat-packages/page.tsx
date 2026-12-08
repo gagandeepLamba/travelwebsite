@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { yogaSlugs } from "@/lib/data/packages/yoga";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Rishikesh", 1);
 
 export const metadata: Metadata = {
   title: "Yoga Retreat Packages",
@@ -36,8 +39,8 @@ export default function YogaRetreatPage() {
         eyebrow="Yoga capital of the world"
         title="Yoga Retreat Packages"
         description="Riverside sessions in Rishikesh, beachside practice in Goa, Ayurveda in Kerala — pick a retreat below, from a weekend reset to the full 200-hour teacher training."
-        image="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Yoga session overlooking the Ganga in Rishikesh"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

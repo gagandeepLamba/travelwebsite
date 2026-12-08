@@ -9,6 +9,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Pangong Lake", 1);
 
 export const metadata: Metadata = {
   title: "Custom Itineraries",
@@ -48,8 +51,8 @@ export default function CustomItinerariesPage() {
         eyebrow="Custom itineraries"
         title="Plan your trip, day by day"
         description="Pick a destination and trip length, tell us what you want on each day, and a travel expert will turn it into a tailored itinerary."
-        image="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Traveller planning a route on a map"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
 
       <Container className="pt-12 sm:pt-16">

@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { tamilNaduSlugs } from "@/lib/data/packages/tamil-nadu";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Thanjavur", 0);
 
 export const metadata: Metadata = {
   title: "Tamil Nadu Tour Packages",
@@ -36,8 +39,8 @@ export default function TamilNaduTourPage() {
         eyebrow="Temples, coast & hills"
         title="Tamil Nadu Tour Packages"
         description="Shore temples, Chola-era heritage and Nilgiri hill stations — plus dedicated Tirupati darshan packages. Pick a duration below."
-        image="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="South Indian temple architecture"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

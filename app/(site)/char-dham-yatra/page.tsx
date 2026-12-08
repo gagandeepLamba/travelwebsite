@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { charDhamSlugs } from "@/lib/data/packages/char-dham";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Kedarnath", 0);
 
 export const metadata: Metadata = {
   title: "Char Dham Yatra Packages",
@@ -36,8 +39,8 @@ export default function CharDhamYatraPage() {
         eyebrow="Himalayan pilgrimage"
         title="Char Dham Yatra Packages"
         description="Yamunotri, Gangotri, Kedarnath and Badrinath — choose your starting city, pace and add-ons below."
-        image="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Himalayan mountain range on the Char Dham route"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

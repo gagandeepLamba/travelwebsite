@@ -15,23 +15,27 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { QuickSearch } from "@/components/home/quick-search";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+// Verified local photos (see lib/data/place-images.ts).
+const photo = (place: string, index: number) => {
+  const { url, alt } = placePhoto(place, index);
+  return { image: url, alt };
+};
 
 const slides = [
   {
-    image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1920&q=80&auto=format&fit=crop",
-    alt: "The Taj Mahal at sunrise",
+    ...photo("Taj Mahal", 0),
     eyebrow: "Golden Triangle",
     title: "Where every sunrise feels like a postcard",
   },
   {
-    image: "https://images.unsplash.com/photo-1593693411515-c20261bcad6e?w=1920&q=80&auto=format&fit=crop",
-    alt: "Houseboat on Kerala's backwaters",
+    ...photo("Alleppey", 1),
     eyebrow: "Kerala Backwaters",
     title: "Slow down, and let the backwaters carry you",
   },
   {
-    image: "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1920&q=80&auto=format&fit=crop",
-    alt: "Hawa Mahal, Jaipur",
+    ...photo("Jaipur", 0),
     eyebrow: "Royal Rajasthan",
     title: "Palaces, forts and desert sunsets await",
   },

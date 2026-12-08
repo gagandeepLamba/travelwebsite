@@ -10,6 +10,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Udaipur", 0);
 
 export const metadata: Metadata = {
   title: "Hotel Booking",
@@ -54,8 +57,8 @@ export default function HotelBookingPage() {
         eyebrow="Hotel booking"
         title="Best hotel deals across India"
         description="A wide range of hotels throughout India at special, discounted rates — comfort and care, guaranteed."
-        image="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Comfortable hotel room interior"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
 
       <Container className="pt-12 sm:pt-16">

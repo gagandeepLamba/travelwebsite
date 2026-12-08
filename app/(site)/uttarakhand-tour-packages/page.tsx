@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { uttarakhandSlugs } from "@/lib/data/packages/uttarakhand";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Auli", 0);
 
 export const metadata: Metadata = {
   title: "Uttarakhand Tour Packages",
@@ -36,8 +39,8 @@ export default function UttarakhandTourPage() {
         eyebrow="Devbhoomi — land of the gods"
         title="Uttarakhand Tour Packages"
         description="Lake towns, riverside temples and Himalayan meadows — pick a duration below, from a quick Nainital break to the full Grand Uttarakhand Tour."
-        image="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Himalayan mountain range in Uttarakhand"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

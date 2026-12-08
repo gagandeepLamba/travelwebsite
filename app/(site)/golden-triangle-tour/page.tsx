@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { goldenTriangleSlugs } from "@/lib/data/packages/golden-triangle";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Taj Mahal", 0);
 
 export const metadata: Metadata = {
   title: "Golden Triangle Tour Packages",
@@ -36,8 +39,8 @@ export default function GoldenTriangleTourPage() {
         eyebrow="India's classic circuit"
         title="Golden Triangle Tour Packages"
         description="Delhi, Agra and Jaipur, in as many days as you have — pick a duration below to see the full itinerary, or add on Ranthambore, Udaipur, Pushkar and more."
-        image="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="The Taj Mahal at sunrise, Agra"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

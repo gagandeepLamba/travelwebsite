@@ -8,6 +8,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { getPackagesByCategory } from "@/lib/data/packages";
 import { packageCategories, siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Jaipur", 1);
 
 export async function generateMetadata({
   searchParams,
@@ -53,8 +56,8 @@ export default async function PackagesPage({
             ? cat.description
             : "Every itinerary here is a starting point — share your dates and interests and we'll tailor it just for you."
         }
-        image="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Scenic travel destination with mountains and a lake"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <div className="mt-8">

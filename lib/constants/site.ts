@@ -81,13 +81,14 @@ export const siteConfig = {
     pinterest: "https://pinterest.com/planourtravel",
   },
   stats: [
-    { label: "Years planning trips", value: 13, suffix: "+" },
-    { label: "Happy travellers", value: 25000, suffix: "+" },
+    // Calculated so it always matches the "founded" year above.
+    { label: "Years planning trips", value: new Date().getFullYear() - 2012, suffix: "+" },
+    { label: "Destination guides", value: 17, suffix: "" },
     { label: "Destinations covered", value: 60, suffix: "+" },
     { label: "Ready-made itineraries", value: 280, suffix: "+" },
   ],
   trustBadges: [
-    "MCA Registered Company",
+    "Registered Pvt. Ltd. Company",
     "Secure Payment Gateway",
     "24/7 Traveller Support",
     "Handpicked Local Experiences",

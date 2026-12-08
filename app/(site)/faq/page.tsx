@@ -12,6 +12,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
 import { faqs } from "@/lib/data/faqs";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Varanasi", 0);
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -36,8 +39,8 @@ export default function FaqPage() {
         eyebrow="Need to know"
         title="Frequently asked questions"
         description="Can't find what you're looking for? Chat with us on the widget in the corner, or reach out on WhatsApp."
-        image="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Traveller planning a trip with a notebook and coffee"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="mx-auto max-w-3xl pt-12 sm:pt-16">
         <div className="space-y-10">

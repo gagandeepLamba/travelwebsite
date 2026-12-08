@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { sikkimSlugs } from "@/lib/data/packages/sikkim";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Gangtok", 0);
 
 export const metadata: Metadata = {
   title: "Sikkim Tour Packages",
@@ -36,8 +39,8 @@ export default function SikkimTourPage() {
         eyebrow="Land of the thunder dragon's neighbour"
         title="Sikkim Tour Packages"
         description="Gangtok's monasteries, Pelling's Kanchenjunga views and North Sikkim's high-altitude lakes — pick a duration below."
-        image="https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Himalayan hill town in Sikkim"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

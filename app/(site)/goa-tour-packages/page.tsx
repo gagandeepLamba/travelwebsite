@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { goaSlugs } from "@/lib/data/packages/goa";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Goa", 0);
 
 export const metadata: Metadata = {
   title: "Goa Tour Packages",
@@ -36,8 +39,8 @@ export default function GoaTourPage() {
         eyebrow="Sun, sand, sea"
         title="Goa Tour Packages"
         description="North Goa's beaches and nightlife, South Goa's quiet shores and heritage churches — pick a duration below, or add on Dudhsagar, Gokarna or Hampi."
-        image="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Palm-fringed beach in Goa"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

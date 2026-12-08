@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { buddhistCircuitSlugs } from "@/lib/data/packages/buddhist-circuit";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Bodh Gaya", 0);
 
 export const metadata: Metadata = {
   title: "Buddhist Circuit Tour Packages",
@@ -36,8 +39,8 @@ export default function BuddhistCircuitTourPage() {
         eyebrow="In the footsteps of the Buddha"
         title="Buddhist Circuit Tour Packages"
         description="Enlightenment at Bodh Gaya, the first sermon at Sarnath, and Buddha's final resting place at Kushinagar — pick a duration below, or extend to Lumbini and the Taj Mahal."
-        image="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Ancient Indian heritage architecture on the Buddhist circuit"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

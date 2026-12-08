@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // the workspace root if a stray lockfile exists higher up the filesystem.
   outputFileTracingRoot: path.join(__dirname),
   images: {
+    // Local originals are full resolution; visitors get resized AVIF/WebP.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "i.pravatar.cc" },

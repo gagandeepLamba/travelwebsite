@@ -15,7 +15,7 @@ import { CtaBanner } from "@/components/home/cta-banner";
 export const metadata: Metadata = {
   title: "India Tour Packages, International Holidays & Yoga Retreats",
   description:
-    "Golden Triangle, Rajasthan, Kashmir, Kerala, Char Dham and 15+ more ready-made itineraries, plus international getaways and Rishikesh yoga retreats — book with a government-registered travel agency, or ask us for a fully custom itinerary.",
+    "Golden Triangle, Rajasthan, Kashmir, Kerala, Char Dham and 15+ more ready-made itineraries, plus international getaways and Rishikesh yoga retreats — book with a registered Delhi travel company, or ask us for a fully custom itinerary.",
   alternates: { canonical: "/" },
 };
 

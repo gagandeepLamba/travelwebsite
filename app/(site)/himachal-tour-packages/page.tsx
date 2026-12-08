@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { himachalSlugs } from "@/lib/data/packages/himachal";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Manali", 0);
 
 export const metadata: Metadata = {
   title: "Himachal Pradesh Tour Packages",
@@ -36,8 +39,8 @@ export default function HimachalTourPage() {
         eyebrow="Land of snow"
         title="Himachal Pradesh Tour Packages"
         description="Shimla's colonial charm, Manali's valleys and the high-desert drama of Spiti — pick a duration below, from a quick Shimla break to the full Complete Himachal Tour."
-        image="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Himalayan mountain range in Himachal Pradesh"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

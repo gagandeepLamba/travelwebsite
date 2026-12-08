@@ -11,6 +11,9 @@ import { getPackageBySlug } from "@/lib/data/packages";
 import { lehLadakhSlugs } from "@/lib/data/packages/leh-ladakh";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Pangong Lake", 0);
 
 export const metadata: Metadata = {
   title: "Leh Ladakh Tour Packages",
@@ -36,8 +39,8 @@ export default function LehLadakhTourPage() {
         eyebrow="High-altitude desert"
         title="Leh Ladakh Tour Packages"
         description="Moon-like landscapes, high mountain passes and impossibly blue lakes — pick a duration below, from a quick 5-day taster to the full Ultimate Ladakh Expedition."
-        image="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Mountain lake and peaks in Ladakh"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <JsonLd

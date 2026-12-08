@@ -10,6 +10,9 @@ import { breadcrumbSchema } from "@/lib/seo/schema";
 import { notFound } from "next/navigation";
 import { hasTestimonials, testimonials } from "@/lib/data/testimonials";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Munnar", 1);
 
 export const metadata: Metadata = {
   title: "Traveller Testimonials",
@@ -32,8 +35,8 @@ export default function TestimonialsPage() {
         eyebrow="Traveller stories"
         title="In our travellers’ words"
         description="Every trip is different, but the feeling of coming home already planning the next one is something our travellers keep telling us about."
-        image="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Happy travellers celebrating on a mountain trail"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
       <Container className="pt-12 sm:pt-16">
         <StaggerGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

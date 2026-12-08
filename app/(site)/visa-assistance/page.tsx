@@ -10,6 +10,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { themeContent } from "@/lib/data/theme-content";
 import { siteConfig } from "@/lib/constants/site";
+import { placePhoto } from "@/lib/data/package-images";
+
+const banner = placePhoto("Jodhpur", 0);
 
 export const metadata: Metadata = {
   title: "Visa Assistance",
@@ -54,8 +57,8 @@ export default function VisaAssistancePage() {
         eyebrow="Visa assistance"
         title="Visa paperwork, handled for you"
         description="Document checklists, application support and status tracking — so visa paperwork is one less thing to worry about."
-        image="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1920&q=80&auto=format&fit=crop"
-        imageAlt="Passport and travel documents on a desk"
+        image={banner.url}
+        imageAlt={banner.alt}
       />
 
       <Container className="pt-12 sm:pt-16">
