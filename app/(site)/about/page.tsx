@@ -18,7 +18,7 @@ import { siteConfig } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${siteConfig.name} — a full-service travel company crafting bespoke India tours, international getaways, yoga retreats and luxury train journeys since ${siteConfig.founded}.`,
+  description: `Learn about ${siteConfig.name} — a Delhi travel company planning India tours, pilgrimages, yoga retreats and trips abroad since ${siteConfig.founded}.`,
   alternates: { canonical: "/about" },
 };
 

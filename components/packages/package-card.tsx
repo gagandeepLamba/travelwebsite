@@ -51,10 +51,12 @@ export function PackageCard({ pkg, priority = false }: { pkg: TourPackage; prior
               <Clock className="size-3.5" />
               {pkg.duration.nights}N / {pkg.duration.days}D
             </span>
-            <span className="flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
-              <Star className="size-3.5 fill-gold text-gold" />
-              {pkg.rating.toFixed(1)}
-            </span>
+            {pkg.rating != null && (
+              <span className="flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
+                <Star className="size-3.5 fill-gold text-gold" />
+                {pkg.rating.toFixed(1)}
+              </span>
+            )}
           </div>
         </div>
 
@@ -68,7 +70,9 @@ export function PackageCard({ pkg, priority = false }: { pkg: TourPackage; prior
             <span className="truncate">{pkg.destinations.join(" · ")}</span>
           </p>
 
-          <p className="text-xs text-muted-foreground">{pkg.reviewCount} reviews</p>
+          {pkg.reviewCount != null && (
+            <p className="text-xs text-muted-foreground">{pkg.reviewCount} reviews</p>
+          )}
 
           <div className="mt-auto flex items-end justify-between border-t border-border/70 pt-3">
             <div>

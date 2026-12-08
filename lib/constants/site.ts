@@ -14,9 +14,9 @@ export const siteConfig = {
   name: "Plan Our Travel India",
   shortName: "Plan Our Travel",
   legalName: "Plan Our Travel India Pvt. Ltd.",
-  tagline: "Crafting journeys across India & beyond",
+  tagline: "India tours, pilgrimages & retreats, planned from Delhi",
   description:
-    "Plan Our Travel India is a full-service travel company crafting bespoke India tours, international getaways, yoga retreats and luxury train journeys — designed around you, handled end to end.",
+    "Plan Our Travel India is a Delhi travel company that plans India tours, Char Dham and other pilgrimages, yoga retreats in Rishikesh and trips abroad — with a real planner on the phone from your first enquiry to the drive home.",
   url: resolveSiteUrl(),
   keywords: [
     "India tour packages",
@@ -81,10 +81,10 @@ export const siteConfig = {
     pinterest: "https://pinterest.com/planourtravel",
   },
   stats: [
-    { label: "Years crafting journeys", value: 13, suffix: "+" },
+    { label: "Years planning trips", value: 13, suffix: "+" },
     { label: "Happy travellers", value: 25000, suffix: "+" },
     { label: "Destinations covered", value: 60, suffix: "+" },
-    { label: "Avg. traveller rating", value: 4.8, suffix: "/5" },
+    { label: "Ready-made itineraries", value: 280, suffix: "+" },
   ],
   trustBadges: [
     "MCA Registered Company",
@@ -120,7 +120,7 @@ export const packageCategories = [
   {
     slug: "international-tours",
     label: "International Tours",
-    description: "Dubai, Thailand, Singapore, Mauritius and Malaysia — curated getaways abroad.",
+    description: "Dubai, Thailand, Singapore, Mauritius and Malaysia — short breaks abroad with flights, hotels and visas sorted.",
   },
   {
     slug: "yoga-retreats",

@@ -7,7 +7,7 @@ import {
   tripPlannerSchema,
 } from "@/lib/validations/inquiry";
 import { saveLead } from "@/lib/server/leads";
-import { sendLeadEmail } from "@/lib/server/email";
+import { deliver } from "@/lib/server/deliver";
 
 const inquirySchema = z.union([
   quickInquirySchema.extend({ source: z.literal("quick-inquiry") }),
@@ -44,7 +44,5 @@ export async function POST(request: Request) {
 
   const { source, ...payload } = result.data;
   await saveLead(source, payload);
-  await sendLeadEmail(source, payload);
-
-  return NextResponse.json({ ok: true });
+  return deliver(source, payload);
 }

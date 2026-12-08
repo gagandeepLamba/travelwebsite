@@ -1,9 +1,14 @@
+import { hasTestimonials } from "@/lib/data/testimonials";
+
 import type { MetadataRoute } from "next";
 import { siteConfig, themeTours } from "@/lib/constants/site";
 import { tourPackages } from "@/lib/data/packages";
 import { getPackageHref } from "@/lib/data/theme-registry";
 import { getAllPostSlugs } from "@/lib/sanity/queries";
 import { isSanityConfigured } from "@/sanity/env";
+
+// Bump when package or guide content is edited, so crawlers re-fetch.
+const CONTENT_UPDATED = new Date("2026-12-08");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -17,7 +22,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/visa-assistance`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/custom-itineraries`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/ngo`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${siteConfig.url}/testimonials`, changeFrequency: "monthly", priority: 0.5 },
+    ...(hasTestimonials
+      ? [{ url: `${siteConfig.url}/testimonials`, changeFrequency: "monthly" as const, priority: 0.5 }]
+      : []),
     { url: `${siteConfig.url}/faq`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteConfig.url}/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${siteConfig.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
@@ -25,14 +32,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const themeRoutes: MetadataRoute.Sitemap = themeTours.map((tour) => ({
     url: `${siteConfig.url}${tour.href}`,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
   const packageRoutes: MetadataRoute.Sitemap = tourPackages.map((pkg) => ({
     url: `${siteConfig.url}${getPackageHref(pkg.slug)}`,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "weekly",
     priority: 0.8,
+    images: [pkg.heroImage.url],
   }));
 
   const blogSlugs = isSanityConfigured ? await getAllPostSlugs() : [];

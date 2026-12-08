@@ -10,6 +10,7 @@ import {
 import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { footerLinks, siteConfig } from "@/lib/constants/site";
+import { hasTestimonials } from "@/lib/data/testimonials";
 
 const socialLinks = [
   { href: siteConfig.social.facebook, label: "Facebook", icon: FacebookIcon },
@@ -83,7 +84,10 @@ export function Footer() {
             </div>
           </div>
 
-          <FooterColumn title="Corporate" links={footerLinks.corporate} />
+          <FooterColumn
+            title="Corporate"
+            links={footerLinks.corporate.filter((l) => hasTestimonials || l.href !== "/testimonials")}
+          />
           <FooterColumn title="Services" links={footerLinks.services} />
           <FooterColumn title="Packages" links={footerLinks.packages} />
           <FooterColumn title="Customer Care" links={footerLinks.customerCare} />

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { newsletterSchema } from "@/lib/validations/inquiry";
 import { saveLead } from "@/lib/server/leads";
+import { deliver } from "@/lib/server/deliver";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -19,9 +20,5 @@ export async function POST(request: Request) {
   }
 
   await saveLead("newsletter", result.data);
-
-  // TODO: wire a real email/CRM integration here (e.g. Resend or SMTP) —
-  // this stub only persists submissions to data/leads/leads.jsonl for now.
-
-  return NextResponse.json({ ok: true });
+  return deliver("newsletter", result.data);
 }

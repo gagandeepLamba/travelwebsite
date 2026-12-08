@@ -11,9 +11,11 @@ import {
 } from "@/components/ui/carousel";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
-import { testimonials } from "@/lib/data/testimonials";
+import { hasTestimonials, testimonials } from "@/lib/data/testimonials";
 
 export function TestimonialsSection() {
+  if (!hasTestimonials) return null;
+
   return (
     <section className="py-16 sm:py-24">
       <Container>
@@ -22,7 +24,7 @@ export function TestimonialsSection() {
             Traveller stories
           </p>
           <h2 className="mt-2 font-heading text-3xl font-semibold text-foreground sm:text-4xl">
-            Loved by thousands of travellers
+            In our travellers’ words
           </h2>
         </Reveal>
 

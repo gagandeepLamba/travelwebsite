@@ -1,3 +1,4 @@
+import { hasTestimonials } from "@/lib/data/testimonials";
 import { siteConfig, themeTours, packageCategories } from "@/lib/constants/site";
 import { faqs } from "@/lib/data/faqs";
 
@@ -38,11 +39,16 @@ function buildLlmsTxt(): string {
   );
   lines.push("");
 
+  lines.push(
+    `For every package with its full day-by-day itinerary, prices, inclusions and best season, see [llms-full.txt](${siteConfig.url}/llms-full.txt).`
+  );
+  lines.push("");
+
   lines.push("## Company");
   lines.push(`- [About Us](${siteConfig.url}/about): Company background, values, offices and how we operate.`);
   lines.push(`- [Contact](${siteConfig.url}/contact): Phone, email, WhatsApp and office locations.`);
   lines.push(`- [FAQ](${siteConfig.url}/faq): Direct answers on booking, payments, travel documents and cancellations.`);
-  lines.push(`- [Testimonials](${siteConfig.url}/testimonials): Traveller reviews.`);
+  if (hasTestimonials) lines.push(`- [Testimonials](${siteConfig.url}/testimonials): Traveller reviews.`);
   lines.push(`- [NGO Initiative](${siteConfig.url}/ngo): Our social and community welfare programmes.`);
   lines.push("");
 
@@ -61,7 +67,7 @@ function buildLlmsTxt(): string {
   lines.push(`- [Hotel Booking](${siteConfig.url}/hotel-booking): Discounted hotel rates across India, quoted directly, no markup.`);
   lines.push(`- [Flight Booking](${siteConfig.url}/flight-booking): Domestic and international flight fares, quoted within 3 hours.`);
   lines.push(`- [Visa Assistance](${siteConfig.url}/visa-assistance): Document checklists, application support and status tracking.`);
-  lines.push(`- [Custom Itineraries](${siteConfig.url}/custom-itineraries): Fully bespoke, day-by-day trip planning.`);
+  lines.push(`- [Custom Itineraries](${siteConfig.url}/custom-itineraries): Day-by-day trip planning built from scratch around your dates, budget and pace.`);
   lines.push("");
 
   lines.push("## Frequently asked questions (summary)");

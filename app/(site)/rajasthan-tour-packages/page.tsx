@@ -5,7 +5,8 @@ import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
 import { ThemeOverview } from "@/components/packages/theme-overview";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, itemListSchema } from "@/lib/seo/schema";
+import { getPackageHref } from "@/lib/data/theme-registry";
 import { getPackageBySlug } from "@/lib/data/packages";
 import { rajasthanSlugs } from "@/lib/data/packages/rajasthan";
 import { themeContent } from "@/lib/data/theme-content";
@@ -39,6 +40,12 @@ export default function RajasthanTourPage() {
         imageAlt="Hawa Mahal, the Palace of Winds, Jaipur"
       />
       <Container className="pt-12 sm:pt-16">
+        <JsonLd
+          data={itemListSchema(
+            "Rajasthan Tour Packages",
+            packages.map((p) => ({ name: p.title, url: `${siteConfig.url}${getPackageHref(p.slug)}` }))
+          )}
+        />
         <ThemeTourTabs packages={packages} />
         <ThemeOverview {...themeContent["rajasthan-tour-packages"]} />
       </Container>

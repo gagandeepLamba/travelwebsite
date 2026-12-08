@@ -18,8 +18,9 @@ export interface TourPackage {
   duration: { nights: number; days: number };
   destinations: string[];
   price: { amount: number; currency: "INR"; unit: "per person" | "per couple" };
-  rating: number;
-  reviewCount: number;
+  /** Only set from genuine, verifiable reviews — never placeholder values. */
+  rating?: number;
+  reviewCount?: number;
   summary: string;
   highlights: string[];
   heroImage: TourImage;

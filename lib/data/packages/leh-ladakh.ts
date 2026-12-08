@@ -158,7 +158,7 @@ export const lehLadakhPackages: TourPackage[] = [
     category: "india-tours",
     nights: 7,
     days: 8,
-    route: ["Leh", "Nubra Valley", "Pangong Lake", "Turtuk"],
+    route: ["Leh", "Nubra Valley", "Turtuk", "Pangong Lake"],
     price: 46999,
     flavor: "adventure-focused high-altitude circuit",
     heroImageId: "photo-1518002054494-3a6f94352e9d",

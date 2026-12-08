@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PackageDetail } from "@/components/packages/package-detail";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema, touristTripSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, faqSchema, touristTripSchema } from "@/lib/seo/schema";
+import { packageFaqs, packageMetaDescription, packageMetaTitle } from "@/lib/seo/package-seo";
 import { getPackageBySlug, getRelatedPackages } from "@/lib/data/packages";
 import { getThemeForSlug } from "@/lib/data/theme-registry";
 import { siteConfig } from "@/lib/constants/site";
@@ -38,13 +39,16 @@ export function createThemeDetailRoute({ themePath, themeLabel, slugs }: ThemeDe
     const pkg = getPackageBySlug(slug);
     if (!pkg) return {};
 
+    const title = packageMetaTitle(pkg);
+    const description = packageMetaDescription(pkg);
     return {
-      title: pkg.title,
-      description: pkg.summary,
+      title,
+      description,
       alternates: { canonical: `/${themePath}/${pkg.slug}` },
       openGraph: {
-        title: pkg.title,
-        description: pkg.summary,
+        type: "website",
+        title,
+        description,
         images: [{ url: pkg.heroImage.url, width: 1200, height: 800, alt: pkg.heroImage.alt }],
       },
     };
@@ -62,6 +66,7 @@ export function createThemeDetailRoute({ themePath, themeLabel, slugs }: ThemeDe
     return (
       <div className="pb-16">
         <JsonLd data={touristTripSchema(pkg)} />
+        <JsonLd data={faqSchema(packageFaqs(pkg))} />
         <JsonLd
           data={breadcrumbSchema([
             { name: "Home", url: siteConfig.url },

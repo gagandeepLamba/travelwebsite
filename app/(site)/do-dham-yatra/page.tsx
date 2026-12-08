@@ -5,7 +5,8 @@ import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
 import { ThemeOverview } from "@/components/packages/theme-overview";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, itemListSchema } from "@/lib/seo/schema";
+import { getPackageHref } from "@/lib/data/theme-registry";
 import { getPackageBySlug } from "@/lib/data/packages";
 import { doDhamSlugs } from "@/lib/data/packages/do-dham";
 import { themeContent } from "@/lib/data/theme-content";
@@ -39,6 +40,12 @@ export default function DoDhamYatraPage() {
         imageAlt="Prayer flags in the Himalayas"
       />
       <Container className="pt-12 sm:pt-16">
+        <JsonLd
+          data={itemListSchema(
+            "Do Dham Yatra Packages",
+            packages.map((p) => ({ name: p.title, url: `${siteConfig.url}${getPackageHref(p.slug)}` }))
+          )}
+        />
         <ThemeTourTabs packages={packages} />
         <ThemeOverview {...themeContent["do-dham-yatra"]} />
       </Container>

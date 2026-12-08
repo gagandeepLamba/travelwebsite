@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -141,9 +141,9 @@ export function Hero() {
               variant="outline"
               className="rounded-full border-white/40 bg-white/10 px-6 text-base text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
               nativeButton={false}
-              render={<Link href="/testimonials" />}
+              render={<Link href="/packages" />}
             >
-              <PlayCircle className="size-4" /> Traveller stories
+              <Compass className="size-4" /> Browse all packages
             </Button>
           </motion.div>
 

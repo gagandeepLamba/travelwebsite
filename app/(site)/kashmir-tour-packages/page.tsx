@@ -5,7 +5,8 @@ import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
 import { ThemeOverview } from "@/components/packages/theme-overview";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, itemListSchema } from "@/lib/seo/schema";
+import { getPackageHref } from "@/lib/data/theme-registry";
 import { getPackageBySlug } from "@/lib/data/packages";
 import { kashmirSlugs } from "@/lib/data/packages/kashmir";
 import { themeContent } from "@/lib/data/theme-content";
@@ -39,6 +40,12 @@ export default function KashmirTourPage() {
         imageAlt="Snow-capped Himalayan peaks above Kashmir"
       />
       <Container className="pt-12 sm:pt-16">
+        <JsonLd
+          data={itemListSchema(
+            "Kashmir Tour Packages",
+            packages.map((p) => ({ name: p.title, url: `${siteConfig.url}${getPackageHref(p.slug)}` }))
+          )}
+        />
         <ThemeTourTabs packages={packages} />
         <ThemeOverview {...themeContent["kashmir-tour-packages"]} />
       </Container>

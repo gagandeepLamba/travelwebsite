@@ -202,7 +202,7 @@ export const rajasthanPackages: TourPackage[] = [
     category: "india-tours",
     nights: 8,
     days: 9,
-    route: ["Delhi", "Jaipur", "Pushkar", "Jodhpur", "Jaisalmer", "Udaipur"],
+    route: ["Delhi", "Jaipur", "Pushkar", "Udaipur", "Jodhpur", "Jaisalmer"],
     price: 49999,
     flavor: "royal heritage circuit",
     heroImageId: CITY_PALACE.id,

@@ -23,6 +23,7 @@ import {
 } from "@/components/icons/social-icons";
 import { packageCategories, siteConfig, themeTours } from "@/lib/constants/site";
 import { cn } from "@/lib/utils";
+import { hasTestimonials } from "@/lib/data/testimonials";
 
 const primaryLinks = [
   { label: "Home", href: "/" },
@@ -30,7 +31,7 @@ const primaryLinks = [
   { label: "Flight Booking", href: "/flight-booking" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Testimonials", href: "/testimonials" },
+  ...(hasTestimonials ? [{ label: "Testimonials", href: "/testimonials" }] : []),
   { label: "FAQ", href: "/faq" },
 ];
 

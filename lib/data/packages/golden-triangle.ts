@@ -258,7 +258,7 @@ export const goldenTrianglePackages: TourPackage[] = [
     category: "india-tours",
     nights: 10,
     days: 11,
-    route: ["Delhi", "Agra", "Jaipur", "Jodhpur", "Udaipur", "Jaisalmer"],
+    route: ["Delhi", "Agra", "Jaipur", "Udaipur", "Jodhpur", "Jaisalmer"],
     price: 57999,
     flavor: "grand heritage circuit",
     heroImageId: "photo-1477587458883-47145ed94245",

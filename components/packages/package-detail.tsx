@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { packageCategories, siteConfig } from "@/lib/constants/site";
 import type { TourPackage } from "@/lib/types";
+import { packageFaqs } from "@/lib/seo/package-seo";
 
 export function PackageDetail({
   pkg,
@@ -51,9 +52,11 @@ export function PackageDetail({
             <span className="flex items-center gap-1.5">
               <MapPin className="size-4" /> {pkg.destinations.join(" · ")}
             </span>
-            <span className="flex items-center gap-1.5">
-              <Star className="size-4 fill-gold text-gold" /> {pkg.rating.toFixed(1)} ({pkg.reviewCount} reviews)
-            </span>
+            {pkg.rating != null && (
+              <span className="flex items-center gap-1.5">
+                <Star className="size-4 fill-gold text-gold" /> {pkg.rating.toFixed(1)} ({pkg.reviewCount} reviews)
+              </span>
+            )}
           </div>
         </Container>
       </div>
@@ -140,6 +143,22 @@ export function PackageDetail({
                     ))}
                   </ul>
                 </div>
+              </section>
+            </Reveal>
+
+            <Reveal delay={0.2}>
+              <section className="mt-10">
+                <h2 className="font-heading text-2xl font-semibold text-foreground">
+                  Questions about this trip
+                </h2>
+                <Accordion className="mt-4">
+                  {packageFaqs(pkg).map((faq, i) => (
+                    <AccordionItem key={faq.question} value={i}>
+                      <AccordionTrigger>{faq.question}</AccordionTrigger>
+                      <AccordionContent>{faq.answer}</AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </section>
             </Reveal>
           </div>

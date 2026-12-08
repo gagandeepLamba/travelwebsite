@@ -6,6 +6,7 @@ export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
+    "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
@@ -54,30 +55,73 @@ export function faqSchema(items: Pick<FaqItem, "question" | "answer">[]) {
   };
 }
 
+const touristTypes: Record<string, string> = {
+  "india-tours": "Sightseeing and heritage travellers",
+  "spiritual-tours": "Pilgrims and spiritual travellers",
+  "yoga-retreats": "Yoga and wellness travellers",
+  honeymoon: "Couples and honeymooners",
+  "luxury-trains": "Luxury rail travellers",
+  "international-tours": "International leisure travellers",
+};
+
 export function touristTripSchema(pkg: TourPackage) {
+  const url = `${siteConfig.url}${getPackageHref(pkg.slug)}`;
   return {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
+    "@id": `${url}#trip`,
     name: pkg.title,
     description: pkg.summary,
-    image: pkg.heroImage.url,
-    touristType: pkg.category,
-    itinerary: pkg.itinerary.map((day) => ({
-      "@type": "TouristAttraction",
-      name: day.title,
-      description: day.description,
-    })),
+    url,
+    image: [pkg.heroImage.url, ...pkg.gallery.map((g) => g.url)],
+    touristType: touristTypes[pkg.category] ?? pkg.category,
+    // TouristTrip.itinerary expects the places visited, in order.
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: pkg.destinations.length,
+      itemListElement: pkg.destinations.map((place, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "TouristDestination", name: place, containedInPlace: { "@type": "Country", name: "India" } },
+      })),
+    },
+    subjectOf: {
+      "@type": "CreativeWork",
+      name: `${pkg.title} day-by-day itinerary`,
+      text: pkg.itinerary.map((d) => `Day ${d.day}: ${d.title}. ${d.description}`).join(" "),
+    },
+    provider: { "@type": "TravelAgency", "@id": `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url },
     offers: {
       "@type": "Offer",
       price: pkg.price.amount,
       priceCurrency: pkg.price.currency,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: pkg.price.amount,
+        priceCurrency: pkg.price.currency,
+        referenceQuantity: {
+          "@type": "QuantitativeValue",
+          value: pkg.price.unit === "per couple" ? 2 : 1,
+          unitText: pkg.price.unit,
+        },
+      },
       availability: "https://schema.org/InStock",
-      url: `${siteConfig.url}${getPackageHref(pkg.slug)}`,
+      url,
+      seller: { "@id": `${siteConfig.url}/#organization` },
     },
-    // No aggregateRating here deliberately: the star ratings shown in the UI
-    // are placeholder content, not genuine user-submitted reviews. Emitting
-    // them as AggregateRating structured data would violate Google's review
-    // markup policy — replace this once real review data exists.
+    // No aggregateRating: only add one from genuine, verifiable reviews
+    // (Google's review-snippet policy and BIS IS 19000:2022).
+  };
+}
+
+/** Lists the packages on a theme page, so search and AI engines see the set. */
+export function itemListSchema(name: string, items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, url: item.url })),
   };
 }
 

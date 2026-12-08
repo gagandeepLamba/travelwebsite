@@ -1,10 +1,10 @@
-import { CalendarDays, Globe2, Star, Users } from "lucide-react";
+import { CalendarDays, Globe2, Route, Users } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { AnimatedCounter } from "@/components/motion/animated-counter";
 import { siteConfig } from "@/lib/constants/site";
 
-const icons = [CalendarDays, Users, Globe2, Star];
+const icons = [CalendarDays, Users, Globe2, Route];
 
 export function AchievementsSection() {
   const yearsActive = new Date().getFullYear() - siteConfig.founded;
@@ -17,10 +17,10 @@ export function AchievementsSection() {
             Established excellence
           </p>
           <h2 className="mt-2 font-heading text-2xl font-semibold text-foreground sm:text-3xl">
-            {yearsActive}+ years of crafting journeys
+            {yearsActive}+ years of planning trips
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Trusted by thousands of travellers — our track record speaks for itself.
+            Families, pilgrims, honeymooners and solo travellers — planned one trip at a time.
           </p>
         </Reveal>
 

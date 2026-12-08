@@ -7,7 +7,8 @@ import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
-import { testimonials } from "@/lib/data/testimonials";
+import { notFound } from "next/navigation";
+import { hasTestimonials, testimonials } from "@/lib/data/testimonials";
 import { siteConfig } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
 };
 
 export default function TestimonialsPage() {
+  if (!hasTestimonials) notFound();
+
   return (
     <div className="pb-16">
       <JsonLd
@@ -27,7 +30,7 @@ export default function TestimonialsPage() {
       />
       <PageBanner
         eyebrow="Traveller stories"
-        title="Loved by thousands of travellers"
+        title="In our travellers’ words"
         description="Every trip is different, but the feeling of coming home already planning the next one is something our travellers keep telling us about."
         image="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80&auto=format&fit=crop"
         imageAlt="Happy travellers celebrating on a mountain trail"

@@ -98,9 +98,11 @@ function ThemeTourListRow({ pkg }: { pkg: TourPackage }) {
           <span className="flex items-center gap-1.5">
             <MapPin className="size-4" /> {pkg.destinations.join(" · ")}
           </span>
-          <span className="flex items-center gap-1.5">
-            <Star className="size-4 fill-gold text-gold" /> {pkg.rating.toFixed(1)} ({pkg.reviewCount})
-          </span>
+          {pkg.rating != null && (
+            <span className="flex items-center gap-1.5">
+              <Star className="size-4 fill-gold text-gold" /> {pkg.rating.toFixed(1)} ({pkg.reviewCount})
+            </span>
+          )}
         </div>
         <p className="line-clamp-2 text-sm text-muted-foreground">{pkg.summary}</p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
