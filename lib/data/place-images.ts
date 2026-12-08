@@ -227,7 +227,7 @@ export const placeImages: Record<string, TourImage[]> = {
     },
     {
       "url": "/images/places/jaipur-ko7srnthiwo.jpg",
-      "alt": "Courtyard of Amber Fort, Jaipur",
+      "alt": "Courtyard of Amber Fort, Jaipur, Rajasthan",
       "width": 5184,
       "height": 3456,
       "credit": {
