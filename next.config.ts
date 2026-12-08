@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "cdn.sanity.io" },
     ],
   },
+  experimental: {
+    // Run PostCSS/webpack loaders in worker threads instead of child processes
+    // that talk to Turbopack over loopback TCP, which some build sandboxes block.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
 };
 
 export default nextConfig;
