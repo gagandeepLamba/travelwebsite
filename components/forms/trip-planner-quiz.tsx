@@ -1,5 +1,6 @@
 "use client";
 
+import { PrivacyNote } from "@/components/forms/privacy-note";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -305,6 +306,7 @@ export function TripPlannerQuiz() {
             </Button>
           )}
         </div>
+        {isLastStep && <PrivacyNote className="mt-3" />}
       </form>
     </div>
   );

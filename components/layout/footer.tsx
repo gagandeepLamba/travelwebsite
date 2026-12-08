@@ -10,6 +10,7 @@ import {
 import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { footerLinks, siteConfig } from "@/lib/constants/site";
+import { CookieSettingsLink } from "@/components/consent/cookie-settings-link";
 import { hasTestimonials } from "@/lib/data/testimonials";
 
 const socialLinks = [
@@ -146,6 +147,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
           </p>
+          <CookieSettingsLink />
           <div className="flex flex-wrap gap-1.5">
             {siteConfig.trustBadges.map((badge) => (
               <span

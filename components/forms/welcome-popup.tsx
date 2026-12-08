@@ -12,7 +12,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { welcomePopupSchema, type WelcomePopupInput } from "@/lib/validations/inquiry";
 import { trackEvent } from "@/lib/analytics";
+import { CONSENT_EVENT, readConsent } from "@/lib/consent";
 import { Honeypot, honeypotValue } from "@/components/forms/honeypot";
+import { PrivacyNote } from "@/components/forms/privacy-note";
 
 const SHOW_DELAY_MS = 4000;
 const SEEN_KEY = "pot-welcome-popup-seen"; // sessionStorage: once per visit
@@ -38,14 +40,24 @@ export function WelcomePopup() {
     } catch {
       return;
     }
-    const timer = setTimeout(() => {
-      setOpen(true);
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {}
-      trackEvent("welcome_popup_shown");
-    }, SHOW_DELAY_MS);
-    return () => clearTimeout(timer);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      if (timer) return;
+      timer = setTimeout(() => {
+        setOpen(true);
+        try {
+          sessionStorage.setItem(SEEN_KEY, "1");
+        } catch {}
+        trackEvent("welcome_popup_shown");
+      }, SHOW_DELAY_MS);
+    };
+    // Don't stack the popup on top of the cookie banner: wait for a choice first.
+    if (readConsent()) start();
+    window.addEventListener(CONSENT_EVENT, start);
+    return () => {
+      window.removeEventListener(CONSENT_EVENT, start);
+      if (timer) clearTimeout(timer);
+    };
   }, [pathname]);
 
   async function onSubmit(data: WelcomePopupInput, event?: React.BaseSyntheticEvent) {
@@ -100,7 +112,7 @@ export function WelcomePopup() {
             {submitting ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
             Get a free quote
           </Button>
-          <p className="text-center text-xs text-muted-foreground">No spam. We only use this to plan your trip.</p>
+          <PrivacyNote className="text-center" />
         </form>
       </DialogContent>
     </Dialog>

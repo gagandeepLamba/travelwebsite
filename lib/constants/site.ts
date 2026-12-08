@@ -194,5 +194,6 @@ export const footerLinks = {
     { label: "Contact Us", href: "/contact" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Privacy Policy", href: "/privacy" },
+    { label: "Cookie Policy", href: "/cookies" },
   ],
 } as const;

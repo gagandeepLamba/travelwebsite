@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { Honeypot, honeypotValue } from "@/components/forms/honeypot";
+import { PrivacyNote } from "@/components/forms/privacy-note";
 
 export function QuickInquiryForm({ className }: { className?: string }) {
   const [submitting, setSubmitting] = useState(false);
@@ -65,7 +66,7 @@ export function QuickInquiryForm({ className }: { className?: string }) {
           Plan your trip in 60 seconds
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Share a few details and a travel expert calls you back — no spam, ever.
+          Share a few details and a travel expert calls you back. No spam, ever.
         </p>
       </div>
 
@@ -132,6 +133,7 @@ export function QuickInquiryForm({ className }: { className?: string }) {
         )}
         Get a free quote
       </Button>
+      <PrivacyNote className="sm:col-span-2 text-center" />
     </form>
   );
 }

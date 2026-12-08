@@ -87,7 +87,8 @@ export function ChatWidget() {
     if (seen || hasOpenedOnce) return;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
     const showTimer = setInterval(() => {
-      if (document.querySelector('[data-slot="dialog-content"]')) return; // wait for the popup to close
+      // Wait until the enquiry popup and the cookie banner are out of the way.
+      if (document.querySelector('[data-slot="dialog-content"], [data-cookie-banner]')) return;
       clearInterval(showTimer);
       setTeaser(true);
       try {
@@ -162,7 +163,16 @@ export function ChatWidget() {
     leadDataRef.current = {};
     updateLeadData({ tripType: value, tripTypeLabel: label });
     setQuickReplies([]);
-    await pushBotTyping(`Great choice! What's your name?`);
+    await pushBotTyping(
+      <p>
+        Great choice! I&apos;ll ask for your name, email and phone so a planner can send your quote. We use them only
+        for your trip (see our{" "}
+        <Link href="/privacy" className="underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        ). What&apos;s your name?
+      </p>
+    );
     setFlowStep("awaiting-name");
   }
 

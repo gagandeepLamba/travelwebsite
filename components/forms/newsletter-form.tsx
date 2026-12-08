@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { newsletterSchema, type NewsletterInput } from "@/lib/validations/inquiry";
 import { trackEvent } from "@/lib/analytics";
 import { Honeypot, honeypotValue } from "@/components/forms/honeypot";
+import { PrivacyNote } from "@/components/forms/privacy-note";
 
 export function NewsletterForm({ className }: { className?: string }) {
   const [submitting, setSubmitting] = useState(false);
@@ -57,6 +58,7 @@ export function NewsletterForm({ className }: { className?: string }) {
       {errors.email && (
         <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>
       )}
+      <PrivacyNote className="mt-1.5" newsletter />
     </form>
   );
 }
