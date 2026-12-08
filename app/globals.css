@@ -161,3 +161,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* A slim scrollbar that stays visible, so people can tell a list scrolls. */
+@utility visible-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--primary) 55%, transparent) transparent;
+  scrollbar-gutter: stable;
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: color-mix(in oklab, var(--muted-foreground) 12%, transparent);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--primary) 55%, transparent);
+    border-radius: 9999px;
+  }
+}

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Mail, MessageCircle, Menu, Phone } from "lucide-react";
+import { ChevronDown, ChevronsDown, Mail, MessageCircle, Menu, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -166,7 +166,7 @@ export function Header() {
                   <p className="px-3 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                     Popular circuits
                   </p>
-                  <div className="no-scrollbar max-h-80 overflow-y-auto">
+                  <ScrollHintList>
                     {themeTours.map((tour) => (
                       <Link
                         key={tour.href}
@@ -176,7 +176,7 @@ export function Header() {
                         {tour.label}
                       </Link>
                     ))}
-                  </div>
+                  </ScrollHintList>
                 </div>
               </div>
             </div>
@@ -306,6 +306,48 @@ function SheetFooterActions() {
       >
         Plan My Trip
       </SheetClose>
+    </div>
+  );
+}
+
+/**
+ * A scrolling list that makes the scroll obvious: a visible scrollbar, a fade
+ * over the bottom edge and a "Scroll for more" hint, both of which disappear
+ * once the end of the list is reached.
+ */
+function ScrollHintList({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [atEnd, setAtEnd] = useState(false);
+
+  function update() {
+    const el = ref.current;
+    if (el) setAtEnd(el.scrollTop + el.clientHeight >= el.scrollHeight - 4);
+  }
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="relative">
+      <div ref={ref} onScroll={update} className="visible-scrollbar max-h-80 overflow-y-auto pr-1">
+        {children}
+      </div>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end justify-center bg-gradient-to-t from-popover via-popover/85 to-transparent pb-1 transition-opacity duration-200 ${
+          atEnd ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <span className="flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+          <ChevronsDown className="size-3.5 animate-bounce motion-reduce:animate-none" />
+          Scroll for more
+        </span>
+      </div>
     </div>
   );
 }
