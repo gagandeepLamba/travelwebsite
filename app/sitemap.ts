@@ -1,5 +1,4 @@
 import { hasTestimonials } from "@/lib/data/testimonials";
-
 import type { MetadataRoute } from "next";
 import { siteConfig, themeTours } from "@/lib/constants/site";
 import { tourPackages } from "@/lib/data/packages";
@@ -9,6 +8,14 @@ import { isSanityConfigured } from "@/sanity/env";
 
 // Bump when package or guide content is edited, so crawlers re-fetch.
 const CONTENT_UPDATED = new Date("2026-12-08");
+
+// Next.js writes image URLs into <image:loc> without XML-escaping them, so a
+// raw "&" (as in Unsplash query strings) makes the whole sitemap unparseable.
+// Image entries must also be absolute URLs.
+function sitemapImageUrl(src: string): string {
+  const absolute = src.startsWith("/") ? `${siteConfig.url}${src}` : src;
+  return absolute.replace(/&/g, "&amp;");
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -42,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: CONTENT_UPDATED,
     changeFrequency: "weekly",
     priority: 0.8,
-    images: [pkg.heroImage.url],
+    images: [sitemapImageUrl(pkg.heroImage.url)],
   }));
 
   const blogSlugs = isSanityConfigured ? await getAllPostSlugs() : [];

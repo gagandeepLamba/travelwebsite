@@ -1,6 +1,9 @@
-import { siteConfig } from "@/lib/constants/site";
+import { siteConfig, themeTours } from "@/lib/constants/site";
 import { getPackageHref } from "@/lib/data/theme-registry";
 import type { FaqItem, TourPackage } from "@/lib/types";
+
+/** Schema.org needs absolute URLs; local photos are stored as site paths. */
+const absoluteUrl = (src: string) => (src.startsWith("/") ? `${siteConfig.url}${src}` : src);
 
 export function organizationSchema() {
   return {
@@ -51,6 +54,14 @@ export function organizationSchema() {
       addressCountry: "IN",
     },
     sameAs: Object.values(siteConfig.social),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Tour packages",
+      itemListElement: themeTours.map((theme) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: theme.label, url: `${siteConfig.url}${theme.href}`, serviceType: "Tour package" },
+      })),
+    },
   };
 }
 
@@ -100,7 +111,7 @@ export function touristTripSchema(pkg: TourPackage) {
     name: pkg.title,
     description: pkg.summary,
     url,
-    image: [pkg.heroImage.url, ...pkg.gallery.map((g) => g.url)],
+    image: [...new Set([pkg.heroImage.url, ...pkg.gallery.map((g) => g.url)])].map(absoluteUrl),
     touristType: touristTypes[pkg.category] ?? pkg.category,
     // TouristTrip.itinerary expects the places visited, in order.
     itinerary: {
@@ -109,7 +120,7 @@ export function touristTripSchema(pkg: TourPackage) {
       itemListElement: pkg.destinations.map((place, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        item: { "@type": "TouristDestination", name: place, containedInPlace: { "@type": "Country", name: "India" } },
+        item: { "@type": "TouristDestination", name: place },
       })),
     },
     subjectOf: {
@@ -138,6 +149,68 @@ export function touristTripSchema(pkg: TourPackage) {
     },
     // No aggregateRating: only add one from genuine, verifiable reviews
     // (Google's review-snippet policy and BIS IS 19000:2022).
+  };
+}
+
+/**
+ * Homepage graph: the website, the page itself and the tours shown on it,
+ * each as a TouristTrip with its starting-price Offer.
+ */
+export function homepageSchema(packages: TourPackage[]) {
+  const site = siteConfig.url;
+  const org = { "@id": `${site}/#organization` };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${site}/#website`,
+        url: site,
+        name: siteConfig.name,
+        description: siteConfig.description,
+        inLanguage: "en-IN",
+        publisher: org,
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${site}/#webpage`,
+        url: site,
+        name: `${siteConfig.name}: India tour packages, international holidays and yoga retreats`,
+        isPartOf: { "@id": `${site}/#website` },
+        about: org,
+        inLanguage: "en-IN",
+        mainEntity: { "@id": `${site}/#popular-tours` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${site}/#popular-tours`,
+        name: "Popular tour packages",
+        numberOfItems: packages.length,
+        itemListElement: packages.map((pkg, i) => {
+          const url = `${site}${getPackageHref(pkg.slug)}`;
+          return {
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "TouristTrip",
+              "@id": `${url}#trip`,
+              name: pkg.title,
+              url,
+              image: absoluteUrl(pkg.heroImage.url),
+              description: pkg.summary,
+              provider: org,
+              offers: {
+                "@type": "Offer",
+                price: pkg.price.amount,
+                priceCurrency: pkg.price.currency,
+                url,
+                availability: "https://schema.org/InStock",
+              },
+            },
+          };
+        }),
+      },
+    ],
   };
 }
 

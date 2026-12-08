@@ -11,6 +11,19 @@ import { ComparisonSection } from "@/components/home/comparison-section";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { BlogPreview } from "@/components/home/blog-preview";
 import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { homepageSchema } from "@/lib/seo/schema";
+import { getPackageBySlug, getPackagesByCategory } from "@/lib/data/packages";
+import type { TourPackage } from "@/lib/types";
+
+// The tours visible on the homepage (best sellers + the "All" tab of the
+// featured grid), for the structured-data ItemList.
+const homepageTours: TourPackage[] = [
+  ...["ayodhya-varanasi-prayagraj", "char-dham-yatra", "yoga-teacher-training-rishikesh", "royal-rajasthan-tour"]
+    .map((slug) => getPackageBySlug(slug))
+    .filter((pkg): pkg is TourPackage => pkg !== undefined),
+  ...getPackagesByCategory().slice(0, 6),
+].filter((pkg, i, all) => all.findIndex((p) => p.slug === pkg.slug) === i);
 
 export const metadata: Metadata = {
   title: "India Tour Packages, International Holidays & Yoga Retreats",
@@ -22,6 +35,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homepageSchema(homepageTours)} />
       <Hero />
       <AchievementsSection />
       <FeaturedPackages />
