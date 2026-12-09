@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Srinagar", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Kashmir Tour Packages",
   description:
-    "Every Kashmir tour package in one place — Srinagar, Gulmarg, Pahalgam and Sonmarg in any combination, plus honeymoon, Leh Ladakh, Vaishno Devi and seasonal tulip, autumn and snow tours.",
+    "Kashmir tour packages for Srinagar, Gulmarg, Pahalgam and Sonmarg, with honeymoon, Ladakh and Vaishno Devi add-ons and tulip, autumn and snow tours.",
   alternates: { canonical: "/kashmir-tour-packages" },
-};
+});
 
 export default function KashmirTourPage() {
   const packages = kashmirSlugs

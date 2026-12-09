@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import {
   Award,
   Compass,
@@ -19,11 +20,11 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Taj Mahal", 1);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "About Us",
   description: `Learn about ${siteConfig.name} — a Delhi travel company planning India tours, pilgrimages, yoga retreats and trips abroad since ${siteConfig.founded}.`,
   alternates: { canonical: "/about" },
-};
+});
 
 const values = [
   {

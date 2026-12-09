@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Hero } from "@/components/home/hero";
 import { AchievementsSection } from "@/components/home/achievements-section";
 import { SpecialityTours } from "@/components/home/speciality-tours";
@@ -25,12 +26,12 @@ const homepageTours: TourPackage[] = [
   ...getPackagesByCategory().slice(0, 6),
 ].filter((pkg, i, all) => all.findIndex((p) => p.slug === pkg.slug) === i);
 
-export const metadata: Metadata = {
-  title: "India Tour Packages, International Holidays & Yoga Retreats",
+export const metadata: Metadata = withSocial({
+  title: { absolute: "India Tour Packages & Holidays | Plan Our Travel India" },
   description:
-    "Golden Triangle, Rajasthan, Kashmir, Kerala, Char Dham and 15+ more ready-made itineraries, plus international getaways and Rishikesh yoga retreats — book with a registered Delhi travel company, or ask us for a fully custom itinerary.",
+    "Golden Triangle, Rajasthan, Kashmir, Kerala and Char Dham tours, holidays abroad and Rishikesh yoga retreats, planned by a registered Delhi travel company.",
   alternates: { canonical: "/" },
-};
+});
 
 export default function HomePage() {
   return (

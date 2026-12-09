@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Manali", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Himachal Pradesh Tour Packages",
   description:
-    "Every Himachal tour package in one place — Shimla, Manali, Dharamshala, Dalhousie, Kasol and the Spiti Valley, plus honeymoon and seasonal snow, apple-blossom and monsoon tours.",
+    "Himachal tour packages for Shimla, Manali, Dharamshala, Dalhousie, Kasol and Spiti Valley, plus honeymoon, snow and apple-blossom season trips.",
   alternates: { canonical: "/himachal-tour-packages" },
-};
+});
 
 export default function HimachalTourPage() {
   const packages = himachalSlugs

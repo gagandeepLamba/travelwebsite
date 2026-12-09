@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Kedarnath", 1);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Jyotirlinga Yatra Packages",
   description:
-    "Every Jyotirlinga yatra package in one place — Ujjain's Mahakaleshwar, state-wise circuits across Madhya Pradesh, Maharashtra, Gujarat and South India, and the full 12 Jyotirlinga Yatra.",
+    "Jyotirlinga yatra packages: Ujjain's Mahakaleshwar, state circuits in Madhya Pradesh, Maharashtra, Gujarat and the South, and the full 12 Jyotirlinga tour.",
   alternates: { canonical: "/jyotirlinga-yatra" },
-};
+});
 
 export default function JyotirlingaYatraPage() {
   const packages = jyotirlingaSlugs

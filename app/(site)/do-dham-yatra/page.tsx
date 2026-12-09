@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Badrinath", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Do Dham Yatra Packages",
   description:
-    "Kedarnath & Badrinath Do Dham Yatra packages — from a quick 5N/6D circuit to combinations with Auli, Chopta, Valley of Flowers, Hemkund Sahib and Triyugi Narayan.",
+    "Kedarnath and Badrinath Do Dham Yatra packages, from a quick 5N/6D circuit to trips adding Auli, Chopta, Valley of Flowers or Hemkund Sahib.",
   alternates: { canonical: "/do-dham-yatra" },
-};
+});
 
 export default function DoDhamYatraPage() {
   const packages = doDhamSlugs

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Pangong Lake", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Leh Ladakh Tour Packages",
   description:
-    "Every Leh Ladakh tour package in one place — Nubra Valley, Pangong Lake, Turtuk, Hanle and Tso Moriri in any combination, plus honeymoon and family-friendly options.",
+    "Leh Ladakh tour packages for Nubra Valley, Pangong Lake, Turtuk, Hanle and Tso Moriri in any combination, with honeymoon and family options.",
   alternates: { canonical: "/leh-ladakh-tour-packages" },
-};
+});
 
 export default function LehLadakhTourPage() {
   const packages = lehLadakhSlugs

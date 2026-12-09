@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { BadgePercent, Clock3, MessageCircle, Phone, Users } from "lucide-react";
 import { Container } from "@/components/layout/container";
@@ -14,12 +15,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Leh", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Flight Booking",
   description:
     "Book flight tickets at discounted rates with Plan Our Travel India — a tailored quote within 3 hours, for every kind of traveller.",
   alternates: { canonical: "/flight-booking" },
-};
+});
 
 const features = [
   {

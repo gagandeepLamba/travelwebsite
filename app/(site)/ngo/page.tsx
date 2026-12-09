@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { HandHeart, Leaf, Sprout, Users } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
@@ -13,12 +14,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Varanasi", 1);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Our NGO Initiative",
   description:
     "Plan Our Travel's social initiative — supporting rural education, health and wellness camps across India.",
   alternates: { canonical: "/ngo" },
-};
+});
 
 const programs = [
   {

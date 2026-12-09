@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Alleppey", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Kerala Tour Packages",
   description:
-    "Every Kerala tour package in one place — Munnar's tea gardens, Alleppey's backwaters, Thekkady's wildlife and Kovalam's beaches, plus a dedicated Kerala honeymoon tour.",
+    "Kerala tour packages for Munnar's tea gardens, Alleppey's backwaters, Thekkady's wildlife and Kovalam's beaches, plus a Kerala honeymoon tour.",
   alternates: { canonical: "/kerala-tour-packages" },
-};
+});
 
 export default function KeralaTourPage() {
   const packages = keralaSlugs

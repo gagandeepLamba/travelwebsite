@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import {
@@ -16,12 +17,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Varanasi", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Frequently Asked Questions",
   description:
     "Answers to common questions about booking, payments, travel documents and our yoga retreats.",
   alternates: { canonical: "/faq" },
-};
+});
 
 const categories = Array.from(new Set(faqs.map((f) => f.category)));
 

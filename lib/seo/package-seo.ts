@@ -23,17 +23,29 @@ function durationLabel(pkg: TourPackage): string {
   return `${pkg.duration.nights}N/${pkg.duration.days}D`;
 }
 
-/** Search-intent title: what people type ("kedarnath yatra package price itinerary"). */
-export function packageMetaTitle(pkg: TourPackage): string {
-  const base = `${pkg.title} (${durationLabel(pkg)})`;
-  return base.length <= 44 ? `${base} — Itinerary & Price` : base;
+const BRAND_SUFFIX = " | Plan Our Travel"; // added by the root title template
+const TITLE_MAX = 60; // about what Google shows before truncating
+
+/**
+ * Search-intent title ("kedarnath yatra package price itinerary") that fits
+ * Google's ~60 characters including the brand suffix. Long tour names drop
+ * the suffix rather than get cut off mid-word.
+ */
+export function packageMetaTitle(pkg: TourPackage): string | { absolute: string } {
+  const base = `${pkg.title} ${durationLabel(pkg)}`;
+  const room = TITLE_MAX - BRAND_SUFFIX.length;
+  if (`${base}: Itinerary & Price`.length <= room) return `${base}: Itinerary & Price`;
+  if (base.length <= room) return base;
+  return { absolute: trimTo(base, TITLE_MAX) };
 }
 
 /** ~155-character description that reads as a sentence, not a keyword list. */
 export function packageMetaDescription(pkg: TourPackage): string {
   const where = pkg.destinations.slice(0, 4).join(", ");
+  // Leading with the tour name keeps similar tours (same towns, same price)
+  // from sharing a description.
   return trimTo(
-    `${pkg.duration.nights} nights in ${where}, from ${inr(pkg.price.amount)} ${pkg.price.unit}. Day-by-day plan, what's included and the best time to go — planned by our Delhi team.`,
+    `${pkg.title}: ${pkg.duration.nights} nights in ${where}, from ${inr(pkg.price.amount)} ${pkg.price.unit}. Day-by-day plan, inclusions and the best time to go.`,
     158
   );
 }

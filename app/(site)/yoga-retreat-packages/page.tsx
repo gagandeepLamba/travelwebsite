@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Rishikesh", 1);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Yoga Retreat Packages",
   description:
-    "Every yoga and wellness retreat in one place — Rishikesh, Goa, Kerala and Dharamshala, plus a certified 200-hour Yoga Teacher Training and specialty detox, corporate and women-only retreats.",
+    "Yoga and wellness retreats in Rishikesh, Goa, Kerala and Dharamshala, a certified 200-hour Yoga Teacher Training, and detox and women-only retreats.",
   alternates: { canonical: "/yoga-retreat-packages" },
-};
+});
 
 export default function YogaRetreatPage() {
   const packages = yogaSlugs

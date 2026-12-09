@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Gangtok", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Sikkim Tour Packages",
   description:
     "Every Sikkim tour package in one place — Gangtok, Pelling, North Sikkim's Lachen-Lachung-Yumthang circuit, the Old Silk Route, and Sikkim honeymoon tours.",
   alternates: { canonical: "/sikkim-tour-packages" },
-};
+});
 
 export default function SikkimTourPage() {
   const packages = sikkimSlugs

@@ -144,7 +144,7 @@ export function Header() {
                   {packageCategories.map((cat) => (
                     <Link
                       key={cat.slug}
-                      href={`/packages?category=${cat.slug}`}
+                      href={`/packages/${cat.slug}`}
                       className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-muted"
                     >
                       <span className="block text-sm font-medium text-foreground">
@@ -246,7 +246,7 @@ export function Header() {
                     key={cat.slug}
                     render={
                       <Link
-                        href={`/packages?category=${cat.slug}`}
+                        href={`/packages/${cat.slug}`}
                         className="block rounded-lg px-2 py-2.5 text-sm font-medium text-foreground hover:bg-background"
                       />
                     }

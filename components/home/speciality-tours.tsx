@@ -15,12 +15,12 @@ import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 const specialityTours = [
   { label: "Senior Tours", icon: PersonStanding, href: "/packages" },
   { label: "Women Special", icon: Venus, href: "/packages" },
-  { label: "Pilgrimage", icon: Landmark, href: "/packages?category=spiritual-tours" },
-  { label: "Spiritual", icon: Flower2, href: "/packages?category=yoga-retreats" },
+  { label: "Pilgrimage", icon: Landmark, href: "/packages/spiritual-tours" },
+  { label: "Spiritual", icon: Flower2, href: "/packages/yoga-retreats" },
   { label: "Wildlife Tours", icon: PawPrint, href: "/packages" },
-  { label: "Honeymoon", icon: Heart, href: "/packages?category=honeymoon" },
+  { label: "Honeymoon", icon: Heart, href: "/packages/honeymoon" },
   { label: "Cruise Tours", icon: Ship, href: "/packages" },
-  { label: "Luxury Trains", icon: TrainFront, href: "/packages?category=luxury-trains" },
+  { label: "Luxury Trains", icon: TrainFront, href: "/packages/luxury-trains" },
 ];
 
 export function SpecialityTours() {

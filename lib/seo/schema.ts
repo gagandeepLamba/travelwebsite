@@ -15,8 +15,8 @@ export function organizationSchema() {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/icon.svg`,
-    image: `${siteConfig.url}/icon.svg`,
+    logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png`, width: 512, height: 512 },
+    image: `${siteConfig.url}/opengraph-image`,
     description: siteConfig.description,
     foundingDate: String(siteConfig.founded),
     telephone: siteConfig.contact.phone,
@@ -242,17 +242,15 @@ export function articleSchema(params: {
     image: params.image ? [params.image] : undefined,
     datePublished: params.publishedAt,
     dateModified: params.updatedAt ?? params.publishedAt,
-    author: {
-      "@type": "Person",
-      name: params.authorName ?? siteConfig.name,
-    },
+    // A named writer is a Person; with no byline the company is the author.
+    author: params.authorName
+      ? { "@type": "Person", name: params.authorName }
+      : { "@type": "Organization", "@id": `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url },
     publisher: {
       "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteConfig.url}/logo.png`,
-      },
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png`, width: 512, height: 512 },
     },
     mainEntityOfPage: {
       "@type": "WebPage",

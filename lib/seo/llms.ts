@@ -54,7 +54,8 @@ export function buildLlmsTxt(): string {
 
   lines.push("## Destination guides & tour packages");
   lines.push(
-    `- [All Packages](${siteConfig.url}/packages): Full catalogue, filterable by category (${packageCategories.map((c) => c.label).join(", ")}).`
+    `- [All Packages](${siteConfig.url}/packages): Full catalogue.`,
+    ...packageCategories.map((c) => `- [${c.label}](${siteConfig.url}/packages/${c.slug}): ${c.description}`)
   );
   for (const tour of themeTours) {
     const key = tour.href.replace(/^\//, "");

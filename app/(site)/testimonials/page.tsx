@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import Image from "next/image";
 import { Quote, Star } from "lucide-react";
 import { Container } from "@/components/layout/container";
@@ -14,11 +15,11 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Munnar", 1);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Traveller Testimonials",
   description: `Read what travellers say about booking with ${siteConfig.name} — real trips, real feedback.`,
   alternates: { canonical: "/testimonials" },
-};
+});
 
 export default function TestimonialsPage() {
   if (!hasTestimonials) notFound();

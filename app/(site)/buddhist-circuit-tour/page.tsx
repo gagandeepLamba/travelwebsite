@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Bodh Gaya", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Buddhist Circuit Tour Packages",
   description:
-    "Every Buddhist Circuit package in one place — Bodh Gaya, Rajgir, Nalanda, Sarnath and Kushinagar, plus cross-border extensions to Lumbini and combinations with the Taj Mahal.",
+    "Buddhist Circuit tours to Bodh Gaya, Rajgir, Nalanda, Sarnath and Kushinagar, with Lumbini extensions and Taj Mahal combinations, planned from Delhi.",
   alternates: { canonical: "/buddhist-circuit-tour" },
-};
+});
 
 export default function BuddhistCircuitTourPage() {
   const packages = buddhistCircuitSlugs

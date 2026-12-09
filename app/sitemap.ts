@@ -1,9 +1,9 @@
 import { hasTestimonials } from "@/lib/data/testimonials";
 import type { MetadataRoute } from "next";
-import { siteConfig, themeTours } from "@/lib/constants/site";
+import { packageCategories, siteConfig, themeTours } from "@/lib/constants/site";
 import { tourPackages } from "@/lib/data/packages";
 import { getPackageHref } from "@/lib/data/theme-registry";
-import { getAllPostSlugs } from "@/lib/sanity/queries";
+import { getAllCategories, getAllPostSlugs } from "@/lib/sanity/queries";
 import { isSanityConfigured } from "@/sanity/env";
 
 // Bump when package or guide content is edited, so crawlers re-fetch.
@@ -21,6 +21,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteConfig.url, changeFrequency: "weekly", priority: 1 },
     { url: `${siteConfig.url}/packages`, changeFrequency: "weekly", priority: 0.9 },
+    ...packageCategories.map((c) => ({
+      url: `${siteConfig.url}/packages/${c.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     { url: `${siteConfig.url}/blog`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteConfig.url}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/contact`, changeFrequency: "monthly", priority: 0.7 },
@@ -33,9 +38,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [{ url: `${siteConfig.url}/testimonials`, changeFrequency: "monthly" as const, priority: 0.5 }]
       : []),
     { url: `${siteConfig.url}/faq`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${siteConfig.url}/terms`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${siteConfig.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${siteConfig.url}/cookies`, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   const themeRoutes: MetadataRoute.Sitemap = themeTours.map((tour) => ({
@@ -60,5 +62,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...themeRoutes, ...packageRoutes, ...blogRoutes];
+  const blogCategories = isSanityConfigured ? await getAllCategories() : [];
+  const blogCategoryRoutes: MetadataRoute.Sitemap = blogCategories.map((c) => ({
+    url: `${siteConfig.url}/blog/category/${c.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...themeRoutes, ...packageRoutes, ...blogRoutes, ...blogCategoryRoutes];
 }

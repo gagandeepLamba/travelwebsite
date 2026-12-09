@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Thanjavur", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Tamil Nadu Tour Packages",
   description:
-    "Every Tamil Nadu tour package in one place — Mahabalipuram, Pondicherry, the Chettinad and Chola temple circuit, Ooty's hills, and dedicated Tirupati darshan packages.",
+    "Tamil Nadu tours: Mahabalipuram, Pondicherry, the Chettinad and Chola temple circuit, the hills of Ooty, and Tirupati darshan packages.",
   alternates: { canonical: "/tamil-nadu-tour-packages" },
-};
+});
 
 export default function TamilNaduTourPage() {
   const packages = tamilNaduSlugs

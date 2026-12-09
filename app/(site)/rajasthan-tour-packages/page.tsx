@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Jaisalmer", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Rajasthan Tour Packages",
   description:
     "Every Rajasthan tour package in one place — quick Jaipur breaks, desert circuits through Jaisalmer and Bikaner, and the full Grand Rajasthan Tour.",
   alternates: { canonical: "/rajasthan-tour-packages" },
-};
+});
 
 export default function RajasthanTourPage() {
   const packages = rajasthanSlugs

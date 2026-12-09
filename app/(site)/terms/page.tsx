@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { siteConfig } from "@/lib/constants/site";
@@ -6,12 +7,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Shimla", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Terms & Conditions",
   description: `Terms and conditions for booking tours and services with ${siteConfig.name}.`,
   alternates: { canonical: "/terms" },
   robots: { index: false, follow: true },
-};
+});
 
 export default function TermsPage() {
   return (

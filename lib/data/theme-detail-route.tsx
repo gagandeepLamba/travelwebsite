@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { PackageDetail } from "@/components/packages/package-detail";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -41,17 +42,16 @@ export function createThemeDetailRoute({ themePath, themeLabel, slugs }: ThemeDe
 
     const title = packageMetaTitle(pkg);
     const description = packageMetaDescription(pkg);
-    return {
+    return withSocial({
       title,
       description,
       alternates: { canonical: `/${themePath}/${pkg.slug}` },
       openGraph: {
-        type: "website",
-        title,
+        title: typeof title === "string" ? title : title.absolute,
         description,
-        images: [{ url: pkg.heroImage.url, width: 1200, height: 800, alt: pkg.heroImage.alt }],
+        images: [{ url: pkg.heroImage.url, alt: pkg.heroImage.alt }],
       },
-    };
+    });
   }
 
   async function Page({ params }: { params: Promise<{ slug: string }> }) {

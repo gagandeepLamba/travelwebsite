@@ -28,7 +28,7 @@ export function RecommendedPackages() {
             variant="outline"
             className="rounded-full"
             nativeButton={false}
-            render={<Link href="/packages?category=spiritual-tours" />}
+            render={<Link href="/packages/spiritual-tours" />}
           >
             View all spiritual tours <ArrowRight className="size-4" />
           </Button>

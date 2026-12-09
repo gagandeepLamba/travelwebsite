@@ -99,14 +99,14 @@ export const navLinks = [
   { label: "Home", href: "/" },
   {
     label: "India Tours",
-    href: "/packages?category=india-tours",
+    href: "/packages/india-tours",
   },
   {
     label: "International",
-    href: "/packages?category=international-tours",
+    href: "/packages/international-tours",
   },
-  { label: "Yoga Programs", href: "/packages?category=yoga-retreats" },
-  { label: "Luxury Trains", href: "/packages?category=luxury-trains" },
+  { label: "Yoga Programs", href: "/packages/yoga-retreats" },
+  { label: "Luxury Trains", href: "/packages/luxury-trains" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -187,7 +187,7 @@ export const footerLinks = {
   ],
   packages: packageCategories.map((c) => ({
     label: c.label,
-    href: `/packages?category=${c.slug}`,
+    href: `/packages/${c.slug}`,
   })),
   customerCare: [
     { label: "FAQs", href: "/faq" },

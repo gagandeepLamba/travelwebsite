@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Building2, Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
@@ -11,11 +12,11 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Munnar", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Contact Us",
   description: `Get in touch with ${siteConfig.name} — call, WhatsApp or start our trip planner and a travel expert will reach out with a tailored itinerary.`,
   alternates: { canonical: "/contact" },
-};
+});
 
 export default function ContactPage() {
   return (

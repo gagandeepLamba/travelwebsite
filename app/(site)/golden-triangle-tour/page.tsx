@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Taj Mahal", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Golden Triangle Tour Packages",
   description:
     "Compare every Golden Triangle tour package — from a quick 3N/4D Delhi-Agra-Jaipur run to the 10N/11D grand circuit with Udaipur, Jodhpur and Jaisalmer.",
   alternates: { canonical: "/golden-triangle-tour" },
-};
+});
 
 export default function GoldenTriangleTourPage() {
   const packages = goldenTriangleSlugs

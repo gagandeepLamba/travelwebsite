@@ -1,5 +1,5 @@
-import { siteConfig } from "@/lib/constants/site";
-import { tourPackages } from "@/lib/data/packages";
+import { packageCategories, siteConfig } from "@/lib/constants/site";
+import { getPackagesByCategory, tourPackages } from "@/lib/data/packages";
 import { getPackageHref, getThemeForSlug, themeRegistry } from "@/lib/data/theme-registry";
 import { themeContent } from "@/lib/data/theme-content";
 import { faqs } from "@/lib/data/faqs";
@@ -68,6 +68,13 @@ function packagesMarkdown(): string {
   return out.join("\n") + footer();
 }
 
+function categoryMarkdown(slug: string): string | undefined {
+  const category = packageCategories.find((c) => c.slug === slug);
+  if (!category) return undefined;
+  const tours = getPackagesByCategory(category.slug);
+  return [`# ${category.label}`, "", category.description, "", `## Tours (${tours.length})`, ...tours.map(tourLine), ""].join("\n") + footer();
+}
+
 function faqMarkdown(): string {
   return ["# Frequently asked questions", "", ...faqs.flatMap((f) => [`## ${f.question}`, f.answer, ""])].join("\n") + footer();
 }
@@ -100,6 +107,10 @@ export function markdownFor(segments: string[]): string | undefined {
     if (first === "contact") return contactMarkdown();
     return themeMarkdown(first);
   }
+  if (first === "packages") {
+    const category = categoryMarkdown(second);
+    if (category) return category;
+  }
   const pkg = tourPackages.find((p) => p.slug === second);
   if (!pkg || getPackageHref(pkg.slug) !== `/${first}/${second}`) return undefined;
   return tourMarkdown(pkg);
@@ -110,6 +121,7 @@ export function markdownPaths(): string[][] {
   return [
     [],
     ["packages"],
+    ...packageCategories.map((c) => ["packages", c.slug]),
     ["faq"],
     ["contact"],
     ...themeRegistry.map((t) => [t.path]),

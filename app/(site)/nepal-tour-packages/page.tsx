@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Kathmandu", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Nepal Tour Packages",
   description:
-    "Every Nepal tour package in one place — Kathmandu, Pokhara, Chitwan and Lumbini in any combination, plus Muktinath pilgrimage, Everest scenic flights and a dedicated Nepal honeymoon tour.",
+    "Nepal tour packages for Kathmandu, Pokhara, Chitwan and Lumbini, plus the Muktinath pilgrimage, Everest scenic flights and a Nepal honeymoon tour.",
   alternates: { canonical: "/nepal-tour-packages" },
-};
+});
 
 export default function NepalTourPage() {
   const packages = nepalSlugs

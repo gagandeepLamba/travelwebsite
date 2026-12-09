@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { Clock3, FileCheck2, Globe2, MessageCircle, ShieldCheck, Stamp } from "lucide-react";
 import { Container } from "@/components/layout/container";
@@ -14,12 +15,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Jodhpur", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Visa Assistance",
   description:
     "Visa assistance from Plan Our Travel India — document checklists, application support and tracking for tourist visas to popular destinations.",
   alternates: { canonical: "/visa-assistance" },
-};
+});
 
 const features = [
   {

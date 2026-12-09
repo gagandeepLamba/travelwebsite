@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Kedarnath", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Char Dham Yatra Packages",
   description:
     "Every Char Dham Yatra package in one place — from Haridwar or Delhi, by road or helicopter, plus combinations with Rishikesh, Auli, Valley of Flowers and more.",
   alternates: { canonical: "/char-dham-yatra" },
-};
+});
 
 export default function CharDhamYatraPage() {
   const packages = charDhamSlugs

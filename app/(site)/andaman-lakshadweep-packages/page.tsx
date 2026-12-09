@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Lakshadweep", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Andaman & Lakshadweep Packages",
   description:
-    "Every Andaman and Lakshadweep island package in one place — Havelock, Neil Island, Kavaratti, Agatti and Bangaram, plus honeymoon, scuba diving and island-hopping cruise options.",
+    "Andaman and Lakshadweep island packages: Havelock, Neil Island, Kavaratti, Agatti and Bangaram, with honeymoon, scuba diving and island-hopping options.",
   alternates: { canonical: "/andaman-lakshadweep-packages" },
-};
+});
 
 export default function AndamanLakshadweepPage() {
   const packages = andamanLakshadweepSlugs

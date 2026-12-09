@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
@@ -10,12 +11,12 @@ import { placePhoto } from "@/lib/data/package-images";
 const banner = placePhoto("Munnar", 0);
 const LAST_UPDATED = "9 December 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Cookie Policy",
   description: `Which cookies and similar storage ${siteConfig.name} uses, why, and how to change your choice.`,
   alternates: { canonical: "/cookies" },
   robots: { index: false, follow: true },
-};
+});
 
 const rows: { name: string; type: string; purpose: string; duration: string; category: string }[] = [
   {

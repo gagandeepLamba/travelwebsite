@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Goa", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Goa Tour Packages",
   description:
-    "Every Goa tour package in one place — North Goa, South Goa, Dudhsagar Falls, Gokarna and Hampi add-ons, honeymoon stays and seasonal Carnival, Christmas and monsoon specials.",
+    "Goa tour packages for North and South Goa, Dudhsagar Falls, Gokarna and Hampi, with honeymoon stays and Carnival, Christmas and monsoon specials.",
   alternates: { canonical: "/goa-tour-packages" },
-};
+});
 
 export default function GoaTourPage() {
   const packages = goaSlugs

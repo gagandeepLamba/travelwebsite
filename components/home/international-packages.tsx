@@ -25,7 +25,7 @@ export function InternationalPackages() {
             variant="outline"
             className="rounded-full"
             nativeButton={false}
-            render={<Link href="/packages?category=international-tours" />}
+            render={<Link href="/packages/international-tours" />}
           >
             View all packages <ArrowRight className="size-4" />
           </Button>

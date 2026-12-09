@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { BadgePercent, BedDouble, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/container";
@@ -14,12 +15,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Udaipur", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Hotel Booking",
   description:
     "Book hotels across India at discounted rates with Plan Our Travel India — comfort, care and a reply within 3 hours.",
   alternates: { canonical: "/hotel-booking" },
-};
+});
 
 const features = [
   {

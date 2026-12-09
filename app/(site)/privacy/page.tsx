@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
@@ -10,12 +11,12 @@ import { placePhoto } from "@/lib/data/package-images";
 const banner = placePhoto("Nainital", 0);
 const LAST_UPDATED = "9 December 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Privacy Policy",
   description: `How ${siteConfig.name} collects, uses and protects your personal information, and your rights.`,
   alternates: { canonical: "/privacy" },
   robots: { index: false, follow: true },
-};
+});
 
 const email = siteConfig.contact.email;
 const Mail = () => (

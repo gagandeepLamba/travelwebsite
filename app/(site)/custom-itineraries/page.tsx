@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { CalendarCheck, MapPin, PencilLine } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
@@ -13,12 +14,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Pangong Lake", 1);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Custom Itineraries",
   description:
     "Build your own day-by-day itinerary — pick a destination, choose your trip length, tell us what you want each day, and our travel experts take it from there.",
   alternates: { canonical: "/custom-itineraries" },
-};
+});
 
 const steps = [
   {

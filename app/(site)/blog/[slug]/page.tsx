@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
@@ -39,7 +40,7 @@ export async function generateMetadata({
     ? urlForImage(post.mainImage)?.width(1200).height(630).fit("crop").url()
     : undefined;
 
-  return {
+  return withSocial({
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
@@ -50,7 +51,7 @@ export async function generateMetadata({
       images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: post.title }] : undefined,
       publishedTime: post.publishedAt,
     },
-  };
+  });
 }
 
 export default async function BlogPostPage({

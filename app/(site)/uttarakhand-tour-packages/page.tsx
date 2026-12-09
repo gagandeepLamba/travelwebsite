@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
@@ -15,12 +16,12 @@ import { placePhoto } from "@/lib/data/package-images";
 
 const banner = placePhoto("Auli", 0);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Uttarakhand Tour Packages",
   description:
-    "Every Uttarakhand tour package in one place — Nainital, Mussoorie, Haridwar-Rishikesh, Jim Corbett, Auli, Chopta and the Valley of Flowers, plus honeymoon and seasonal snow/summer tours.",
+    "Uttarakhand tour packages for Nainital, Mussoorie, Rishikesh, Jim Corbett, Auli, Chopta and Valley of Flowers, plus honeymoon and snow-season trips.",
   alternates: { canonical: "/uttarakhand-tour-packages" },
-};
+});
 
 export default function UttarakhandTourPage() {
   const packages = uttarakhandSlugs

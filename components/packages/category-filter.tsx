@@ -19,7 +19,7 @@ export function CategoryFilter({ active }: { active?: string }) {
       {packageCategories.map((cat) => (
         <Link
           key={cat.slug}
-          href={`/packages?category=${cat.slug}`}
+          href={`/packages/${cat.slug}`}
           className={cn(
             "shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
             active === cat.slug
