@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
 import { ThemeTourTabs } from "@/components/packages/theme-tour-tabs";
 import { ThemeOverview } from "@/components/packages/theme-overview";
+import { RelatedGuides } from "@/components/blog/related-guides";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, itemListSchema } from "@/lib/seo/schema";
@@ -52,6 +53,7 @@ export default function AndamanLakshadweepPage() {
         />
         <ThemeTourTabs packages={packages} />
         <ThemeOverview {...themeContent["andaman-lakshadweep-packages"]} />
+        <RelatedGuides path="/andaman-lakshadweep-packages" />
       </Container>
       <div className="mt-16">
         <CtaBanner />

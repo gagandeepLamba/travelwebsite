@@ -7,6 +7,7 @@ import { PageBanner } from "@/components/layout/page-banner";
 import { Button } from "@/components/ui/button";
 import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { ThemeOverview } from "@/components/packages/theme-overview";
+import { RelatedGuides } from "@/components/blog/related-guides";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { themeContent } from "@/lib/data/theme-content";
@@ -113,6 +114,7 @@ export default function HotelBookingPage() {
         </Reveal>
 
         <ThemeOverview {...themeContent["hotel-booking"]} />
+        <RelatedGuides path="/hotel-booking" />
       </Container>
     </div>
   );

@@ -36,8 +36,17 @@ export interface BlogPostSummary {
   publishedAt: string;
 }
 
+export interface BlogFaq {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost extends BlogPostSummary {
   body: PortableTextBlock[];
+  /** Short questions and answers shown under the article and marked up as FAQPage. */
+  faqs?: BlogFaq[];
+  /** Site paths (tour pages) this post supports; those pages link back to it. */
+  relatedPages?: string[];
 }
 
 function fromSanity(post: SanityPostSummary): BlogPostSummary {
@@ -54,8 +63,18 @@ function fromSanity(post: SanityPostSummary): BlogPostSummary {
   };
 }
 
-function summary({ body: _body, ...rest }: BlogPost): BlogPostSummary {
-  return rest;
+function summary(post: BlogPost): BlogPostSummary {
+  const { id, title, slug, excerpt, image, categories, author, publishedAt } = post;
+  return { id, title, slug, excerpt, image, categories, author, publishedAt };
+}
+
+/** In-house guides written for a given tour page, newest first. */
+export function guidesFor(path: string, limit = 3): BlogPostSummary[] {
+  return localPosts
+    .filter((p) => p.relatedPages?.includes(path))
+    .map(summary)
+    .sort(newestFirst)
+    .slice(0, limit);
 }
 
 const newestFirst = (a: BlogPostSummary, b: BlogPostSummary) => b.publishedAt.localeCompare(a.publishedAt);

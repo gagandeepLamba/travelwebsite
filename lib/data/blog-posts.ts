@@ -67,12 +67,282 @@ interface Draft {
   photo: [place: string, index: number];
   categories: (keyof typeof category)[];
   publishedAt: string;
+  relatedPages: string[];
+  faqs: { question: string; answer: string }[];
   body: string;
 }
 
 const drafts: Draft[] = [
   {
+    slug: "rishikesh-first-yoga-retreat-guide",
+    relatedPages: ["/yoga-retreat-packages", "/uttarakhand-tour-packages"],
+    faqs: [
+      { question: "What is the best time for a yoga retreat in Rishikesh?", answer: "February to April and September to November. Summers are hot, the July and August monsoon is very wet, and December and January mornings are cold." },
+      { question: "Is a yoga retreat the same as yoga teacher training?", answer: "No. A retreat is a few days to two weeks of practice and rest for any level. Teacher training is an intensive course, usually 200 hours over about four weeks, for people who want to teach." },
+      { question: "Can beginners join a yoga retreat in Rishikesh?", answer: "Yes. Most retreats welcome beginners. Tell the school your level before you book so classes can be adjusted." },
+    ],
+    title: "Your first yoga retreat in Rishikesh: how to choose one",
+    excerpt:
+      "Hundreds of schools, a dozen styles and very different price tags. How to tell a retreat from teacher training, what a normal day looks like, and the questions worth asking first.",
+    photo: ["Rishikesh", 0],
+    categories: ["tips"],
+    publishedAt: "2026-12-11T09:00:00+05:30",
+    body: `
+Search for a yoga retreat in Rishikesh and you'll find hundreds of options, all promising peace by the Ganga. Most of them are genuine. The trouble is that they're very different from each other, and the photos all look the same. Here's how we help first-timers narrow it down.
+
+## Retreat or teacher training?
+
+This is the first thing to be clear about, because the two get mixed up all the time.
+
+- **A retreat** runs from a few days to a couple of weeks. You practise once or twice a day, eat well, rest, and have free time to explore. Any level is welcome.
+- **Teacher training** is a full course, most often 200 hours over about four weeks, with classes from early morning to evening and exams at the end. It's demanding, and it's meant for people who want to teach or go much deeper.
+
+If you're not sure, start with a retreat. Plenty of people come back for teacher training a year later.
+
+## What a normal day looks like
+
+Most retreats follow a similar rhythm. An early start, usually before seven, with pranayama (breathing practice) and an asana class. Breakfast, then free time or a philosophy talk. Lunch, a rest, and a gentler class in the late afternoon. Many schools finish the day with meditation, or walk you down to the evening Ganga Aarti at Parmarth Niketan or Triveni Ghat.
+
+## Choosing a style
+
+- **Hatha:** slower, holding postures, good for beginners.
+- **Ashtanga:** a set sequence, physically demanding, very structured.
+- **Vinyasa:** flowing movement linked with breath, energetic.
+- **Restorative and yin:** long, supported holds, ideal if you're there to rest.
+
+A good retreat mixes styles across the day. If a school only offers one and it's not the one you want, look elsewhere.
+
+## Where to stay
+
+Most schools are in Tapovan and around Laxman Jhula, on the hillside above the river. It's lively, with cafes and shops. Quieter places are further out, a short drive upstream or across the river. If you want silence, ask how far the school is from the main road.
+
+## Things worth knowing before you go
+
+- Rishikesh is a vegetarian town and alcohol isn't sold in the town itself. Most retreats serve sattvic food: simple, fresh and mildly spiced.
+- February to April and September to November are the best months. The monsoon in July and August is heavy, and December and January mornings are cold in unheated halls.
+- The International Yoga Festival is held in Rishikesh every March. It's a great week to be there, and a busy one.
+
+## Questions to ask a school
+
+- How many students are in a class, and are beginners taught separately?
+- Who are the teachers, and how long have they taught?
+- Is the accommodation on site, and is the room shared?
+- What exactly is included: meals, airport transfer, excursions, Ayurvedic treatments?
+
+Our [yoga retreat packages](/yoga-retreat-packages) are with schools we know well, from short beginner retreats to full teacher training. Tell us what you're hoping to get from the trip and we'll match you to the right one.
+`,
+  },
+  {
+    slug: "kedarnath-helicopter-booking-guide",
+    relatedPages: ["/char-dham-yatra", "/do-dham-yatra"],
+    faqs: [
+      { question: "Where can I book a Kedarnath helicopter ticket?", answer: "Only on the official IRCTC heli-yatra website. Tickets sold anywhere else, by phone or on social media, are very likely to be fake." },
+      { question: "Do I need yatra registration to book the Kedarnath helicopter?", answer: "Yes. You need a valid Char Dham yatra registration before you can book a helicopter seat." },
+      { question: "What happens if the Kedarnath helicopter is cancelled for weather?", answer: "Flights are often paused in cloud or rain. Keep a spare day in your plan, and have the walk, a pony or a palki as a fallback." },
+    ],
+    title: "Kedarnath by helicopter: how booking works, and what to do if you miss out",
+    excerpt:
+      "Helicopter seats to Kedarnath are sold in batches on one official website and vanish in minutes. How the booking works, the scams to avoid, and a plan B that still gets you there.",
+    photo: ["Kedarnath", 1],
+    categories: ["pilgrimage", "tips"],
+    publishedAt: "2026-12-07T09:00:00+05:30",
+    body: `
+For many families, the helicopter is what makes Kedarnath possible. It turns a long, steep walk into a short flight, which matters a great deal for older parents or anyone with knee or heart trouble. It's also the part of the yatra that causes the most stress, because seats are limited and the booking is unlike anything else you'll do.
+
+## Where the flights go from
+
+Helicopters to Kedarnath fly from a group of helipads in the Kedar valley, mainly around Phata, Sersi and Guptkashi. The flight itself takes only a few minutes. You land a short walk from the temple, have darshan, and fly back the same day, or stay the night at Kedarnath if your ticket and plans allow it.
+
+## How booking works
+
+- **Register for the yatra first.** You need a valid Char Dham registration before you can book a helicopter seat. Registration opens in spring.
+- **Book only on the official IRCTC heli-yatra website.** This is the only place tickets are sold. Seats are released in batches for set date ranges, and the dates of each release are announced in advance.
+- **Be ready the moment it opens.** Log in early, have every traveller's registration details at hand, and know the dates you want. Popular days go in minutes.
+
+## Please watch out for scams
+
+Every season, pilgrims lose money to fake helicopter websites, social media pages and phone "agents" selling Kedarnath tickets. They often look convincing and show up at the top of search results. If someone offers a guaranteed seat outside the official site, treat it as a scam. A genuine agent will book for you on the official website, in your name, with your registration.
+
+## Weather decides everything
+
+Helicopters fly only in good visibility. Cloud in the valley or rain at Kedarnath can pause flights for hours, sometimes for the whole day. Mornings are usually clearer. Two things help:
+
+- Book the earliest slot you can get.
+- Keep a spare day in the Guptkashi area so a lost day doesn't cost you the darshan.
+
+Luggage on the helicopter is strictly limited, and there are weight checks at the helipad. Carry only a small bag with warm clothes, medicines and water.
+
+## If you don't get a seat
+
+You can still get to Kedarnath. The walk from Gaurikund is about 16 km, and you don't have to do it on foot:
+
+- **Pony:** the most common choice, roughly half a day up.
+- **Palki:** a chair carried by four bearers, steadier and slower, good for elderly travellers.
+- **Pithu:** a basket carried on a porter's back, for children or light adults.
+
+Many families stay the night at Kedarnath and come down the next morning, which makes the day far less tiring.
+
+Our [Char Dham](/char-dham-yatra) and [Do Dham](/do-dham-yatra) packages can be planned with or without the helicopter. We'll prepare your registration and try for seats on the day booking opens, and we always build in a fallback so the trip works either way.
+`,
+  },
+  {
+    slug: "char-dham-yatra-cost-explained",
+    relatedPages: ["/char-dham-yatra", "/do-dham-yatra"],
+    faqs: [
+      { question: "Why do Char Dham Yatra package prices vary so much?", answer: "The vehicle, hotel standard, number of days, travel dates, group size and whether a helicopter is included all change the price. Two quotes for the same route can cover very different trips." },
+      { question: "How many days does the Char Dham Yatra take?", answer: "A comfortable road trip from Haridwar takes ten to twelve days. Shorter versions are possible but leave little time to rest or absorb weather delays." },
+      { question: "What is usually not included in a Char Dham package?", answer: "Ponies, palkis and pithus at Kedarnath and Yamunotri, helicopter tickets unless stated, temple puja fees, lunches, and personal expenses are commonly paid separately." },
+    ],
+    title: "What a Char Dham Yatra really costs: the choices that change the price",
+    excerpt:
+      "Two Char Dham quotes for the same dates can be very far apart. Here's what's actually behind the difference, and what to check before comparing prices.",
+    photo: ["Badrinath", 0],
+    categories: ["pilgrimage"],
+    publishedAt: "2026-11-26T09:00:00+05:30",
+    body: `
+"How much does the Char Dham Yatra cost?" is the question we hear most often, and it's the hardest one to answer in a single number. Not because we're being cagey, but because the same route can be done in very different ways. When two quotes look far apart, it's almost always because they're quoting different trips. Here's what makes the difference.
+
+## The vehicle
+
+This is the single biggest choice after the number of days. A sedan suits two people with light luggage. An SUV like an Innova is more comfortable on the long mountain drives and handles bigger families. A group of eight or more is usually better off in a tempo traveller, which brings the cost per person down a lot. Mountain roads mean long days in the car, so comfort is worth more here than on a city trip.
+
+## The hotels
+
+The yatra route passes through small towns like Barkot, Uttarkashi, Guptkashi and Joshimath. Hotels there are simpler than in a big city, and the good ones are limited and fill up in May and June. "Standard" and "deluxe" can mean very different things from one company to the next, so ask for hotel names, not categories.
+
+## Number of days
+
+A comfortable road yatra from Haridwar takes ten to twelve days. Quotes for much less than that usually mean very long driving days, or no buffer for the landslide delays that are common in the hills. A short quote can look cheaper and turn out more expensive if you lose a day and have to rebook.
+
+## When you travel
+
+May and June are peak season, with school holidays and the biggest crowds. Hotel rates are at their highest. September and October are quieter and usually better value. July and August are the monsoon, which we generally advise against.
+
+## The helicopter
+
+Adding a Kedarnath helicopter changes both the cost and the shape of the trip, since it saves a full day of walking. Helicopter tickets are booked separately on the official website, so check whether a quote includes them or not.
+
+## What's often not in the price
+
+- Ponies, palkis and pithus at Kedarnath and Yamunotri, paid locally at fixed rates.
+- Special puja fees at the temples.
+- Lunches, which are often left out so you can eat on the way.
+- Porters, tips and personal shopping.
+
+None of this is hidden if the quote is clear. The problem is quotes that don't say either way.
+
+## How to compare two quotes
+
+- Check the vehicle, hotel names, and number of nights in each town.
+- Ask whether the yatra registration and a helicopter booking attempt are included.
+- Ask what happens if a landslide blocks the road for a day.
+
+We'll give you a clear, itemised quote for your group and dates, with nothing left vague. Have a look at our [Char Dham Yatra packages](/char-dham-yatra), or if time is short, the [Do Dham Yatra](/do-dham-yatra) to Kedarnath and Badrinath.
+`,
+  },
+  {
+    slug: "best-time-to-visit-kerala",
+    relatedPages: ["/kerala-tour-packages"],
+    faqs: [
+      { question: "What is the best month to visit Kerala?", answer: "October to March is the most comfortable, with December and January the busiest. September is green and quieter as the monsoon eases." },
+      { question: "Is it worth visiting Kerala in the monsoon?", answer: "Yes, if you don't mind rain. June to August is the traditional season for Ayurvedic treatments, the landscape is at its greenest and prices are lower." },
+      { question: "When is Eravikulam National Park in Munnar closed?", answer: "It usually closes for a few weeks around February and March for the Nilgiri tahr calving season. Exact dates are announced each year." },
+    ],
+    title: "The best time to visit Kerala, month by month",
+    excerpt:
+      "Kerala doesn't really have a bad season, just different ones. What each part of the year is like, from the dry winter to the monsoon, and the festivals worth timing a trip around.",
+    photo: ["Munnar", 0],
+    categories: ["seasonal"],
+    publishedAt: "2026-11-22T09:00:00+05:30",
+    body: `
+Kerala is one of the few places in India we happily send people to almost any time of year. The question isn't so much when it's good as what kind of trip you want. The hills, the backwaters and the beaches each change with the seasons, and so do prices.
+
+## October to March: the main season
+
+This is the dry, comfortable stretch and the time most people visit. Days are warm, nights in Munnar are cool enough for a jacket, and the backwaters are calm. December and January are the busiest months. Christmas and New Year especially push up hotel and houseboat rates, so book early if your trip falls then.
+
+One thing to know: Eravikulam National Park in Munnar, home of the Nilgiri tahr, usually closes for a few weeks around February and March for the calving season.
+
+## April and May: hot and humid
+
+The coast gets properly hot and sticky in April and May. The hills are the place to be: Munnar and Thekkady stay pleasant, and it's a good time for tea estates and spice gardens. Thrissur Pooram, with its huge parade of decorated elephants and fireworks, usually falls in April or May.
+
+## June to August: the monsoon
+
+The southwest monsoon arrives in early June and the state turns a deep, wet green. Some days it rains for hours, beaches are rough and not safe for swimming, and houseboats may not sail on the worst days. It's also the traditional season for Ayurveda, when the cool, damp air is said to help treatments work best, and many centres run their longest programmes. Prices are at their lowest.
+
+In August, the Nehru Trophy snake boat race brings Alleppey to a standstill. If you're in Kerala then, it's worth planning around.
+
+## September: the in-between month
+
+The rain eases, the countryside is still lush, and the crowds haven't arrived yet. Onam, Kerala's harvest festival, often falls in late August or September, with flower carpets outside homes and the big Onam feast, the sadya, served on banana leaves.
+
+## What we suggest
+
+- **First visit, wants everything:** October to March.
+- **Ayurveda or a quieter trip:** June to September.
+- **Hills and tea country:** almost any time, but April and May are when Munnar is most welcome.
+
+Our [Kerala tour packages](/kerala-tour-packages) run through the year. Tell us your dates and we'll tell you honestly what the weather will be doing.
+`,
+  },
+  {
+    slug: "best-time-to-visit-leh-ladakh",
+    relatedPages: ["/leh-ladakh-tour-packages", "/himachal-tour-packages"],
+    faqs: [
+      { question: "What is the best month to visit Ladakh?", answer: "June to September, when the high roads are open and the weather is settled. September is clearer and quieter than the peak of June and July." },
+      { question: "Is the Manali–Leh highway open in winter?", answer: "No. It usually opens around late May or June and closes in October or November, depending on snow. Leh can still be reached by air all year." },
+      { question: "How many days do I need to acclimatise in Leh?", answer: "Plan at least one full day of complete rest after flying in, and ideally two before going over high passes like Khardung La or Chang La." },
+    ],
+    title: "The best time to visit Ladakh: a month-by-month guide",
+    excerpt:
+      "When the roads open, when the crowds come, and what Ladakh is like in the deep cold of winter. A practical guide to picking your month, with the altitude advice we give everyone.",
+    photo: ["Pangong Lake", 0],
+    categories: ["seasonal"],
+    publishedAt: "2026-11-20T09:00:00+05:30",
+    body: `
+Ladakh has a short summer and a very long winter, and when you go shapes the whole trip. It decides which roads are open, whether Pangong is blue or frozen, and how many other people you'll share the view with. Here's how the year breaks down.
+
+## May: the season opens
+
+Flights to Leh run all year, but May is when the place starts to wake up. Hotels reopen, the passes near Leh are cleared, and the town is still quiet. Snow lingers on the high ground and nights are cold. The overland routes from Srinagar and Manali usually open around May or June, depending on the winter's snow, so don't plan a road trip in early May without checking.
+
+## June and July: peak season
+
+This is when most people come. The roads are open, the weather is warm by day and the lakes are at their most vivid. It's also busy, especially in June, when Indian school holidays bring a lot of travellers. The Hemis festival, with its masked dances at Hemis monastery, falls in June or July depending on the lunar calendar.
+
+Ladakh itself gets very little rain, but the monsoon can still cause landslides on the approach roads through Himachal and Kashmir in July and August.
+
+## August and September: our favourite
+
+The crowds thin out from mid-August, and September is often the clearest month of all, with sharp light and settled weather. Nights are colder, so pack warm layers, and some high roads can close early if snow comes in late September.
+
+## October to April: winter
+
+By October most visitors have gone. The Manali road usually closes for the winter in October or November, and Leh is reached only by air. Winter in Ladakh is extreme: night temperatures fall far below freezing. But it's also when Pangong Lake freezes solid and the Chadar trek on the frozen Zanskar river runs, usually in January and February. It's a trip for prepared, experienced travellers, and we plan winter itineraries very differently.
+
+## Altitude, in any season
+
+Leh sits at about 3,500 metres, and if you fly in, your body hasn't had time to adjust. Whatever month you choose:
+
+- Rest completely on your first day. Don't walk around town, don't climb to the palace.
+- Take a second easy day before going over the high passes like Khardung La or Chang La.
+- Drink plenty of water and avoid alcohol for the first few days.
+- Tell us about any heart, lung or blood pressure conditions before you book.
+
+Permits are needed for Nubra, Pangong and other areas near the border. We arrange them for everyone travelling with us.
+
+Our [Leh Ladakh tour packages](/leh-ladakh-tour-packages) all build in acclimatisation days. If you'd like to drive in through Manali instead of flying, our [Himachal packages](/himachal-tour-packages) can be joined to a Ladakh trip.
+`,
+  },
+  {
     slug: "kerala-houseboat-or-day-cruise",
+    relatedPages: ["/kerala-tour-packages"],
+    faqs: [
+      { question: "Do Kerala houseboats cruise at night?", answer: "No. Houseboats have to stop cruising and moor before dark, so the night is spent tied up at the bank. Most cruise from around midday until late afternoon." },
+      { question: "Alleppey or Kumarakom: which is better for a houseboat?", answer: "Alleppey has far more boats, so more choice at every budget, but the main channels get busy. Kumarakom, across Vembanad Lake, is quieter and suits a slower stay." },
+      { question: "When is the best time for the Kerala backwaters?", answer: "September to March is the most comfortable. June to August is the monsoon, very green but with heavy rain and some days when boats don't sail." },
+    ],
     title: "Kerala backwaters: overnight houseboat or a day cruise?",
     excerpt:
       "An overnight houseboat is the trip most people picture, but it isn't right for everyone. Here's how the two options actually compare, and where Kumarakom fits in.",
@@ -113,6 +383,12 @@ Our [Kerala tour packages](/kerala-tour-packages) include both styles, and we're
   },
   {
     slug: "golden-triangle-how-many-days",
+    relatedPages: ["/golden-triangle-tour", "/rajasthan-tour-packages"],
+    faqs: [
+      { question: "How many days do you need for the Golden Triangle?", answer: "Five days is ideal for Delhi, Agra and Jaipur. Four works if you're short on time. Three is possible but most of it is spent on the road." },
+      { question: "Is the Taj Mahal open on Fridays?", answer: "No. On Fridays it opens only for prayers at the mosque inside the complex, not for sightseeing. Plan to be in Agra on another day." },
+      { question: "What is the best time to do the Golden Triangle?", answer: "October to March. From late December into January, morning fog can delay trains and flights and hide the Taj at sunrise, so keep the plan flexible." },
+    ],
     title: "How many days do you need for the Golden Triangle?",
     excerpt:
       "Delhi, Agra and Jaipur can be done in three days, but should they be? A planner's honest answer, with the timings and closing days that catch people out.",
@@ -157,6 +433,12 @@ Our [Golden Triangle tour](/golden-triangle-tour) page has itineraries from thre
   },
   {
     slug: "kashmir-in-winter-snow-guide",
+    relatedPages: ["/kashmir-tour-packages"],
+    faqs: [
+      { question: "When is there snow in Gulmarg?", answer: "Gulmarg usually has snow cover from December into March, though the amount varies from year to year. January and February are the most reliable months." },
+      { question: "Should I book the Gulmarg Gondola in advance?", answer: "Yes, especially around Christmas, New Year and weekends. Tickets are sold online on the official booking site and peak days sell out." },
+      { question: "What is Chillai Kalan?", answer: "The coldest forty days of the Kashmiri winter, from 21 December to the end of January, when night temperatures in Srinagar regularly drop below freezing." },
+    ],
     title: "Kashmir in winter: a practical guide to Gulmarg and Pahalgam in the snow",
     excerpt:
       "December to February is when Kashmir turns white. What the cold is really like, how the Gulmarg Gondola works, and why we always add a spare day.",
@@ -197,6 +479,12 @@ Our [Kashmir tour packages](/kashmir-tour-packages) run through the winter, with
   },
   {
     slug: "rajasthan-winter-7-day-itinerary",
+    relatedPages: ["/rajasthan-tour-packages", "/golden-triangle-tour"],
+    faqs: [
+      { question: "What is the best month to visit Rajasthan?", answer: "November to February. Days are warm and bright and evenings are cool. Late December is the busiest and most expensive period." },
+      { question: "Is 7 days enough for Rajasthan?", answer: "Seven days covers Jaipur, Jodhpur and Udaipur at a comfortable pace. Add two or three days if you want Jaisalmer and a night in the desert." },
+      { question: "Can non-Jains visit the Ranakpur temple?", answer: "Yes, from around midday. Leather items aren't allowed inside and modest dress is expected." },
+    ],
     title: "Rajasthan in winter: a relaxed 7-day route through Jaipur, Jodhpur and Udaipur",
     excerpt:
       "November to February is Rajasthan's best season. A seven-day route that doesn't rush, the drive worth breaking at Ranakpur, and when to add Jaisalmer.",
@@ -243,6 +531,12 @@ Have a look at our [Rajasthan tour packages](/rajasthan-tour-packages) for longe
   },
   {
     slug: "char-dham-yatra-2027-planning",
+    relatedPages: ["/char-dham-yatra", "/do-dham-yatra", "/uttarakhand-tour-packages"],
+    faqs: [
+      { question: "When will the Char Dham temples open in 2027?", answer: "Yamunotri and Gangotri traditionally open on Akshaya Tritiya, usually late April or early May. Kedarnath's date is announced on Mahashivratri and Badrinath's on Basant Panchami." },
+      { question: "Is registration compulsory for the Char Dham Yatra?", answer: "Yes. Every pilgrim must register with the Uttarakhand government before travelling, and registrations are checked on the route." },
+      { question: "How long is the Kedarnath trek?", answer: "About 16 km uphill from Gaurikund. Most people take six to eight hours. Ponies, palkis and pithus are available, or you can fly by helicopter." },
+    ],
     title: "Planning the Char Dham Yatra for 2027: what to do this winter",
     excerpt:
       "The four temples are closed for winter, but the best yatra plans are made now. Opening dates, registration, the Kedarnath trek and helicopter tickets, explained.",
@@ -302,4 +596,6 @@ export const localPosts: BlogPost[] = drafts.map((d) => ({
   author: null,
   publishedAt: d.publishedAt,
   body: toBlocks(d.body),
+  faqs: d.faqs,
+  relatedPages: d.relatedPages,
 }));

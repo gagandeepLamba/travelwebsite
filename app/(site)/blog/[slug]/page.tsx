@@ -10,7 +10,8 @@ import { BlogPortableText } from "@/components/blog/portable-text";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
-import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { estimateReadingTime } from "@/lib/blog";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/journal";
 import { siteConfig } from "@/lib/constants/site";
@@ -114,6 +115,20 @@ export default async function BlogPostPage({
         <Reveal delay={0.15}>
           <div className="mx-auto mt-10 max-w-2xl">
             {post.body?.length > 0 && <BlogPortableText value={post.body} />}
+            {post.faqs && post.faqs.length > 0 && (
+              <section className="mt-12">
+                <JsonLd data={faqSchema(post.faqs)} />
+                <h2 className="font-heading text-2xl font-semibold text-foreground">Quick answers</h2>
+                <Accordion className="mt-4">
+                  {post.faqs.map((faq, i) => (
+                    <AccordionItem key={i} value={i}>
+                      <AccordionTrigger>{faq.question}</AccordionTrigger>
+                      <AccordionContent>{faq.answer}</AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </section>
+            )}
             <div className="mt-10 flex items-center justify-between border-t border-border pt-6">
               <p className="text-sm font-medium text-foreground">Share this article</p>
               <ShareButtons url={postUrl} title={post.title} />
