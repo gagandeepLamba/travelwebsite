@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { PackageDetail } from "@/components/packages/package-detail";
+import { RelatedGuides } from "@/components/blog/related-guides";
+import { Container } from "@/components/layout/container";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, faqSchema, touristTripSchema } from "@/lib/seo/schema";
 import { packageFaqs, packageMetaDescription, packageMetaTitle } from "@/lib/seo/package-seo";
@@ -75,6 +77,9 @@ export function createThemeDetailRoute({ themePath, themeLabel, slugs }: ThemeDe
           ])}
         />
         <PackageDetail pkg={pkg} related={related} />
+        <Container>
+          <RelatedGuides path={`/${themePath}`} />
+        </Container>
       </div>
     );
   }

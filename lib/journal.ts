@@ -70,11 +70,13 @@ function summary(post: BlogPost): BlogPostSummary {
 
 /** In-house guides written for a given tour page, newest first. */
 export function guidesFor(path: string, limit = 3): BlogPostSummary[] {
+  // Posts written mainly for this page (listed first in relatedPages) come first.
+  const rank = (p: BlogPost) => p.relatedPages?.indexOf(path) ?? -1;
   return localPosts
-    .filter((p) => p.relatedPages?.includes(path))
-    .map(summary)
-    .sort(newestFirst)
-    .slice(0, limit);
+    .filter((p) => rank(p) >= 0)
+    .sort((a, b) => rank(a) - rank(b) || newestFirst(a, b))
+    .slice(0, limit)
+    .map(summary);
 }
 
 const newestFirst = (a: BlogPostSummary, b: BlogPostSummary) => b.publishedAt.localeCompare(a.publishedAt);

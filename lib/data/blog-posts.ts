@@ -74,6 +74,262 @@ interface Draft {
 
 const drafts: Draft[] = [
   {
+    slug: "valley-of-flowers-trek-guide",
+    relatedPages: ["/uttarakhand-tour-packages", "/char-dham-yatra"],
+    faqs: [
+      { question: "When is the Valley of Flowers open?", answer: "Usually from 1 June to the end of October. The most flowers are out from mid-July to mid-August, during the monsoon." },
+      { question: "Can you stay overnight in the Valley of Flowers?", answer: "No. Camping and overnight stays inside the valley aren't allowed. Visitors stay in Ghangaria and walk in and out the same day." },
+      { question: "How difficult is the Valley of Flowers trek?", answer: "Moderate. The climb to Ghangaria takes most of a day, and the valley itself is a gentler walk. Anyone reasonably fit can do it at an easy pace." },
+    ],
+    title: "Valley of Flowers: when to go and how the trek works",
+    excerpt:
+      "A high meadow in Uttarakhand that bursts into colour for a few weeks each monsoon. When the flowers are at their best, how the trek from Govindghat works, and how to add Hemkund Sahib.",
+    photo: ["Badrinath", 1],
+    categories: ["seasonal", "itineraries"],
+    publishedAt: "2026-12-11T15:00:00+05:30",
+    body: `
+The Valley of Flowers is one of those places that sounds like an exaggeration until you're standing in it. It's a high glacial valley in the Chamoli district of Uttarakhand, not far from Badrinath, and for a few weeks every summer it fills with wildflowers from one side to the other. Together with Nanda Devi National Park, it's a UNESCO World Heritage Site.
+
+## When to go
+
+The valley usually opens on 1 June and closes at the end of October. When you go changes what you'll see:
+
+- **June:** the snow is melting, the first flowers are out, and the weather is generally dry. Fewer blooms, fewer people.
+- **Mid-July to mid-August:** peak flowering. The meadows are at their most colourful, but this is the monsoon, so expect rain, slippery paths and the odd road closure on the way.
+- **September:** the flowers are fading but the valley turns gold and green, the skies clear, and the walking is easy.
+
+If flowers are the whole point, aim for late July or early August, and build in a spare day for the weather.
+
+## How the trek works
+
+The approach starts at Govindghat, on the road to Badrinath. From there a short drive takes you to the trailhead, and then it's a steady climb of around ten kilometres up to **Ghangaria**, the small village where everyone stays. Ponies and porters are available, and there's a helicopter service between Govindghat and Ghangaria in season, though it depends on the weather.
+
+From Ghangaria, the valley entrance is a few kilometres further on. You walk in, spend the day, and walk back out. Camping and overnight stays inside the valley aren't allowed, so it's always a day visit. Most people do the valley on one day and come back for a second day if the weather was bad.
+
+## Adding Hemkund Sahib
+
+From Ghangaria, a separate path climbs steeply for about six kilometres to Hemkund Sahib, a Sikh gurdwara beside a glacial lake at well over 4,000 metres. It's a hard climb, but many visitors combine the two: one day in the valley, one day up to Hemkund. Ponies run on this route too.
+
+## What to bring
+
+- A good rain jacket and waterproof cover for your bag. It will rain in July and August.
+- Shoes with proper grip. The paths are stone and can be very slippery.
+- Warm layers for the evenings in Ghangaria.
+- Snacks and water. There's little to buy inside the valley.
+
+## Fitting it into a bigger trip
+
+Because the valley sits on the Badrinath road, it fits neatly onto a Badrinath visit, or at the end of a [Char Dham Yatra](/char-dham-yatra). It also works as the centrepiece of a week in the Garhwal hills with Auli or Joshimath. Have a look at our [Uttarakhand tour packages](/uttarakhand-tour-packages), or tell us your dates and we'll build the trip around the flowers.
+`,
+  },
+  {
+    slug: "amarnath-yatra-2027-guide",
+    relatedPages: ["/kashmir-tour-packages"],
+    faqs: [
+      { question: "When does the Amarnath Yatra take place?", answer: "Roughly from late June or early July until Raksha Bandhan in August. The Shri Amarnathji Shrine Board announces the exact dates each year." },
+      { question: "Is a medical certificate needed for the Amarnath Yatra?", answer: "Yes. Every pilgrim needs a Compulsory Health Certificate from an authorised doctor or hospital, and must register before the yatra." },
+      { question: "Which route is easier, Baltal or Pahalgam?", answer: "Baltal is much shorter but steep, and can be done up and back in a day or two. The Pahalgam route is longer and more gradual, usually taking three to five days for the round trip." },
+    ],
+    title: "Amarnath Yatra 2027: registration, routes and how to prepare",
+    excerpt:
+      "The yatra to the Amarnath cave runs for only a few weeks each summer, and preparing starts months before. The health certificate, the choice between Baltal and Pahalgam, and how to get fit for the climb.",
+    photo: ["Pahalgam", 0],
+    categories: ["pilgrimage"],
+    publishedAt: "2026-12-11T14:00:00+05:30",
+    body: `
+The Amarnath cave sits high in the mountains of Kashmir, close to 3,900 metres, and every summer hundreds of thousands of pilgrims make the journey to see the ice lingam formed inside it. The yatra is short, well organised and physically hard. If you're thinking about 2027, the preparation starts in the spring.
+
+## When is the yatra?
+
+The yatra runs for a few weeks each summer, usually from late June or early July, and traditionally ends on Shravan Purnima, the day of Raksha Bandhan, in August. The Shri Amarnathji Shrine Board announces the exact dates in the spring, along with the opening of registration.
+
+## Registration and the health certificate
+
+Every pilgrim has to register in advance, and registration needs a **Compulsory Health Certificate** from a doctor or hospital authorised by the Shrine Board. Get this done as soon as the list of authorised doctors is published, because appointments fill up.
+
+There are also age and health rules set by the Shrine Board. In recent years these have excluded children under 13, people over 70, and women more than six weeks pregnant. Check the current rules for 2027 when they're announced, before making any bookings.
+
+## Two routes to the cave
+
+- **Pahalgam route:** the traditional route, starting at Chandanwari near Pahalgam and passing Sheshnag and Panchtarni. It's longer and more gradual, with spectacular scenery, and most people take three to five days for the round trip with camps along the way.
+- **Baltal route:** much shorter, starting near Sonamarg. It's steep and narrow in places, but fit pilgrims can reach the cave and return in a day or two.
+
+Ponies and palkis are available on both routes. Helicopter services also run in season, to Panchtarni, from where it's a shorter walk to the cave. Book helicopters only through the official channels announced by the Shrine Board.
+
+## Getting fit for it
+
+Whichever route you choose, you'll be walking at high altitude, often in cold and wet weather. Starting a few months ahead makes a real difference:
+
+- Walk daily, building up to two or three hours, with some climbing.
+- Practise on stairs if you live somewhere flat.
+- Talk to your doctor early about any heart, lung or blood pressure conditions.
+
+## What to pack
+
+- Warm layers, a waterproof jacket, gloves and a woollen cap, even in July.
+- Strong walking shoes that are already broken in.
+- Your registration papers and ID, kept dry in a plastic pouch.
+- A small first-aid kit with your regular medicines.
+
+Many pilgrims combine the yatra with a few days in Srinagar, Pahalgam or Gulmarg before or after. Our [Kashmir tour packages](/kashmir-tour-packages) include yatra add-ons, and we can help you with the health certificate, registration and travel to the base camps.
+`,
+  },
+  {
+    slug: "jyotirlinga-yatra-route-planning",
+    relatedPages: ["/jyotirlinga-yatra"],
+    faqs: [
+      { question: "How many days does it take to visit all 12 Jyotirlingas?", answer: "Visiting all twelve in one trip takes three weeks or more because they are spread across India. Most people visit them in regional groups over several trips." },
+      { question: "Which Jyotirlingas can be visited together?", answer: "Mahakaleshwar and Omkareshwar in Madhya Pradesh; Trimbakeshwar, Bhimashankar and Grishneshwar in Maharashtra; Somnath and Nageshwar in Gujarat. These groups make natural short trips." },
+      { question: "Do I need to book the Bhasma Aarti at Ujjain?", answer: "Yes. The pre-dawn Bhasma Aarti at Mahakaleshwar needs advance booking, and places fill up quickly, especially on festivals and weekends." },
+    ],
+    title: "Planning a Jyotirlinga yatra: how to group the twelve shrines",
+    excerpt:
+      "The twelve Jyotirlingas are spread from Kedarnath to Rameswaram. Here's how pilgrims usually group them into practical trips, and which pairs fit into a long weekend.",
+    photo: ["Ujjain", 0],
+    categories: ["pilgrimage", "itineraries"],
+    publishedAt: "2026-12-11T13:00:00+05:30",
+    body: `
+The twelve Jyotirlingas are among the most important Shiva shrines in India, and many devotees hope to visit all of them in their lifetime. The challenge is geography: they're spread from the Himalaya to the southern tip of the country. Very few people visit all twelve in a single journey. Most do it over several trips, grouping shrines that sit close together.
+
+## The twelve, by region
+
+- **Madhya Pradesh:** Mahakaleshwar in Ujjain and Omkareshwar on an island in the Narmada.
+- **Maharashtra:** Trimbakeshwar near Nashik, Bhimashankar in the hills near Pune, and Grishneshwar near the Ellora caves.
+- **Gujarat:** Somnath on the coast, and Nageshwar near Dwarka.
+- **South India:** Mallikarjuna at Srisailam in Andhra Pradesh, and Rameswaram in Tamil Nadu.
+- **North and East:** Kedarnath in the Himalaya, Kashi Vishwanath in Varanasi, and Vaidyanath at Deoghar in Jharkhand.
+
+## Natural trips
+
+**Ujjain and Omkareshwar (2 to 3 days).** The easiest pair, a few hours apart by road, with Indore airport between them. The pre-dawn Bhasma Aarti at Mahakaleshwar is the highlight for many devotees and needs advance booking, which we handle.
+
+**The Maharashtra three (4 to 5 days).** Trimbakeshwar, Bhimashankar and Grishneshwar make a good loop from Mumbai, Pune or Nashik. Grishneshwar is a short drive from Ellora, so it's worth adding a few hours there.
+
+**Somnath and Dwarka (3 to 4 days).** Somnath and Nageshwar sit on Gujarat's western coast. Combined with the Dwarkadhish temple, this is a favourite trip for families.
+
+**Kashi Vishwanath.** Varanasi deserves at least two nights on its own, with the evening Ganga Aarti at Dashashwamedh Ghat and an early boat ride.
+
+**Kedarnath.** This one needs planning around the Himalayan season. The temple is open only from around late April or May to early November, and most people visit it as part of a [Char Dham](/char-dham-yatra) or [Do Dham](/do-dham-yatra) yatra.
+
+**Rameswaram and Srisailam.** The two southern shrines are far apart, so they're usually visited separately. Rameswaram fits well into a Tamil Nadu temple trip with Madurai.
+
+## Tips for a smooth yatra
+
+- Check temple timings and special darshan options before you go. Many temples offer paid darshan tickets that save hours in the queue.
+- Dress traditionally. Several shrines have strict dress codes for the inner sanctum.
+- Avoid Mahashivratri and the Shravan month unless you specifically want to be there for them. They're the busiest times by far.
+
+Our [Jyotirlinga Yatra packages](/jyotirlinga-yatra) cover each regional group, and we can join several into a longer trip. Tell us which shrines you've already visited and we'll plan around the rest.
+`,
+  },
+  {
+    slug: "north-goa-vs-south-goa",
+    relatedPages: ["/goa-tour-packages"],
+    faqs: [
+      { question: "Is North Goa or South Goa better for families?", answer: "South Goa usually suits families better, with quieter, cleaner beaches and calmer resorts. North Goa is better for nightlife, markets and a busier atmosphere." },
+      { question: "What is the best time to visit Goa?", answer: "November to February is the main season, with dry, pleasant weather. The monsoon from June to September is green and quiet, but many beach shacks close and the sea is rough." },
+      { question: "Which airport is closer: Mopa or Dabolim?", answer: "Mopa (Manohar International Airport) is in the far north and suits North Goa. Dabolim is in the centre-south and is closer to South Goa." },
+    ],
+    title: "North Goa or South Goa: which one suits your trip?",
+    excerpt:
+      "Goa is small, but its two halves feel like different holidays. Where to stay for nightlife, quiet beaches, families and couples, and which airport to fly into.",
+    photo: ["South Goa", 0],
+    categories: ["tips"],
+    publishedAt: "2026-12-11T12:00:00+05:30",
+    body: `
+Goa is a small state, and you can drive from one end to the other in a few hours. Even so, North and South Goa feel like two different holidays, and where you stay shapes the whole trip. Here's how we help people decide.
+
+## North Goa: busy, social, lively
+
+North Goa is where most people picture Goa: beach shacks with music, crowded sunsets, markets and late nights.
+
+- **Calangute and Baga:** the busiest stretch, full of restaurants, watersports and nightlife.
+- **Anjuna and Vagator:** cliffs, cafes and music, with the Anjuna flea market on Wednesdays.
+- **Arambol and Mandrem:** further north and more laid-back, popular with long-stay travellers and yoga schools.
+
+The Saturday night market at Arpora is worth an evening, and the forts at Aguada and Chapora are both in the north.
+
+## South Goa: quiet, spacious, slower
+
+South Goa has longer, emptier beaches and a calmer pace. The resorts are more spread out, and nights are quiet.
+
+- **Colva and Benaulim:** long sandy beaches with a local feel.
+- **Palolem and Agonda:** crescent bays in the far south, with beach huts and calm water in season.
+- **Cola and Cabo de Rama:** smaller, harder-to-reach spots for people who want to get away from everyone.
+
+## In the middle: Panjim and Old Goa
+
+Wherever you stay, set aside a day for the centre. Panjim's Fontainhas quarter has colourful Portuguese-era houses and good small restaurants, and the churches of Old Goa, including the Basilica of Bom Jesus, are a short drive away.
+
+## Which one for you?
+
+- **Friends, nightlife, first visit:** North Goa.
+- **Families with young children:** South Goa.
+- **Honeymoon or a quiet break:** South Goa, or the far north around Mandrem.
+- **Want a bit of both:** split your stay, a few nights in each. It's the most common choice we plan.
+
+## Which airport?
+
+Goa has two airports. **Mopa** (Manohar International Airport) is in the far north, ideal for North Goa. **Dabolim** is in the centre-south and closer to South Goa. Choosing the right one can save you an hour or more each way.
+
+## When to go
+
+November to February is the main season, with warm, dry days. Christmas and New Year are the busiest and most expensive weeks. The monsoon, roughly June to September, turns Goa green and empty, but many beach shacks close and the sea isn't safe for swimming.
+
+Our [Goa tour packages](/goa-tour-packages) cover North, South and split stays. Tell us who's travelling and we'll suggest where to stay.
+`,
+  },
+  {
+    slug: "manali-to-leh-road-trip-guide",
+    relatedPages: ["/leh-ladakh-tour-packages", "/himachal-tour-packages"],
+    faqs: [
+      { question: "How long does the Manali to Leh drive take?", answer: "Usually two days, with an overnight stop at Jispa or Sarchu. Driving it in one day is possible but very tiring at this altitude." },
+      { question: "When is the Manali–Leh highway open?", answer: "Usually from around late May or June until October or November, depending on snow. Opening dates change every year." },
+      { question: "Is it better to stay at Jispa or Sarchu?", answer: "Jispa is lower, so most people sleep better there. Sarchu is much higher and nights there can bring on altitude sickness." },
+    ],
+    title: "Manali to Leh by road: what the drive is really like",
+    excerpt:
+      "One of the great mountain drives in the world, over passes above 5,000 metres. Where to stop overnight, how altitude affects you on the way, and when the road is open.",
+    photo: ["Manali", 0],
+    categories: ["itineraries", "seasonal"],
+    publishedAt: "2026-12-11T11:00:00+05:30",
+    body: `
+Flying into Leh is quick. Driving in from Manali is an experience you'll talk about for years. The road crosses some of the highest passes in the world, through landscapes that change from pine forest to bare, high desert in a single day. It's also long, cold and high, so it's worth knowing what you're signing up for.
+
+## The route
+
+The road runs roughly 430 kilometres from Manali to Leh. Since the Atal Tunnel opened in 2020, you no longer have to climb over the Rohtang Pass to leave the Kullu valley. The tunnel takes you straight into Lahaul, saving hours. From there the road climbs over a series of high passes, including Baralacha La and Tanglang La, both well above 4,800 metres.
+
+## Two days, not one
+
+Most people take two days, with an overnight stop on the way:
+
+- **Jispa** is lower and greener, beside the river, and most people sleep well there. This is our usual choice.
+- **Sarchu** is much higher, a flat plain of tented camps. It's dramatic, but nights there can bring on headaches and poor sleep from the altitude.
+
+Driving it in a single day is possible, but it's twelve hours or more at high altitude, and we don't recommend it for most travellers.
+
+## Altitude on the way in
+
+Driving in is gentler on your body than flying, because you climb gradually. But the passes are very high, and some people still feel headaches, nausea or breathlessness. Drink plenty of water, don't rush stops at the top of the passes, and tell your driver straight away if you feel unwell. Once in Leh, still take a full rest day before heading to Nubra or Pangong.
+
+## When the road is open
+
+The highway is usually open from around late May or June to October or November, depending on snow. Early in the season, there can be stretches of snow wall and water crossings from snowmelt. September is often the best month: settled weather, clear roads and fewer vehicles.
+
+## Practical things
+
+- **Fuel:** Tandi, just past the Atal Tunnel, is the last fuel stop for a very long stretch. Fill up there.
+- **Phone signal:** patchy to none between Lahaul and Leh. Let family know before you set off.
+- **Clothing:** warm layers even in July. The passes are cold whatever the season.
+- **Vehicle:** an experienced mountain driver matters more than the car. All our Ladakh drivers know this road well.
+
+## Doing it as a loop
+
+A favourite plan is to drive in from Manali and fly out of Leh, or the reverse. Some travellers drive in via Srinagar and out via Manali, seeing both sides of Ladakh. Our [Leh Ladakh tour packages](/leh-ladakh-tour-packages) include road-trip options, and our [Himachal packages](/himachal-tour-packages) can start the journey with a few days in Manali.
+`,
+  },
+  {
     slug: "rishikesh-first-yoga-retreat-guide",
     relatedPages: ["/yoga-retreat-packages", "/uttarakhand-tour-packages"],
     faqs: [
