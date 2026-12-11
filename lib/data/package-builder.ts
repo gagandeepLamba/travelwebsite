@@ -213,12 +213,6 @@ export function autoHighlights(route: string[], seed = 0, extra: string[] = []):
   return [...picks, ...extra].slice(0, 5);
 }
 
-const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-
-function spell(n: number): string {
-  return NUMBER_WORDS[n] ?? String(n);
-}
-
 function listJoin(items: string[]): string {
   if (items.length <= 1) return items[0] ?? "";
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
@@ -241,46 +235,20 @@ function midSentence(text: string): string {
   return ORDINARY_LEADS.has(firstWord) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
 }
 
-/**
- * A two-sentence summary in a planner's voice: where the trip goes, then the
- * two things it's really about (from the package's own highlights) and when to go.
- */
 export function autoSummary(
   title: string,
   route: string[],
   days: number,
-  flavor: string,
-  seed = 0,
-  highlights: string[] = [],
-  bestSeason = ""
+  highlights: string[] = []
 ): string {
   const stops = Array.from(new Set(route.filter(Boolean)));
-  const loops = route.length > 1 && route[0] === route[route.length - 1];
-  const start = stops[0];
-  const rest = stops.slice(1);
-
-  let where: string;
-  if (rest.length === 0) where = `in ${start}`;
-  else if (loops) where = `from ${start}, taking in ${listJoin(rest)}`;
-  else if (rest.length === 1) where = `from ${start} to ${rest[0]}`;
-  else where = `from ${start} to ${rest[rest.length - 1]}, via ${listJoin(rest.slice(0, -1))}`;
-
-  const length = days <= 10 ? `${spell(days).replace(/^./, (c) => c.toUpperCase())} days` : `${days} days`;
-  const lead = pick(
-    [
-      `${length} ${where}. A ${flavor} with the logistics handled for you.`,
-      `A ${days}-day ${flavor} ${where}, with every transfer arranged.`,
-      `${length}${where.startsWith("in ") ? " " : ", "}${where}. We plan the stays, the transfers and the timings; you just turn up.`,
-    ],
-    seed
-  );
+  const places = stops.length > 0 ? listJoin(stops) : "your chosen destination";
+  const duration = `${days} ${days === 1 ? "day" : "days"}`;
+  const lead = `${title} takes you through ${places} over ${duration}.`;
 
   const notable = highlights.filter((h) => h.length < 70 && !h.includes(",")).slice(0, 2).map(midSentence);
-  const focus = notable.length > 0 ? ` The trip is built around ${listJoin(notable)}.` : "";
-  const season = bestSeason
-    ? ` Best time to go: ${bestSeason.replace(/\s*–\s*/g, " to ").replace(/^Year-round/, "year-round")}.`
-    : "";
-  return `${lead}${focus}${season}`;
+  const focus = notable.length > 0 ? ` Highlights include ${listJoin(notable)}.` : "";
+  return `${lead}${focus}`;
 }
 
 export function estimatePrice(nights: number, perNightRate: number, base = 3000): number {
@@ -326,7 +294,7 @@ export function buildPackage(input: PackageInput): TourPackage {
     price: { amount: input.price, currency: "INR", unit: input.unit ?? "per person" },
     summary:
       input.summary ??
-      autoSummary(input.title, input.route, input.days, input.flavor, seed, input.highlights, input.bestSeason),
+      autoSummary(input.title, input.route, input.days, input.highlights),
     highlights: input.highlights ?? autoHighlights(input.route, seed),
     heroImage: img(input.heroImageId, input.heroAlt),
     gallery: (input.gallery ?? [{ id: input.heroImageId, alt: input.heroAlt }]).map((g) =>

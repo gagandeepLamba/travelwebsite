@@ -162,6 +162,10 @@ The package detail layout already has itinerary, price, inclusions, exclusions,
 FAQs, and enquiry buttons. Package facts are primarily in
 [`lib/data/packages/`](./lib/data/packages/) and are displayed by
 [`components/packages/package-detail.tsx`](./components/packages/package-detail.tsx).
+Some package summaries are assembled from the route and highlights when no
+custom summary is supplied. For the most important packages, have a travel
+planner write and review a specific summary in the package data instead of
+relying on a shared pattern.
 Destination-page copy is in [`lib/data/theme-content.ts`](./lib/data/theme-content.ts)
 and the relevant page files under [`app/(site)/`](./app/(site)/). A developer
 should make and review source-code edits; an editor should not try to change
