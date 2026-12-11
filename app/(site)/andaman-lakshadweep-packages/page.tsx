@@ -20,7 +20,7 @@ const banner = placePhoto("Lakshadweep", 0);
 export const metadata: Metadata = withSocial({
   title: "Andaman & Lakshadweep Packages",
   description:
-    "Andaman and Lakshadweep island packages: Havelock, Neil Island, Kavaratti, Agatti and Bangaram, with honeymoon, scuba diving and island-hopping options.",
+    "Compare island holidays in Andaman and Lakshadweep, from Havelock and Neil Island to Kavaratti and Agatti. Check each route, trip length and activities.",
   alternates: { canonical: "/andaman-lakshadweep-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function AndamanLakshadweepPage() {
       <PageBanner
         eyebrow="India's coral islands"
         title="Andaman & Lakshadweep Packages"
-        description="Turquoise lagoons, coral reefs and uncrowded beaches: pick an island group and duration below."
+        description="Compare Andaman and Lakshadweep trips by island stops, length and activities. Each package lists its route and what's included."
         image={banner.url}
         imageAlt={banner.alt}
       />

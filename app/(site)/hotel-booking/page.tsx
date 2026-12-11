@@ -17,32 +17,32 @@ import { placePhoto } from "@/lib/data/package-images";
 const banner = placePhoto("Udaipur", 0);
 
 export const metadata: Metadata = withSocial({
-  title: "Hotel Booking",
+  title: "Hotel Booking in India",
   description:
-    "Book hotels across India at discounted rates with Plan Our Travel India: comfort, care and a reply within 3 hours.",
+    "Tell us your destination, dates and room preferences. We'll check hotel availability across India and send you options, usually within three hours.",
   alternates: { canonical: "/hotel-booking" },
 });
 
 const features = [
   {
     icon: BadgePercent,
-    title: "Best discounted rates",
-    description: "A wide range of hotels across India at special, attractive discounted rates.",
+    title: "Options for your budget",
+    description: "Tell us what you want to spend and we'll check which stays are available for your dates.",
   },
   {
     icon: Sparkles,
-    title: "Special season offers",
-    description: "Seasonal deals across popular Indian destinations, updated as they come in.",
+    title: "Seasonal offers",
+    description: "Ask us about current offers for your destination and travel dates.",
   },
   {
     icon: ShieldCheck,
-    title: "Stay with comfort & care",
-    description: "Hand-picked stays, so you can expect the same comfort and care on every trip.",
+    title: "Help finding the right stay",
+    description: "Share your preferred location, room type and facilities, and we'll look for suitable options.",
   },
   {
     icon: BedDouble,
     title: "5% off your second stay",
-    description: "A special 5% discount on your second hotel booking with us.",
+    description: "Ask the team about eligibility and terms for the repeat-booking discount.",
   },
 ];
 
@@ -57,8 +57,8 @@ export default function HotelBookingPage() {
       />
       <PageBanner
         eyebrow="Hotel booking"
-        title="Best hotel deals across India"
-        description="A wide range of hotels throughout India at special, discounted rates: comfort and care, guaranteed."
+        title="Find a hotel for your trip"
+        description="Share your destination, dates and room preferences. We'll check availability and send you options, usually within three hours."
         image={banner.url}
         imageAlt={banner.alt}
       />
@@ -66,9 +66,9 @@ export default function HotelBookingPage() {
       <Container className="pt-12 sm:pt-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-muted-foreground">
-            Tell us your stay dates, city and preferences and we&rsquo;ll come back with the best
-            options: acknowledged within 3 hours, sooner for urgent requests over phone or
-            WhatsApp.
+            Tell us your city, stay dates, budget and room preferences. We&rsquo;ll check what&rsquo;s
+            available and get back to you, usually within three hours. For urgent requests, call
+            or message us on WhatsApp.
           </p>
         </Reveal>
 
@@ -91,7 +91,7 @@ export default function HotelBookingPage() {
         <Reveal delay={0.1}>
           <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center">
             <h2 className="font-heading text-xl font-semibold text-foreground">
-              Contact our experts to get the best deal: guaranteed
+              Need help finding a place to stay?
             </h2>
             <p className="text-sm text-muted-foreground">
               Send your check-in and check-out dates, city and number of guests, and we&rsquo;ll

@@ -20,7 +20,7 @@ const banner = placePhoto("Pangong Lake", 0);
 export const metadata: Metadata = withSocial({
   title: "Leh Ladakh Tour Packages",
   description:
-    "Leh Ladakh tour packages for Nubra Valley, Pangong Lake, Turtuk, Hanle and Tso Moriri in any combination, with honeymoon and family options.",
+    "Explore Leh Ladakh routes that include Nubra Valley, Pangong Lake, Turtuk, Hanle or Tso Moriri. Compare trip lengths and check acclimatisation time.",
   alternates: { canonical: "/leh-ladakh-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function LehLadakhTourPage() {
       <PageBanner
         eyebrow="High-altitude desert"
         title="Leh Ladakh Tour Packages"
-        description="Moon-like landscapes, high mountain passes and impossibly blue lakes: pick a duration below, from a quick 5-day taster to the full Ultimate Ladakh Expedition."
+        description="Compare routes from Leh to Nubra Valley, Pangong Lake and other high-altitude stops. Check the itinerary and time to acclimatise before booking."
         image={banner.url}
         imageAlt={banner.alt}
       />

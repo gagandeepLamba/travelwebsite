@@ -20,7 +20,7 @@ const banner = placePhoto("Jaisalmer", 0);
 export const metadata: Metadata = withSocial({
   title: "Rajasthan Tour Packages",
   description:
-    "Every Rajasthan tour package in one place: quick Jaipur breaks, desert circuits through Jaisalmer and Bikaner, and the full Grand Rajasthan Tour.",
+    "Compare short Jaipur breaks, desert routes through Jaisalmer and Bikaner, and longer Rajasthan circuits. Check the itinerary and travel time for each trip.",
   alternates: { canonical: "/rajasthan-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function RajasthanTourPage() {
       <PageBanner
         eyebrow="Land of Kings"
         title="Rajasthan Tour Packages"
-        description="Forts, palaces and desert dunes. From a quick Jaipur weekend to the full 12-day Grand Rajasthan circuit. Pick a duration below."
+        description="Choose a short Jaipur stay, a desert route through Jaisalmer, or a longer Rajasthan circuit. Each package shows its stops and number of days."
         image={banner.url}
         imageAlt={banner.alt}
       />

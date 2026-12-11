@@ -20,7 +20,7 @@ const banner = placePhoto("Alleppey", 0);
 export const metadata: Metadata = withSocial({
   title: "Kerala Tour Packages",
   description:
-    "Kerala tour packages for Munnar's tea gardens, Alleppey's backwaters, Thekkady's wildlife and Kovalam's beaches, plus a Kerala honeymoon tour.",
+    "Plan a Kerala holiday around Munnar, Alleppey, Thekkady or the coast. Compare trip lengths, houseboat stays and routes before you choose.",
   alternates: { canonical: "/kerala-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function KeralaTourPage() {
       <PageBanner
         eyebrow="God's Own Country"
         title="Kerala Tour Packages"
-        description="Tea gardens, houseboats and beaches: pick a duration below, from a quick Munnar break to the full 10-day Kerala Highlights tour."
+        description="Choose a short Munnar stay or combine the tea hills with Alleppey's backwaters and the coast. Each itinerary shows its route and length."
         image={banner.url}
         imageAlt={banner.alt}
       />

@@ -20,7 +20,7 @@ const banner = placePhoto("Rishikesh", 1);
 export const metadata: Metadata = withSocial({
   title: "Yoga Retreat Packages",
   description:
-    "Yoga and wellness retreats in Rishikesh, Goa, Kerala and Dharamshala, a certified 200-hour Yoga Teacher Training, and detox and women-only retreats.",
+    "Compare yoga retreats in Rishikesh, Goa, Kerala and Dharamshala, including 200-hour teacher training and women-only stays. Check the course details and length.",
   alternates: { canonical: "/yoga-retreat-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function YogaRetreatPage() {
       <PageBanner
         eyebrow="Yoga capital of the world"
         title="Yoga Retreat Packages"
-        description="Riverside sessions in Rishikesh, beachside practice in Goa, Ayurveda in Kerala: pick a retreat below, from a weekend reset to the full 200-hour teacher training."
+        description="Compare retreats by location, length and practice level, from short wellness stays to 200-hour teacher training. Review course details before booking."
         image={banner.url}
         imageAlt={banner.alt}
       />

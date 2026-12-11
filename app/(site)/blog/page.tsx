@@ -5,7 +5,7 @@ import { BlogListing } from "@/components/blog/blog-listing";
 export const metadata: Metadata = withSocial({
   title: "Travel Blog",
   description:
-    "Guides, itineraries and inspiration for India tours, international getaways, yoga retreats and luxury train journeys.",
+    "Practical travel guides, itinerary ideas and planning advice from our team for trips in India and abroad.",
   alternates: { canonical: "/blog" },
 });
 

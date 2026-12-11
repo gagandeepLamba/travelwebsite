@@ -13,41 +13,17 @@ function lower(items: string[]): string[] {
   return items.map((i) => (/^[A-Z][a-z]/.test(i) && !/^[A-Z][a-z]+ [A-Z]/.test(i) ? i.charAt(0).toLowerCase() + i.slice(1) : i));
 }
 
-function trimTo(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]+$/, "")}…`;
-}
-
 function durationLabel(pkg: TourPackage): string {
-  return `${pkg.duration.nights}N/${pkg.duration.days}D`;
+  return `${pkg.duration.nights} nights`;
 }
 
-const BRAND_SUFFIX = " | Plan Our Travel"; // added by the root title template
-const TITLE_MAX = 60; // about what Google shows before truncating
-
-/**
- * Search-intent title ("kedarnath yatra package price itinerary") that fits
- * Google's ~60 characters including the brand suffix. Long tour names drop
- * the suffix rather than get cut off mid-word.
- */
-export function packageMetaTitle(pkg: TourPackage): string | { absolute: string } {
-  const base = `${pkg.title} ${durationLabel(pkg)}`;
-  const room = TITLE_MAX - BRAND_SUFFIX.length;
-  if (`${base}: Itinerary & Price`.length <= room) return `${base}: Itinerary & Price`;
-  if (base.length <= room) return base;
-  return { absolute: trimTo(base, TITLE_MAX) };
+export function packageMetaTitle(pkg: TourPackage): string {
+  return `${pkg.title} (${durationLabel(pkg)})`;
 }
 
-/** ~155-character description that reads as a sentence, not a keyword list. */
+/** Use the package's own description so search snippets differ by actual trip. */
 export function packageMetaDescription(pkg: TourPackage): string {
-  const where = pkg.destinations.slice(0, 4).join(", ");
-  // Leading with the tour name keeps similar tours (same towns, same price)
-  // from sharing a description.
-  return trimTo(
-    `${pkg.title}: ${pkg.duration.nights} nights in ${where}, from ${inr(pkg.price.amount)} ${pkg.price.unit}. Day-by-day plan, inclusions and the best time to go.`,
-    158
-  );
+  return pkg.summary.trim();
 }
 
 /**
@@ -62,27 +38,27 @@ export function packageFaqs(pkg: TourPackage): { question: string; answer: strin
 
   const faqs = [
     {
-      question: `How many days is the ${pkg.title}?`,
+      question: `How long is this tour?`,
       answer: `${nights} nights and ${days} days. ${
-        first ? `Day 1 is "${first.title.toLowerCase()}"` : "The trip starts on arrival"
-      }${last && days > 1 ? ` and day ${days} is ${last.title.toLowerCase()}` : ""}, so plan your flights or trains around those two days.`,
+        first ? `The first day is ${first.title.toLowerCase()}` : "The trip starts on arrival"
+      }${last && days > 1 ? `, and the final day is ${last.title.toLowerCase()}` : ""}. Check your arrival and departure times against the itinerary.`,
     },
     {
-      question: `How much does the ${pkg.title} cost?`,
-      answer: `It starts from ${inr(pkg.price.amount)} ${pkg.price.unit}. That includes ${listJoin(lower(pkg.inclusions))}. It doesn't include ${listJoin(lower(pkg.exclusions))}. The final price depends on your dates, hotel category and group size, and we confirm it in writing before you pay anything.`,
+      question: "What does the starting price include?",
+      answer: `The starting price is ${inr(pkg.price.amount)} ${pkg.price.unit}. It includes ${listJoin(lower(pkg.inclusions))}; it doesn't include ${listJoin(lower(pkg.exclusions))}. Your final quote depends on travel dates, hotel choice and group size. We'll confirm the price with you before you book.`,
     },
     {
-      question: `Which places does the ${pkg.title} cover?`,
-      answer: `${listJoin(stops)}. The day-by-day itinerary above shows where you stay each night and how you travel between stops.`,
+      question: "Which places will we visit?",
+      answer: `The route includes ${listJoin(stops)}. The day-by-day plan above explains how the trip moves between each stop.`,
     },
     {
-      question: `What is the best time to do the ${pkg.title}?`,
-      answer: `${pkg.bestSeason}. Outside that window the trip may still be possible, but weather, closures or crowds make it harder. Tell us your dates and we'll say honestly whether they work.`,
+      question: "When is a good time to go?",
+      answer: `${pkg.bestSeason} is usually the best time for this route. Conditions can vary, so tell us your dates and we'll help you check what to expect.`,
     },
     {
-      question: "Can I change the itinerary, hotels or dates?",
+      question: "Can I change the itinerary?",
       answer:
-        "Yes. Every package is a starting point: we can add or drop days, upgrade or downgrade hotels, add flights or trains, and plan around a special occasion. Send an enquiry or WhatsApp us and a planner will rework it with you.",
+        "Usually, yes. Tell us which dates, stops or hotel arrangements you'd like to change, and a travel planner can let you know what is possible and how it affects the price.",
     },
   ];
   return faqs;

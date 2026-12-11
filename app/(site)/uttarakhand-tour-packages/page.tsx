@@ -20,7 +20,7 @@ const banner = placePhoto("Auli", 0);
 export const metadata: Metadata = withSocial({
   title: "Uttarakhand Tour Packages",
   description:
-    "Uttarakhand tour packages for Nainital, Mussoorie, Rishikesh, Jim Corbett, Auli, Chopta and Valley of Flowers, plus honeymoon and snow-season trips.",
+    "Plan a trip to Nainital, Mussoorie, Rishikesh, Jim Corbett, Auli or the Valley of Flowers. Compare routes, seasons and trip lengths.",
   alternates: { canonical: "/uttarakhand-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function UttarakhandTourPage() {
       <PageBanner
         eyebrow="Devbhoomi: land of the gods"
         title="Uttarakhand Tour Packages"
-        description="Lake towns, riverside temples and Himalayan meadows: pick a duration below, from a quick Nainital break to the full Grand Uttarakhand Tour."
+        description="Choose a lake or hill-station break, a Corbett visit or a longer Himalayan route. Check the itinerary for its stops and travel time."
         image={banner.url}
         imageAlt={banner.alt}
       />

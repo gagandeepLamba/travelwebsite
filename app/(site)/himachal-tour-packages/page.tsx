@@ -20,7 +20,7 @@ const banner = placePhoto("Manali", 0);
 export const metadata: Metadata = withSocial({
   title: "Himachal Pradesh Tour Packages",
   description:
-    "Himachal tour packages for Shimla, Manali, Dharamshala, Dalhousie, Kasol and Spiti Valley, plus honeymoon, snow and apple-blossom season trips.",
+    "Compare Himachal trips to Shimla, Manali, Dharamshala, Dalhousie, Kasol and Spiti. Find the route and season that fit your plans.",
   alternates: { canonical: "/himachal-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function HimachalTourPage() {
       <PageBanner
         eyebrow="Land of snow"
         title="Himachal Pradesh Tour Packages"
-        description="Shimla's colonial charm, Manali's valleys and the high-desert drama of Spiti: pick a duration below, from a quick Shimla break to the full Complete Himachal Tour."
+        description="Compare short Shimla and Manali stays with longer routes to Dharamshala, Dalhousie or Spiti. Check the travel time before choosing."
         image={banner.url}
         imageAlt={banner.alt}
       />

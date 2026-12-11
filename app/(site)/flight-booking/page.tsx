@@ -19,29 +19,29 @@ const banner = placePhoto("Leh", 0);
 export const metadata: Metadata = withSocial({
   title: "Flight Booking",
   description:
-    "Book flight tickets at discounted rates with Plan Our Travel India. A tailored quote within 3 hours, for every kind of traveller.",
+    "Share your route, dates and passenger details with our flight-booking team. We'll check available options and send you a quote, usually within three hours.",
   alternates: { canonical: "/flight-booking" },
 });
 
 const features = [
   {
     icon: BadgePercent,
-    title: "Discounted flight fares",
-    description: "Competitive, discounted rates across airlines. We shop the best fare for your route.",
+    title: "Compare available fares",
+    description: "We check flight options for your route, dates and preferences across available airlines.",
   },
   {
     icon: Clock3,
-    title: "Quote within 3 hours",
-    description: "Share your travel details and get a tailored fare quote back within three hours.",
+    title: "A reply within 3 hours",
+    description: "Send us your route and travel dates. Our team will get back to you with available options.",
   },
   {
     icon: Phone,
-    title: "Expert consultation",
-    description: "Our travel experts help you pick the best combination of price, timing and layovers.",
+    title: "Help choosing a flight",
+    description: "We can help you compare fares, departure times and connections before you book.",
   },
   {
     icon: Users,
-    title: "Every passenger type",
+    title: "Flights for your group",
     description: "Fares and support for adults, children and infants, on domestic and international routes.",
   },
 ];
@@ -57,8 +57,8 @@ export default function FlightBookingPage() {
       />
       <PageBanner
         eyebrow="Flight booking"
-        title="Book flight tickets at the best price"
-        description="Discounted fares, expert consultation and a quote within 3 hours. For every kind of traveller."
+        title="Flight booking with personal help"
+        description="Tell us where and when you want to fly. We'll check available options and usually send a quote within three hours."
         image={banner.url}
         imageAlt={banner.alt}
       />
@@ -66,8 +66,9 @@ export default function FlightBookingPage() {
       <Container className="pt-12 sm:pt-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-muted-foreground">
-            Share where you&rsquo;d like to fly and we&rsquo;ll find the best fare for you: no
-            markup surprises, just a straight, discounted quote from our travel experts.
+            Share your route, dates and passenger count. We&rsquo;ll compare available flights
+            and send a quote. Airline prices and seat availability can change until a booking
+            is confirmed.
           </p>
         </Reveal>
 
@@ -90,7 +91,7 @@ export default function FlightBookingPage() {
         <Reveal delay={0.1}>
           <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center">
             <h2 className="font-heading text-xl font-semibold text-foreground">
-              Contact our experts to get the best deal: guaranteed
+              Need help comparing flight options?
             </h2>
             <p className="text-sm text-muted-foreground">
               Send your departure and arrival cities, travel dates and passenger count, and

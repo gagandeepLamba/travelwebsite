@@ -20,7 +20,7 @@ const banner = placePhoto("Srinagar", 0);
 export const metadata: Metadata = withSocial({
   title: "Kashmir Tour Packages",
   description:
-    "Kashmir tour packages for Srinagar, Gulmarg, Pahalgam and Sonmarg, with honeymoon, Ladakh and Vaishno Devi add-ons and tulip, autumn and snow tours.",
+    "Plan a Kashmir trip around Srinagar, Gulmarg, Pahalgam or Sonmarg, with options for a houseboat stay, winter snow or a Ladakh extension.",
   alternates: { canonical: "/kashmir-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function KashmirTourPage() {
       <PageBanner
         eyebrow="Srinagar · Gulmarg · Pahalgam"
         title="Kashmir Tour Packages"
-        description="Dal Lake houseboats, Gulmarg's gondola and Pahalgam's valleys: pick a duration below, from a quick Srinagar break to the full Kashmir-and-Ladakh circuit."
+        description="Compare Srinagar, Gulmarg and Pahalgam itineraries, including houseboat stays and seasonal trips. Some routes can be extended to Ladakh."
         image={banner.url}
         imageAlt={banner.alt}
       />

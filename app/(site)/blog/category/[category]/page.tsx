@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   if (!cat) return {};
   return withSocial({
     title: `${cat.title}: Travel Guides & Stories`,
-    description: `${cat.title} articles from our travel planners: itinerary ideas, destination guides and practical tips for travelling in India and abroad.`,
+    description: `Read our ${cat.title.toLowerCase()} guides for practical route ideas, destination details and advice for planning a trip in India or abroad.`,
     alternates: { canonical: `/blog/category/${cat.slug}` },
   });
 }

@@ -17,27 +17,27 @@ import { placePhoto } from "@/lib/data/package-images";
 const banner = placePhoto("Jodhpur", 0);
 
 export const metadata: Metadata = withSocial({
-  title: "Visa Assistance",
+  title: "Visa Assistance for Your Trip",
   description:
-    "Visa assistance from Plan Our Travel India: document checklists, application support and tracking for tourist visas to popular destinations.",
+    "Get help preparing a tourist visa application, from document checklists to status tracking. Visa decisions and processing times are set by the relevant authority.",
   alternates: { canonical: "/visa-assistance" },
 });
 
 const features = [
   {
     icon: FileCheck2,
-    title: "Document checklist, sorted",
-    description: "A clear list of exactly what you need for your destination, so there are no last-minute surprises.",
+    title: "A checklist for your destination",
+    description: "We'll help you check the documents generally required for your destination and travel dates.",
   },
   {
     icon: Stamp,
-    title: "Application support",
-    description: "We help you fill and file the application correctly the first time, for e-visas and embassy visas alike.",
+    title: "Help with the application",
+    description: "We can help you review forms and supporting documents. The visa authority makes the final decision.",
   },
   {
     icon: Clock3,
-    title: "Tracking & follow-up",
-    description: "We track your application status and follow up on your behalf until it's approved.",
+    title: "Status updates",
+    description: "Where available, we can help check your application status and follow up. Processing times vary.",
   },
   {
     icon: Globe2,
@@ -67,8 +67,9 @@ export default function VisaAssistancePage() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-muted-foreground">
             Every destination has its own visa rules, forms and processing times. Tell us where
-            you&rsquo;re headed and {siteConfig.shortName} will guide you through exactly
-            what&rsquo;s needed. From documents to appointment booking to follow-up.
+            you&rsquo;re travelling and {siteConfig.shortName} can help you check the current
+            requirements and prepare your application. We can also help with appointment steps
+            and status checks where available.
           </p>
         </Reveal>
 
@@ -95,8 +96,8 @@ export default function VisaAssistancePage() {
               Tell us your destination and travel dates
             </h2>
             <p className="text-sm text-muted-foreground">
-              We&rsquo;ll confirm the visa type you need and what to prepare, so your application
-              goes in right the first time.
+              Tell us your destination and travel dates. We&rsquo;ll help you find the current
+              checklist and explain what support is available.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Button size="lg" className="rounded-full" nativeButton={false} render={<Link href="/contact" />}>

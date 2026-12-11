@@ -20,7 +20,7 @@ const banner = placePhoto("Bodh Gaya", 0);
 export const metadata: Metadata = withSocial({
   title: "Buddhist Circuit Tour Packages",
   description:
-    "Buddhist Circuit tours to Bodh Gaya, Rajgir, Nalanda, Sarnath and Kushinagar, with Lumbini extensions and Taj Mahal combinations, planned from Delhi.",
+    "Plan a Buddhist Circuit trip to Bodh Gaya, Rajgir, Nalanda, Sarnath and Kushinagar, with options to continue to Lumbini or the Taj Mahal.",
   alternates: { canonical: "/buddhist-circuit-tour" },
 });
 
@@ -40,7 +40,7 @@ export default function BuddhistCircuitTourPage() {
       <PageBanner
         eyebrow="In the footsteps of the Buddha"
         title="Buddhist Circuit Tour Packages"
-        description="Enlightenment at Bodh Gaya, the first sermon at Sarnath, and Buddha's final resting place at Kushinagar: pick a duration below, or extend to Lumbini and the Taj Mahal."
+        description="Visit Bodh Gaya, Sarnath and Kushinagar, with time to add Rajgir, Nalanda, Lumbini or the Taj Mahal. Compare the routes and trip lengths."
         image={banner.url}
         imageAlt={banner.alt}
       />

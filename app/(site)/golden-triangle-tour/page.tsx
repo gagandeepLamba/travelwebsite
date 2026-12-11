@@ -20,7 +20,7 @@ const banner = placePhoto("Taj Mahal", 0);
 export const metadata: Metadata = withSocial({
   title: "Golden Triangle Tour Packages",
   description:
-    "Compare every Golden Triangle tour package. From a quick 3N/4D Delhi-Agra-Jaipur run to the 10N/11D grand circuit with Udaipur, Jodhpur and Jaisalmer.",
+    "Plan a Delhi, Agra and Jaipur trip, from a short visit to a longer Rajasthan route with Udaipur, Jodhpur or Jaisalmer. Compare the day-by-day plans.",
   alternates: { canonical: "/golden-triangle-tour" },
 });
 
@@ -40,7 +40,7 @@ export default function GoldenTriangleTourPage() {
       <PageBanner
         eyebrow="India's classic circuit"
         title="Golden Triangle Tour Packages"
-        description="Delhi, Agra and Jaipur, in as many days as you have: pick a duration below to see the full itinerary, or add on Ranthambore, Udaipur, Pushkar and more."
+        description="Choose a Delhi, Agra and Jaipur itinerary, then decide whether you have time for Ranthambore, Udaipur or Pushkar. Every tour shows its full route."
         image={banner.url}
         imageAlt={banner.alt}
       />

@@ -49,7 +49,7 @@ export function createThemeDetailRoute({ themePath, themeLabel, slugs }: ThemeDe
       description,
       alternates: { canonical: `/${themePath}/${pkg.slug}` },
       openGraph: {
-        title: typeof title === "string" ? title : title.absolute,
+        title,
         description,
         images: [{ url: pkg.heroImage.url, alt: pkg.heroImage.alt }],
       },

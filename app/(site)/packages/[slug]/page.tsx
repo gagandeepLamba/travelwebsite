@@ -57,7 +57,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/packages/${pkg.slug}` },
     openGraph: {
-      title: typeof title === "string" ? title : title.absolute,
+      title,
       description,
       images: [{ url: pkg.heroImage.url, alt: pkg.heroImage.alt }],
     },

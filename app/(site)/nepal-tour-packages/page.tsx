@@ -20,7 +20,7 @@ const banner = placePhoto("Kathmandu", 0);
 export const metadata: Metadata = withSocial({
   title: "Nepal Tour Packages",
   description:
-    "Nepal tour packages for Kathmandu, Pokhara, Chitwan and Lumbini, plus the Muktinath pilgrimage, Everest scenic flights and a Nepal honeymoon tour.",
+    "Plan a Nepal trip to Kathmandu, Pokhara, Chitwan or Lumbini, with options for Muktinath and scenic flights. Compare the routes and trip lengths.",
   alternates: { canonical: "/nepal-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function NepalTourPage() {
       <PageBanner
         eyebrow="Rooftop of the world"
         title="Nepal Tour Packages"
-        description="Kathmandu's temples, Pokhara's lakeside views and the birthplace of the Buddha at Lumbini: pick a duration below."
+        description="Compare city stays and longer Nepal circuits through Kathmandu, Pokhara, Chitwan and Lumbini. Each package lists its stops and length."
         image={banner.url}
         imageAlt={banner.alt}
       />

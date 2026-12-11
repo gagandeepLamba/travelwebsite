@@ -20,7 +20,7 @@ const banner = placePhoto("Thanjavur", 0);
 export const metadata: Metadata = withSocial({
   title: "Tamil Nadu Tour Packages",
   description:
-    "Tamil Nadu tours: Mahabalipuram, Pondicherry, the Chettinad and Chola temple circuit, the hills of Ooty, and Tirupati darshan packages.",
+    "Compare Tamil Nadu routes through Mahabalipuram, Pondicherry, temple towns and Ooty, including dedicated Tirupati trips. Review the stops and trip length.",
   alternates: { canonical: "/tamil-nadu-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function TamilNaduTourPage() {
       <PageBanner
         eyebrow="Temples, coast & hills"
         title="Tamil Nadu Tour Packages"
-        description="Shore temples, Chola-era heritage and Nilgiri hill stations, plus dedicated Tirupati darshan packages. Pick a duration below."
+        description="Plan a temple, coast or hill-station trip in Tamil Nadu, or choose a dedicated Tirupati itinerary. Each package shows its route and length."
         image={banner.url}
         imageAlt={banner.alt}
       />

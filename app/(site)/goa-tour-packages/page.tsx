@@ -20,7 +20,7 @@ const banner = placePhoto("Goa", 0);
 export const metadata: Metadata = withSocial({
   title: "Goa Tour Packages",
   description:
-    "Goa tour packages for North and South Goa, Dudhsagar Falls, Gokarna and Hampi, with honeymoon stays and Carnival, Christmas and monsoon specials.",
+    "Compare Goa trips around North and South Goa, with optional stops at Dudhsagar Falls, Gokarna or Hampi. See the route and dates that suit you.",
   alternates: { canonical: "/goa-tour-packages" },
 });
 
@@ -40,7 +40,7 @@ export default function GoaTourPage() {
       <PageBanner
         eyebrow="Sun, sand, sea"
         title="Goa Tour Packages"
-        description="North Goa's beaches and nightlife, South Goa's quiet shores and heritage churches: pick a duration below, or add on Dudhsagar, Gokarna or Hampi."
+        description="Compare North Goa and South Goa stays, or add Dudhsagar Falls, Gokarna or Hampi. Each itinerary shows how many days you'll need."
         image={banner.url}
         imageAlt={banner.alt}
       />
