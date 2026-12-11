@@ -65,6 +65,12 @@ export function buildLlmsTxt(): string {
   }
   lines.push("");
 
+  lines.push("## Planning tools");
+  lines.push(`- [Best time to visit](${siteConfig.url}/best-time-to-visit): Month-by-month ratings for Kashmir, Ladakh, Kerala, Rajasthan, Goa, Char Dham, Sikkim, Andaman, Nepal and more.`);
+  lines.push(`- [Char Dham opening dates 2027](${siteConfig.url}/char-dham-opening-dates-2027): Kedarnath, Badrinath, Gangotri and Yamunotri 2027 opening dates, updated as each is announced.`);
+  lines.push(`- [Amarnath Yatra 2027 dates](${siteConfig.url}/amarnath-yatra-2027-dates): Start and end dates, registration and health certificate, updated as announced.`);
+  lines.push("");
+
   lines.push("## Services");
   lines.push(`- [Hotel Booking](${siteConfig.url}/hotel-booking): Discounted hotel rates across India, quoted directly, no markup.`);
   lines.push(`- [Flight Booking](${siteConfig.url}/flight-booking): Domestic and international flight fares, quoted within 3 hours.`);

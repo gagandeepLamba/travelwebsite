@@ -191,6 +191,9 @@ export const footerLinks = {
   })),
   customerCare: [
     { label: "FAQs", href: "/faq" },
+    { label: "Best Time to Visit", href: "/best-time-to-visit" },
+    { label: "Char Dham Dates 2027", href: "/char-dham-opening-dates-2027" },
+    { label: "Amarnath Dates 2027", href: "/amarnath-yatra-2027-dates" },
     { label: "Contact Us", href: "/contact" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Privacy Policy", href: "/privacy" },

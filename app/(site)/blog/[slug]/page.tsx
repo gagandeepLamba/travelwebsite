@@ -40,6 +40,7 @@ export async function generateMetadata({
       description: post.excerpt,
       images: post.image ? [{ url: post.image.url, alt: post.image.alt }] : undefined,
       publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
     },
   });
 }
@@ -67,6 +68,7 @@ export default async function BlogPostPage({
           slug: post.slug,
           image: heroUrl ? new URL(heroUrl, siteConfig.url).toString() : undefined,
           publishedAt: post.publishedAt,
+          updatedAt: post.updatedAt,
           authorName: post.author?.name,
         })}
       />
@@ -90,6 +92,9 @@ export default async function BlogPostPage({
           </h1>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
             <span>{format(new Date(post.publishedAt), "MMMM d, yyyy")}</span>
+            {post.updatedAt && post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10) && (
+              <span>· Updated {format(new Date(post.updatedAt), "MMMM d, yyyy")}</span>
+            )}
             {post.author?.name && <span>· {post.author.name}</span>}
             <span className="flex items-center gap-1">
               <Clock className="size-3.5" /> {readingTime} min read

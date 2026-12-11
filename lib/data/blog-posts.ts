@@ -6,6 +6,7 @@ import type { BlogPost } from "@/lib/journal";
  * Journal posts written in-house. Bodies use a tiny markdown subset that is
  * turned into Portable Text, so they render exactly like CMS posts:
  *   ## Heading   ### Subheading   - list item   **bold**   [text](/link)
+ *   | Table | rows |   (first row is the header; a |---| line is ignored)
  * Paragraphs are separated by a blank line.
  */
 
@@ -36,6 +37,13 @@ function toBlocks(source: string): PortableTextBlock[] {
   const blocks: PortableTextBlock[] = [];
   for (const chunk of source.trim().split(/\n\s*\n/)) {
     const lines = chunk.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (lines.every((l) => l.startsWith("|"))) {
+      const rows = lines
+        .filter((l) => !/^\|[\s:|-]+\|$/.test(l))
+        .map((l) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      blocks.push({ _type: "table", _key: key(), rows: rows.map((cells) => ({ _key: key(), cells })) } as unknown as PortableTextBlock);
+      continue;
+    }
     if (lines.every((l) => l.startsWith("- "))) {
       for (const l of lines) {
         blocks.push({ _type: "block", _key: key(), style: "normal", listItem: "bullet", level: 1, ...inline(l.slice(2)) });
@@ -67,6 +75,7 @@ interface Draft {
   photo: [place: string, index: number];
   categories: (keyof typeof category)[];
   publishedAt: string;
+  updatedAt?: string;
   relatedPages: string[];
   faqs: { question: string; answer: string }[];
   body: string;
@@ -124,7 +133,7 @@ Because the valley sits on the Badrinath road, it fits neatly onto a Badrinath v
   },
   {
     slug: "amarnath-yatra-2027-guide",
-    relatedPages: ["/kashmir-tour-packages"],
+    relatedPages: ["/kashmir-tour-packages", "/amarnath-yatra-2027-dates"],
     faqs: [
       { question: "When does the Amarnath Yatra take place?", answer: "Roughly from late June or early July until Raksha Bandhan in August. The Shri Amarnathji Shrine Board announces the exact dates each year." },
       { question: "Is a medical certificate needed for the Amarnath Yatra?", answer: "Yes. Every pilgrim needs a Compulsory Health Certificate from an authorised doctor or hospital, and must register before the yatra." },
@@ -135,13 +144,14 @@ Because the valley sits on the Badrinath road, it fits neatly onto a Badrinath v
       "The yatra to the Amarnath cave runs for only a few weeks each summer, and preparing starts months before. The health certificate, the choice between Baltal and Pahalgam, and how to get fit for the climb.",
     photo: ["Pahalgam", 0],
     categories: ["pilgrimage"],
+    updatedAt: "2026-12-11T18:00:00+05:30",
     publishedAt: "2026-12-11T14:00:00+05:30",
     body: `
 The Amarnath cave sits high in the mountains of Kashmir, close to 3,900 metres, and every summer hundreds of thousands of pilgrims make the journey to see the ice lingam formed inside it. The yatra is short, well organised and physically hard. If you're thinking about 2027, the preparation starts in the spring.
 
 ## When is the yatra?
 
-The yatra runs for a few weeks each summer, usually from late June or early July, and traditionally ends on Shravan Purnima, the day of Raksha Bandhan, in August. The Shri Amarnathji Shrine Board announces the exact dates in the spring, along with the opening of registration.
+The yatra runs for a few weeks each summer, usually from late June or early July, and traditionally ends on Shravan Purnima, the day of Raksha Bandhan, in August. The Shri Amarnathji Shrine Board announces the exact dates in the spring, along with the opening of registration. We post them on our [Amarnath Yatra 2027 dates](/amarnath-yatra-2027-dates) page as soon as they're out.
 
 ## Registration and the health certificate
 
@@ -155,6 +165,17 @@ There are also age and health rules set by the Shrine Board. In recent years the
 - **Baltal route:** much shorter, starting near Sonamarg. It's steep and narrow in places, but fit pilgrims can reach the cave and return in a day or two.
 
 Ponies and palkis are available on both routes. Helicopter services also run in season, to Panchtarni, from where it's a shorter walk to the cave. Book helicopters only through the official channels announced by the Shrine Board.
+
+## Baltal and Pahalgam compared
+
+| | Baltal route | Pahalgam route |
+|---|---|---|
+| Starting point | Near Sonamarg | Chandanwari, near Pahalgam |
+| Length | Much shorter | Much longer |
+| Gradient | Steep and narrow in places | More gradual |
+| Typical round trip | One to two days | Three to five days |
+| Night camps | Rarely needed | Sheshnag and Panchtarni |
+| Best for | Fit pilgrims short on time | Pilgrims wanting the traditional route |
 
 ## Getting fit for it
 
@@ -235,6 +256,7 @@ Our [Jyotirlinga Yatra packages](/jyotirlinga-yatra) cover each regional group, 
       "Goa is small, but its two halves feel like different holidays. Where to stay for nightlife, quiet beaches, families and couples, and which airport to fly into.",
     photo: ["South Goa", 0],
     categories: ["tips"],
+    updatedAt: "2026-12-11T18:00:00+05:30",
     publishedAt: "2026-12-11T12:00:00+05:30",
     body: `
 Goa is a small state, and you can drive from one end to the other in a few hours. Even so, North and South Goa feel like two different holidays, and where you stay shapes the whole trip. Here's how we help people decide.
@@ -256,6 +278,16 @@ South Goa has longer, emptier beaches and a calmer pace. The resorts are more sp
 - **Colva and Benaulim:** long sandy beaches with a local feel.
 - **Palolem and Agonda:** crescent bays in the far south, with beach huts and calm water in season.
 - **Cola and Cabo de Rama:** smaller, harder-to-reach spots for people who want to get away from everyone.
+
+## North and South at a glance
+
+| | North Goa | South Goa |
+|---|---|---|
+| Atmosphere | Busy, social, lively | Quiet, spacious, slow |
+| Nightlife | Lots of it | Very little |
+| Beaches | Busier, more facilities | Longer, emptier, cleaner |
+| Best for | Friends, first-timers | Families, couples |
+| Nearest airport | Mopa | Dabolim |
 
 ## In the middle: Panjim and Old Goa
 
@@ -292,6 +324,7 @@ Our [Goa tour packages](/goa-tour-packages) cover North, South and split stays. 
       "One of the great mountain drives in the world, over passes above 5,000 metres. Where to stop overnight, how altitude affects you on the way, and when the road is open.",
     photo: ["Manali", 0],
     categories: ["itineraries", "seasonal"],
+    updatedAt: "2026-12-11T18:00:00+05:30",
     publishedAt: "2026-12-11T11:00:00+05:30",
     body: `
 Flying into Leh is quick. Driving in from Manali is an experience you'll talk about for years. The road crosses some of the highest passes in the world, through landscapes that change from pine forest to bare, high desert in a single day. It's also long, cold and high, so it's worth knowing what you're signing up for.
@@ -308,6 +341,15 @@ Most people take two days, with an overnight stop on the way:
 - **Sarchu** is much higher, a flat plain of tented camps. It's dramatic, but nights there can bring on headaches and poor sleep from the altitude.
 
 Driving it in a single day is possible, but it's twelve hours or more at high altitude, and we don't recommend it for most travellers.
+
+## Jispa or Sarchu?
+
+| | Jispa | Sarchu |
+|---|---|---|
+| Altitude | Lower | Much higher, around 4,300 m |
+| Stay | Hotels and guesthouses | Tented camps |
+| Sleep | Usually comfortable | Often disturbed by altitude |
+| Our usual choice | Yes | Only for well-acclimatised travellers |
 
 ## Altitude on the way in
 
@@ -390,7 +432,7 @@ Our [yoga retreat packages](/yoga-retreat-packages) are with schools we know wel
   },
   {
     slug: "kedarnath-helicopter-booking-guide",
-    relatedPages: ["/char-dham-yatra", "/do-dham-yatra"],
+    relatedPages: ["/char-dham-yatra", "/do-dham-yatra", "/char-dham-opening-dates-2027"],
     faqs: [
       { question: "Where can I book a Kedarnath helicopter ticket?", answer: "Only on the official IRCTC heli-yatra website. Tickets sold anywhere else, by phone or on social media, are very likely to be fake." },
       { question: "Do I need yatra registration to book the Kedarnath helicopter?", answer: "Yes. You need a valid Char Dham yatra registration before you can book a helicopter seat." },
@@ -443,7 +485,7 @@ Our [Char Dham](/char-dham-yatra) and [Do Dham](/do-dham-yatra) packages can be 
   },
   {
     slug: "char-dham-yatra-cost-explained",
-    relatedPages: ["/char-dham-yatra", "/do-dham-yatra"],
+    relatedPages: ["/char-dham-yatra", "/do-dham-yatra", "/char-dham-opening-dates-2027"],
     faqs: [
       { question: "Why do Char Dham Yatra package prices vary so much?", answer: "The vehicle, hotel standard, number of days, travel dates, group size and whether a helicopter is included all change the price. Two quotes for the same route can cover very different trips." },
       { question: "How many days does the Char Dham Yatra take?", answer: "A comfortable road trip from Haridwar takes ten to twelve days. Shorter versions are possible but leave little time to rest or absorb weather delays." },
@@ -604,6 +646,7 @@ Our [Leh Ladakh tour packages](/leh-ladakh-tour-packages) all build in acclimati
       "An overnight houseboat is the trip most people picture, but it isn't right for everyone. Here's how the two options actually compare, and where Kumarakom fits in.",
     photo: ["Alleppey", 0],
     categories: ["tips"],
+    updatedAt: "2026-12-11T18:00:00+05:30",
     publishedAt: "2026-12-09T09:00:00+05:30",
     body: `
 Almost every Kerala enquiry we get includes the word "houseboat". It's the picture people have in their heads: a thatched kettuvallam sliding past coconut palms while lunch is cooked on board. That trip is real and it's lovely. It's also not the only way to see the backwaters, and for some travellers it isn't the best one.
@@ -619,6 +662,16 @@ So an "overnight cruise" is really four or five hours of moving water, a quiet e
 - **Travelling with young children or older parents.** A cabin with steps, a narrow deck and a shared deck rail is fine for a few hours and tiring for a whole night.
 - **You're short on time.** A day cruise from Alleppey gives you most of the scenery in five or six hours, and you sleep in a proper hotel.
 - **You want the small canals.** Big houseboats stick to the wider waterways. A shikara or a country canoe can go down the narrow village canals, which is where you see everyday life up close.
+
+## Side by side
+
+| | Overnight houseboat | Day cruise | Shikara or canoe |
+|---|---|---|---|
+| Time on the water | About 4 to 5 hours, plus a night moored | 5 to 6 hours | 2 to 4 hours |
+| Where you sleep | On the boat | A hotel or resort | A hotel or resort |
+| Narrow village canals | No, wide channels only | Mostly not | Yes |
+| Best for | Couples, slow travellers | Families, short trips | Village life, photographers |
+| Meals | Lunch, dinner and breakfast on board | Lunch on board | Usually none |
 
 ## Alleppey or Kumarakom?
 
@@ -650,6 +703,7 @@ Our [Kerala tour packages](/kerala-tour-packages) include both styles, and we're
       "Delhi, Agra and Jaipur can be done in three days, but should they be? A planner's honest answer, with the timings and closing days that catch people out.",
     photo: ["Taj Mahal", 0],
     categories: ["tips", "itineraries"],
+    updatedAt: "2026-12-11T18:00:00+05:30",
     publishedAt: "2026-12-05T09:00:00+05:30",
     body: `
 The Golden Triangle is the route most first-time visitors to India start with: Delhi, Agra and Jaipur, joined in a rough triangle. The first question is always how long it takes. The short answer is five days if you can, four at a push, and three only if you don't mind seeing things through a car window.
@@ -671,6 +725,16 @@ None of these drives is hard, but each one eats half a day. That's why three-day
 - **Day 5, back to Delhi.** A slow morning, a last bazaar, and the drive or flight out.
 
 Add a sixth day and you can stay an extra night in Jaipur, which is the city people most often wish they'd had longer in. Add two or three more and Ranthambore for tigers, or Varanasi by overnight train or a short flight, fits in neatly.
+
+## Three, four or five days compared
+
+| | 3 days | 4 days | 5 days |
+|---|---|---|---|
+| Delhi | Half a day | One full day | One full day |
+| Agra | Taj Mahal and Agra Fort | Plus Mehtab Bagh at sunset | Plus Mehtab Bagh at sunset |
+| Jaipur | Amber Fort only | Main sights, rushed | Main sights at an easy pace |
+| Fatehpur Sikri | Usually skipped | Possible | Yes |
+| How it feels | Mostly driving | Busy | Comfortable |
 
 ## The things that catch people out
 
@@ -787,7 +851,7 @@ Have a look at our [Rajasthan tour packages](/rajasthan-tour-packages) for longe
   },
   {
     slug: "char-dham-yatra-2027-planning",
-    relatedPages: ["/char-dham-yatra", "/do-dham-yatra", "/uttarakhand-tour-packages"],
+    relatedPages: ["/char-dham-yatra", "/do-dham-yatra", "/uttarakhand-tour-packages", "/char-dham-opening-dates-2027"],
     faqs: [
       { question: "When will the Char Dham temples open in 2027?", answer: "Yamunotri and Gangotri traditionally open on Akshaya Tritiya, usually late April or early May. Kedarnath's date is announced on Mahashivratri and Badrinath's on Basant Panchami." },
       { question: "Is registration compulsory for the Char Dham Yatra?", answer: "Yes. Every pilgrim must register with the Uttarakhand government before travelling, and registrations are checked on the route." },
@@ -798,6 +862,7 @@ Have a look at our [Rajasthan tour packages](/rajasthan-tour-packages) for longe
       "The four temples are closed for winter, but the best yatra plans are made now. Opening dates, registration, the Kedarnath trek and helicopter tickets, explained.",
     photo: ["Kedarnath", 0],
     categories: ["pilgrimage"],
+    updatedAt: "2026-12-11T18:00:00+05:30",
     publishedAt: "2026-11-24T09:00:00+05:30",
     body: `
 The Char Dham temples have closed for the winter. Snow has settled on Kedarnath, and the deities of all four shrines have been carried down to their winter homes in the valleys below. It might seem an odd time to talk about the yatra. In fact it's the best time to start planning, because the families who get the dates, rooms and helicopter seats they want are usually the ones who planned over the winter.
@@ -810,7 +875,7 @@ The exact dates aren't fixed yet. They're set each year by tradition, and they'r
 - **Kedarnath's** opening date is announced on Mahashivratri.
 - **Badrinath's** opening date is announced on Basant Panchami.
 
-So by late February or early March 2027, all four dates should be known. You don't need to wait for them to start planning, though. Most families know roughly when they can travel, and we can hold a plan around that and fix the exact days once the announcements come.
+So by late February or early March 2027, all four dates should be known. We add each one to our [Char Dham opening dates 2027](/char-dham-opening-dates-2027) page the day it's announced. You don't need to wait for them to start planning, though. Most families know roughly when they can travel, and we can hold a plan around that and fix the exact days once the announcements come.
 
 ## Which months are best?
 
@@ -851,6 +916,7 @@ export const localPosts: BlogPost[] = drafts.map((d) => ({
   categories: d.categories.map((c) => category[c]),
   author: null,
   publishedAt: d.publishedAt,
+  updatedAt: d.updatedAt,
   body: toBlocks(d.body),
   faqs: d.faqs,
   relatedPages: d.relatedPages,

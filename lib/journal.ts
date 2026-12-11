@@ -34,6 +34,8 @@ export interface BlogPostSummary {
   categories: BlogCategory[];
   author: { name: string } | null;
   publishedAt: string;
+  /** Set when the content was meaningfully revised after publishing. */
+  updatedAt?: string;
 }
 
 export interface BlogFaq {
@@ -64,8 +66,8 @@ function fromSanity(post: SanityPostSummary): BlogPostSummary {
 }
 
 function summary(post: BlogPost): BlogPostSummary {
-  const { id, title, slug, excerpt, image, categories, author, publishedAt } = post;
-  return { id, title, slug, excerpt, image, categories, author, publishedAt };
+  const { id, title, slug, excerpt, image, categories, author, publishedAt, updatedAt } = post;
+  return { id, title, slug, excerpt, image, categories, author, publishedAt, updatedAt };
 }
 
 /** In-house guides written for a given tour page, newest first. */

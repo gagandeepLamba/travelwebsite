@@ -59,6 +59,36 @@ const components: PortableTextComponents = {
     },
   },
   types: {
+    table: ({ value }: { value: { rows?: { _key: string; cells: string[] }[] } }) => {
+      const [head, ...rows] = value.rows ?? [];
+      if (!head) return null;
+      return (
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-border">
+          <table className="w-full min-w-[28rem] text-left text-sm">
+            <thead className="bg-muted/60">
+              <tr>
+                {head.cells.map((cell, i) => (
+                  <th key={i} scope="col" className="px-4 py-3 font-semibold text-foreground">{cell}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row._key} className="border-t border-border">
+                  {row.cells.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row" className="px-4 py-3 font-medium text-foreground">{cell}</th>
+                    ) : (
+                      <td key={i} className="px-4 py-3 text-foreground/90">{cell}</td>
+                    )
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    },
     image: ({ value }) => {
       const url = urlForImage(value)?.width(1200).fit("max").url();
       if (!url) return null;
