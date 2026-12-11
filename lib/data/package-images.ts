@@ -9,7 +9,7 @@ import { placeImages } from "@/lib/data/place-images";
  */
 
 // Route stops that have no photo of their own borrow the nearest place that
-// does — always somewhere on, or right beside, the same stop.
+// does: always somewhere on, or right beside, the same stop.
 const ALIASES: Record<string, string[]> = {
   Agra: ["Taj Mahal", "Agra Fort"],
   "Fatehpur Sikri": ["Fatehpur Sikri"],

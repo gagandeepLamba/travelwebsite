@@ -1,7 +1,7 @@
 import type { Testimonial } from "@/lib/types";
 
 /**
- * Genuine traveller reviews only — real names, real trips, shared with the
+ * Genuine traveller reviews only: real names, real trips, shared with the
  * traveller's consent. Placeholder reviews were removed: fake testimonials
  * breach Google's review policies and India's consumer rules on online
  * reviews (BIS IS 19000:2022).

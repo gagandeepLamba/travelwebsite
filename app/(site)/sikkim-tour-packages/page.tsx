@@ -19,7 +19,7 @@ const banner = placePhoto("Gangtok", 0);
 export const metadata: Metadata = withSocial({
   title: "Sikkim Tour Packages",
   description:
-    "Every Sikkim tour package in one place — Gangtok, Pelling, North Sikkim's Lachen-Lachung-Yumthang circuit, the Old Silk Route, and Sikkim honeymoon tours.",
+    "Every Sikkim tour package in one place: Gangtok, Pelling, North Sikkim's Lachen-Lachung-Yumthang circuit, the Old Silk Route, and Sikkim honeymoon tours.",
   alternates: { canonical: "/sikkim-tour-packages" },
 });
 
@@ -39,7 +39,7 @@ export default function SikkimTourPage() {
       <PageBanner
         eyebrow="Land of the thunder dragon's neighbour"
         title="Sikkim Tour Packages"
-        description="Gangtok's monasteries, Pelling's Kanchenjunga views and North Sikkim's high-altitude lakes — pick a duration below."
+        description="Gangtok's monasteries, Pelling's Kanchenjunga views and North Sikkim's high-altitude lakes: pick a duration below."
         image={banner.url}
         imageAlt={banner.alt}
       />

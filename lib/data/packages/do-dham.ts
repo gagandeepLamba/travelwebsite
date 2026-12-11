@@ -16,7 +16,7 @@ const PRAYER_FLAGS = { id: "photo-1544367567-0f2fcb009e0b", alt: "Prayer flags i
 const VALLEY = { id: "photo-1626621341517-bbf3d9990a23", alt: "Mountain valley on the pilgrimage route" };
 
 // Items 1 & 2 of the Do Dham list are identical (title + duration) to packages
-// already built for the Char Dham theme — reused rather than duplicated.
+// already built for the Char Dham theme: reused rather than duplicated.
 export const doDhamSlugs = [
   "kedarnath-badrinath-yatra-from-haridwar",
   "kedarnath-badrinath-yatra-from-delhi",
@@ -63,7 +63,7 @@ export const doDhamPackages: TourPackage[] = [
     heroImageId: "photo-1544367567-0f2fcb009e0b",
     heroAlt: "Prayer flags in the Himalayas",
     gallery: [PRAYER_FLAGS, HIMALAYA],
-    highlights: ["Kedarnath & Badrinath darshan", "Mana — India's last village on the old Silk Route", "Vyas Gufa & Bhim Pul", "Experienced Himalayan drivers"],
+    highlights: ["Kedarnath & Badrinath darshan", "Mana: India's last village on the old Silk Route", "Vyas Gufa & Bhim Pul", "Experienced Himalayan drivers"],
     inclusions: baseInclusions,
     exclusions: baseExclusions,
     bestSeason,
@@ -99,7 +99,7 @@ export const doDhamPackages: TourPackage[] = [
     heroImageId: "photo-1486870591958-9b9d0d1dda99",
     heroAlt: "Mountain valley views",
     gallery: [VALLEY, HIMALAYA],
-    highlights: ["Kedarnath & Badrinath darshan", "Chopta — the “Mini Switzerland” of Uttarakhand", "Meadow walks and pine forests", "Experienced Himalayan drivers"],
+    highlights: ["Kedarnath & Badrinath darshan", "Chopta. The “Mini Switzerland” of Uttarakhand", "Meadow walks and pine forests", "Experienced Himalayan drivers"],
     inclusions: baseInclusions,
     exclusions: baseExclusions,
     bestSeason,
@@ -191,7 +191,7 @@ export const doDhamPackages: TourPackage[] = [
     gallery: [PRAYER_FLAGS, HIMALAYA],
     highlights: [
       "Kedarnath & Badrinath darshan",
-      "Triyugi Narayan Temple — the mythological site of Shiva & Parvati's wedding",
+      "Triyugi Narayan Temple. The mythological site of Shiva & Parvati's wedding",
       "The eternal flame said to have witnessed the divine wedding",
       "Experienced Himalayan drivers",
     ],
@@ -214,7 +214,7 @@ export const doDhamPackages: TourPackage[] = [
     heroAlt: "Himalayan hill town",
     gallery: [PRAYER_FLAGS, VALLEY],
     summary:
-      "A Himalayan destination wedding at Triyugi Narayan — the temple where, in legend, Shiva and Parvati themselves were married beside the eternal flame.",
+      "A Himalayan destination wedding at Triyugi Narayan. The temple where, in legend, Shiva and Parvati themselves were married beside the eternal flame.",
     highlights: [
       "Wedding rituals at the Triyugi Narayan Temple",
       "Priest/pandit and traditional ceremony arrangements",

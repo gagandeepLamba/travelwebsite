@@ -3,8 +3,7 @@ import type { MetadataRoute } from "next";
 import { packageCategories, siteConfig, themeTours } from "@/lib/constants/site";
 import { tourPackages } from "@/lib/data/packages";
 import { getPackageHref } from "@/lib/data/theme-registry";
-import { getAllCategories, getAllPostSlugs } from "@/lib/sanity/queries";
-import { isSanityConfigured } from "@/sanity/env";
+import { getAllCategories, getAllPosts } from "@/lib/journal";
 
 // Bump when package or guide content is edited, so crawlers re-fetch.
 const CONTENT_UPDATED = new Date("2026-12-08");
@@ -55,14 +54,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: [sitemapImageUrl(pkg.heroImage.url)],
   }));
 
-  const blogSlugs = isSanityConfigured ? await getAllPostSlugs() : [];
+  const blogSlugs = await getAllPosts();
   const blogRoutes: MetadataRoute.Sitemap = blogSlugs.map((post) => ({
     url: `${siteConfig.url}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
-  const blogCategories = isSanityConfigured ? await getAllCategories() : [];
+  const blogCategories = await getAllCategories();
   const blogCategoryRoutes: MetadataRoute.Sitemap = blogCategories.map((c) => ({
     url: `${siteConfig.url}/blog/category/${c.slug}`,
     changeFrequency: "weekly",

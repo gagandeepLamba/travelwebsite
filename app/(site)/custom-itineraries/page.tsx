@@ -17,7 +17,7 @@ const banner = placePhoto("Pangong Lake", 1);
 export const metadata: Metadata = withSocial({
   title: "Custom Itineraries",
   description:
-    "Build your own day-by-day itinerary — pick a destination, choose your trip length, tell us what you want each day, and our travel experts take it from there.",
+    "Build your own day-by-day itinerary: pick a destination, choose your trip length, tell us what you want each day, and our travel experts take it from there.",
   alternates: { canonical: "/custom-itineraries" },
 });
 
@@ -30,7 +30,7 @@ const steps = [
   {
     icon: PencilLine,
     title: "Plan it day by day",
-    description: "Tell us what you'd like to do (or see) on each day — as much or as little detail as you like.",
+    description: "Tell us what you'd like to do (or see) on each day: as much or as little detail as you like.",
   },
   {
     icon: CalendarCheck,

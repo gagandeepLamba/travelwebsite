@@ -16,7 +16,7 @@ export const siteConfig = {
   legalName: "Plan Our Travel India Pvt. Ltd.",
   tagline: "India tours, pilgrimages & retreats, planned from Delhi",
   description:
-    "Plan Our Travel India is a Delhi travel company that plans India tours, Char Dham and other pilgrimages, yoga retreats in Rishikesh and trips abroad — with a real planner on the phone from your first enquiry to the drive home.",
+    "Plan Our Travel India is a Delhi travel company that plans India tours, Char Dham and other pilgrimages, yoga retreats in Rishikesh and trips abroad, with a real planner on the phone from your first enquiry to the drive home.",
   url: resolveSiteUrl(),
   keywords: [
     "India tour packages",
@@ -121,7 +121,7 @@ export const packageCategories = [
   {
     slug: "international-tours",
     label: "International Tours",
-    description: "Dubai, Thailand, Singapore, Mauritius and Malaysia — short breaks abroad with flights, hotels and visas sorted.",
+    description: "Dubai, Thailand, Singapore, Mauritius and Malaysia: short breaks abroad with flights, hotels and visas sorted.",
   },
   {
     slug: "yoga-retreats",

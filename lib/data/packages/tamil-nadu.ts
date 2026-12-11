@@ -132,7 +132,7 @@ export const tamilNaduPackages: TourPackage[] = [
     heroImageId: TEMPLE_A.id,
     heroAlt: TEMPLE_A.alt,
     gallery: [TEMPLE_A, TEMPLE_B],
-    highlights: ["Meenakshi Amman Temple, Madurai", "Brihadeeswarar Temple, Thanjavur — a UNESCO World Heritage Site", "Ranganathaswamy Temple, Trichy", "Ramanathaswamy Temple, Rameswaram"],
+    highlights: ["Meenakshi Amman Temple, Madurai", "Brihadeeswarar Temple, Thanjavur. A UNESCO World Heritage Site", "Ranganathaswamy Temple, Trichy", "Ramanathaswamy Temple, Rameswaram"],
     inclusions,
     exclusions,
     bestSeason,

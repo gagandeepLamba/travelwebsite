@@ -39,7 +39,7 @@ export default function KeralaTourPage() {
       <PageBanner
         eyebrow="God's Own Country"
         title="Kerala Tour Packages"
-        description="Tea gardens, houseboats and beaches — pick a duration below, from a quick Munnar break to the full 10-day Kerala Highlights tour."
+        description="Tea gardens, houseboats and beaches: pick a duration below, from a quick Munnar break to the full 10-day Kerala Highlights tour."
         image={banner.url}
         imageAlt={banner.alt}
       />

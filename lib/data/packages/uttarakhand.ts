@@ -225,7 +225,7 @@ export const uttarakhandPackages: TourPackage[] = [
     heroImageId: VALLEY.id,
     heroAlt: VALLEY.alt,
     gallery: [VALLEY, HIMALAYA],
-    highlights: ["Chopta — the \"Mini Switzerland\" of Uttarakhand", "Tungnath, the world's highest Shiva temple", "Chandrashila summit trek at sunrise", "Alpine meadow campsites"],
+    highlights: ["Chopta. The \"Mini Switzerland\" of Uttarakhand", "Tungnath, the world's highest Shiva temple", "Chandrashila summit trek at sunrise", "Alpine meadow campsites"],
     inclusions: [...inclusions, "Local trek guide for Chandrashila"],
     exclusions,
     bestSeason,

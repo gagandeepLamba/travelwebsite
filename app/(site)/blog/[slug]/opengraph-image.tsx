@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getPostBySlug } from "@/lib/sanity/queries";
-import { isSanityConfigured } from "@/sanity/env";
+import { getPostBySlug } from "@/lib/journal";
 import { siteConfig } from "@/lib/constants/site";
 
 export const size = { width: 1200, height: 630 };
@@ -8,7 +7,7 @@ export const contentType = "image/png";
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = isSanityConfigured ? await getPostBySlug(slug) : null;
+  const post = await getPostBySlug(slug);
   const title = post?.title ?? siteConfig.name;
   const category = post?.categories?.[0]?.title;
 

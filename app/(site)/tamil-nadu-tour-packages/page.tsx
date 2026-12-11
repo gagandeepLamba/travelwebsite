@@ -39,7 +39,7 @@ export default function TamilNaduTourPage() {
       <PageBanner
         eyebrow="Temples, coast & hills"
         title="Tamil Nadu Tour Packages"
-        description="Shore temples, Chola-era heritage and Nilgiri hill stations — plus dedicated Tirupati darshan packages. Pick a duration below."
+        description="Shore temples, Chola-era heritage and Nilgiri hill stations, plus dedicated Tirupati darshan packages. Pick a duration below."
         image={banner.url}
         imageAlt={banner.alt}
       />

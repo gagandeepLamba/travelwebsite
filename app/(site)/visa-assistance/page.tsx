@@ -18,7 +18,7 @@ const banner = placePhoto("Jodhpur", 0);
 export const metadata: Metadata = withSocial({
   title: "Visa Assistance",
   description:
-    "Visa assistance from Plan Our Travel India — document checklists, application support and tracking for tourist visas to popular destinations.",
+    "Visa assistance from Plan Our Travel India: document checklists, application support and tracking for tourist visas to popular destinations.",
   alternates: { canonical: "/visa-assistance" },
 });
 
@@ -41,7 +41,7 @@ const features = [
   {
     icon: Globe2,
     title: "Popular destinations covered",
-    description: "Dubai, Thailand, Singapore, Malaysia, Mauritius and more — plus guidance for less common routes.",
+    description: "Dubai, Thailand, Singapore, Malaysia, Mauritius and more, plus guidance for less common routes.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function VisaAssistancePage() {
       <PageBanner
         eyebrow="Visa assistance"
         title="Visa paperwork, handled for you"
-        description="Document checklists, application support and status tracking — so visa paperwork is one less thing to worry about."
+        description="Document checklists, application support and status tracking, so visa paperwork is one less thing to worry about."
         image={banner.url}
         imageAlt={banner.alt}
       />
@@ -67,7 +67,7 @@ export default function VisaAssistancePage() {
           <p className="text-muted-foreground">
             Every destination has its own visa rules, forms and processing times. Tell us where
             you&rsquo;re headed and {siteConfig.shortName} will guide you through exactly
-            what&rsquo;s needed — from documents to appointment booking to follow-up.
+            what&rsquo;s needed. From documents to appointment booking to follow-up.
           </p>
         </Reveal>
 

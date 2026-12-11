@@ -39,7 +39,7 @@ export default function YogaRetreatPage() {
       <PageBanner
         eyebrow="Yoga capital of the world"
         title="Yoga Retreat Packages"
-        description="Riverside sessions in Rishikesh, beachside practice in Goa, Ayurveda in Kerala — pick a retreat below, from a weekend reset to the full 200-hour teacher training."
+        description="Riverside sessions in Rishikesh, beachside practice in Goa, Ayurveda in Kerala: pick a retreat below, from a weekend reset to the full 200-hour teacher training."
         image={banner.url}
         imageAlt={banner.alt}
       />

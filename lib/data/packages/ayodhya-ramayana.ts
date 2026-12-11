@@ -10,7 +10,7 @@ const TEMPLE_A = { id: "photo-1599661046289-e31897846e41", alt: "Sacred temple a
 const TEMPLE_B = { id: "photo-1477587458883-47145ed94245", alt: "Heritage temple architecture, Varanasi" };
 
 // Item 6 of this list ("Ayodhya – Prayagraj – Varanasi from Delhi, 5N/6D") matches
-// the existing "ayodhya-varanasi-prayagraj" package by duration — reused rather than duplicated.
+// the existing "ayodhya-varanasi-prayagraj" package by duration: reused rather than duplicated.
 export const ayodhyaRamayanaSlugs = [
   "varanasi-tour",
   "ayodhya-tour",
@@ -146,7 +146,7 @@ export const ayodhyaRamayanaPackages: TourPackage[] = [
     heroImageId: TEMPLE_A.id,
     heroAlt: TEMPLE_A.alt,
     gallery: [TEMPLE_A, TEMPLE_B],
-    highlights: ["Ram Mandir darshan, Ayodhya", "Nandigram — where Bharat ruled in Ram's stead", "Chitrakoot, the Ramayana's forest-exile setting", "Evening Ganga Aarti, Varanasi"],
+    highlights: ["Ram Mandir darshan, Ayodhya", "Nandigram: where Bharat ruled in Ram's stead", "Chitrakoot, the Ramayana's forest-exile setting", "Evening Ganga Aarti, Varanasi"],
     inclusions,
     exclusions,
     bestSeason,
@@ -220,7 +220,7 @@ export const ayodhyaRamayanaPackages: TourPackage[] = [
     gallery: [TEMPLE_A, TEMPLE_B],
     highlights: [
       "Ram Mandir darshan, Ayodhya",
-      "Shringverpur — where Ram crossed the Ganges into exile",
+      "Shringverpur: where Ram crossed the Ganges into exile",
       "Chitrakoot, the Ramayana's forest-exile setting",
       "Triveni Sangam boat ride, Prayagraj",
       "Evening Ganga Aarti, Varanasi",

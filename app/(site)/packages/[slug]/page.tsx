@@ -20,7 +20,7 @@ import { PackagesListing } from "@/components/packages/packages-listing";
 const findCategory = (slug: string) => packageCategories.find((c) => c.slug === slug);
 
 // Only packages with no dedicated theme hub live here. Themed packages are
-// served exclusively at /{theme-path}/{slug} — every link in the app is
+// served exclusively at /{theme-path}/{slug}. Every link in the app is
 // generated via getPackageHref(), so this route never needs to redirect.
 export function generateStaticParams() {
   return [

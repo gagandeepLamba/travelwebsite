@@ -1,24 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { format } from "date-fns";
-import { urlForImage } from "@/lib/sanity/image";
-import type { SanityPostSummary } from "@/lib/sanity/queries";
+import type { BlogPostSummary } from "@/lib/journal";
 
-export function BlogCard({ post, priority = false }: { post: SanityPostSummary; priority?: boolean }) {
-  const imageUrl = post.mainImage
-    ? urlForImage(post.mainImage)?.width(800).height(600).fit("crop").url()
-    : null;
-
+export function BlogCard({ post, priority = false }: { post: BlogPostSummary; priority?: boolean }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
       className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm shadow-black/5 transition-shadow hover:shadow-lg hover:shadow-black/10"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
-        {imageUrl && (
+        {post.image && (
           <Image
-            src={imageUrl}
-            alt={post.mainImage?.alt ?? post.title}
+            src={post.image.url}
+            alt={post.image.alt}
             fill
             priority={priority}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

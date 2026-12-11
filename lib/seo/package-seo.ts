@@ -52,7 +52,7 @@ export function packageMetaDescription(pkg: TourPackage): string {
 
 /**
  * Questions people actually ask before booking, answered from the package's
- * own data — so the visible FAQ and its FAQPage markup always match the page.
+ * own data, so the visible FAQ and its FAQPage markup always match the page.
  */
 export function packageFaqs(pkg: TourPackage): { question: string; answer: string }[] {
   const { nights, days } = pkg.duration;

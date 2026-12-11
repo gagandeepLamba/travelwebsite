@@ -55,7 +55,7 @@ export function ChatWidget() {
   const [teaser, setTeaser] = useState(false);
   // Quick-reply callbacks (e.g. the "Skip" button) are created inside an
   // earlier render's closure, so they can't rely on the `leadData` state
-  // variable staying fresh — a ref sidesteps that stale-closure trap.
+  // variable staying fresh. A ref sidesteps that stale-closure trap.
   const leadDataRef = useRef<LeadData>({});
   const scrollRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -279,7 +279,7 @@ export function ChatWidget() {
     const lead = leadDataRef.current;
     setFlowStep("submitting");
     setQuickReplies([]);
-    await pushBotTyping("Got it — sending this to our travel team…", 500);
+    await pushBotTyping("Got it: sending this to our travel team…", 500);
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
@@ -301,7 +301,7 @@ export function ChatWidget() {
       setQuickReplies(backToMenu());
     } catch {
       await pushBotTyping(
-        "Something went wrong sending that through — please try WhatsApp instead so we don't lose your details."
+        "Something went wrong sending that through. Please try WhatsApp instead so we don't lose your details."
       );
       setQuickReplies([
         { label: "Open WhatsApp", onSelect: () => window.open(whatsappHref, "_blank") },
@@ -320,7 +320,7 @@ export function ChatWidget() {
 
     if (flowStep === "awaiting-name") {
       if (trimmed.length < 2 || trimmed.length > 100) {
-        await pushBotTyping("That doesn't quite look like a name — could you share your full name?");
+        await pushBotTyping("That doesn't quite look like a name: could you share your full name?");
         return;
       }
       updateLeadData({ name: trimmed });
@@ -331,7 +331,7 @@ export function ChatWidget() {
 
     if (flowStep === "awaiting-email") {
       if (!EMAIL_RE.test(trimmed) || trimmed.length > 254) {
-        await pushBotTyping("Hmm, that doesn't look like a valid email — mind double-checking?");
+        await pushBotTyping("Hmm, that doesn't look like a valid email: mind double-checking?");
         return;
       }
       updateLeadData({ email: trimmed });
@@ -343,7 +343,7 @@ export function ChatWidget() {
     if (flowStep === "awaiting-phone") {
       const digits = trimmed.replace(/\D/g, "");
       if (digits.length < 7 || trimmed.length < 8 || trimmed.length > 25 || !/^[0-9+()\-.\s]+$/.test(trimmed)) {
-        await pushBotTyping("That number looks too short — could you share a valid phone number?");
+        await pushBotTyping("That number looks too short: could you share a valid phone number?");
         return;
       }
       updateLeadData({ phone: trimmed });
@@ -358,7 +358,7 @@ export function ChatWidget() {
       return;
     }
 
-    // Idle — fall back to lightweight FAQ keyword matching.
+    // Idle: fall back to lightweight FAQ keyword matching.
     const lower = trimmed.toLowerCase();
     const scored = faqs
       .map((f) => {

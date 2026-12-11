@@ -39,7 +39,7 @@ export default function AndamanLakshadweepPage() {
       <PageBanner
         eyebrow="India's coral islands"
         title="Andaman & Lakshadweep Packages"
-        description="Turquoise lagoons, coral reefs and uncrowded beaches — pick an island group and duration below."
+        description="Turquoise lagoons, coral reefs and uncrowded beaches: pick an island group and duration below."
         image={banner.url}
         imageAlt={banner.alt}
       />

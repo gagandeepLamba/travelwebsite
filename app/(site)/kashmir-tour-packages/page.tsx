@@ -37,9 +37,9 @@ export default function KashmirTourPage() {
         ])}
       />
       <PageBanner
-        eyebrow="Paradise on Earth"
+        eyebrow="Srinagar · Gulmarg · Pahalgam"
         title="Kashmir Tour Packages"
-        description="Dal Lake houseboats, Gulmarg's gondola and Pahalgam's valleys — pick a duration below, from a quick Srinagar break to the full Kashmir-and-Ladakh circuit."
+        description="Dal Lake houseboats, Gulmarg's gondola and Pahalgam's valleys: pick a duration below, from a quick Srinagar break to the full Kashmir-and-Ladakh circuit."
         image={banner.url}
         imageAlt={banner.alt}
       />

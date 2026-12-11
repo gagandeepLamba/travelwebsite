@@ -46,12 +46,12 @@ const LONG_HAUL_LINES: ((from: string, to: string) => string)[] = [
 
 const BUFFER_DAY_LINES: ((city: string) => string)[] = [
   (city) => `A spare day in ${city}. Mountain roads close for landslides and snow more often than anyone would like, so we keep this day in hand; if it isn't needed, it's a day to rest and acclimatise.`,
-  (city) => `We hold this day in ${city} as a buffer for weather and road closures, which are common at altitude. If everything runs to plan, use it to rest — your body will thank you.`,
+  (city) => `We hold this day in ${city} as a buffer for weather and road closures, which are common at altitude. If everything runs to plan, use it to rest. Your body will thank you.`,
 ];
 
 const SLOW_DAY_LINES: ((city: string) => string)[] = [
   (city) => `A free day in ${city}. Sleep in, revisit a favourite spot, or ask your driver about places the guidebooks skip.`,
-  (city) => `Nothing is scheduled today in ${city} — after a few days on the move, most travellers are glad of it. Your car and driver are on hand if you'd like to go out.`,
+  (city) => `Nothing is scheduled today in ${city}. After a few days on the move, most travellers are glad of it. Your car and driver are on hand if you'd like to go out.`,
   (city) => `A slow day in ${city} for shopping, a spa or simply sitting with a view. We can book an optional excursion if you'd rather keep going.`,
 ];
 
@@ -66,7 +66,7 @@ type DayLine = { title: string; description: string };
 const RETREAT_FALLBACK: ((city: string) => string)[] = [
   (city) => `Morning practice and breathwork, a free afternoon in ${city}, and a guided meditation before dinner.`,
   (city) => `Two practice sessions with rest in between. Your teacher adjusts the pace to how the group is feeling by now.`,
-  (city) => `Morning practice, then a free afternoon — a massage, a walk, or simply time to read and rest.`,
+  (city) => `Morning practice, then a free afternoon. A massage, a walk, or simply time to read and rest.`,
 ];
 
 function fallbackDay(city: string, n: number, seed: number, retreat: boolean): DayLine {
@@ -268,7 +268,7 @@ export function autoSummary(
   const length = days <= 10 ? `${spell(days).replace(/^./, (c) => c.toUpperCase())} days` : `${days} days`;
   const lead = pick(
     [
-      `${length} ${where} — a ${flavor} with the logistics handled for you.`,
+      `${length} ${where}. A ${flavor} with the logistics handled for you.`,
       `A ${days}-day ${flavor} ${where}, with every transfer arranged.`,
       `${length}${where.startsWith("in ") ? " " : ", "}${where}. We plan the stays, the transfers and the timings; you just turn up.`,
     ],

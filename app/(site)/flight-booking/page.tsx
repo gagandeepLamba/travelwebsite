@@ -18,7 +18,7 @@ const banner = placePhoto("Leh", 0);
 export const metadata: Metadata = withSocial({
   title: "Flight Booking",
   description:
-    "Book flight tickets at discounted rates with Plan Our Travel India — a tailored quote within 3 hours, for every kind of traveller.",
+    "Book flight tickets at discounted rates with Plan Our Travel India. A tailored quote within 3 hours, for every kind of traveller.",
   alternates: { canonical: "/flight-booking" },
 });
 
@@ -26,7 +26,7 @@ const features = [
   {
     icon: BadgePercent,
     title: "Discounted flight fares",
-    description: "Competitive, discounted rates across airlines — we shop the best fare for your route.",
+    description: "Competitive, discounted rates across airlines. We shop the best fare for your route.",
   },
   {
     icon: Clock3,
@@ -57,7 +57,7 @@ export default function FlightBookingPage() {
       <PageBanner
         eyebrow="Flight booking"
         title="Book flight tickets at the best price"
-        description="Discounted fares, expert consultation and a quote within 3 hours — for every kind of traveller."
+        description="Discounted fares, expert consultation and a quote within 3 hours. For every kind of traveller."
         image={banner.url}
         imageAlt={banner.alt}
       />
@@ -65,7 +65,7 @@ export default function FlightBookingPage() {
       <Container className="pt-12 sm:pt-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-muted-foreground">
-            Share where you&rsquo;d like to fly and we&rsquo;ll find the best fare for you — no
+            Share where you&rsquo;d like to fly and we&rsquo;ll find the best fare for you: no
             markup surprises, just a straight, discounted quote from our travel experts.
           </p>
         </Reveal>
@@ -89,7 +89,7 @@ export default function FlightBookingPage() {
         <Reveal delay={0.1}>
           <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center">
             <h2 className="font-heading text-xl font-semibold text-foreground">
-              Contact our experts to get the best deal — guaranteed
+              Contact our experts to get the best deal: guaranteed
             </h2>
             <p className="text-sm text-muted-foreground">
               Send your departure and arrival cities, travel dates and passenger count, and

@@ -39,7 +39,7 @@ export default function GoaTourPage() {
       <PageBanner
         eyebrow="Sun, sand, sea"
         title="Goa Tour Packages"
-        description="North Goa's beaches and nightlife, South Goa's quiet shores and heritage churches — pick a duration below, or add on Dudhsagar, Gokarna or Hampi."
+        description="North Goa's beaches and nightlife, South Goa's quiet shores and heritage churches: pick a duration below, or add on Dudhsagar, Gokarna or Hampi."
         image={banner.url}
         imageAlt={banner.alt}
       />

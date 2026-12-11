@@ -22,7 +22,7 @@ const banner = placePhoto("Taj Mahal", 1);
 
 export const metadata: Metadata = withSocial({
   title: "About Us",
-  description: `Learn about ${siteConfig.name} — a Delhi travel company planning India tours, pilgrimages, yoga retreats and trips abroad since ${siteConfig.founded}.`,
+  description: `Learn about ${siteConfig.name}. A Delhi travel company planning India tours, pilgrimages, yoga retreats and trips abroad since ${siteConfig.founded}.`,
   alternates: { canonical: "/about" },
 });
 
@@ -31,7 +31,7 @@ const values = [
     icon: HeartHandshake,
     title: "Trip planning, not template selling",
     description:
-      "Flexible tour packages built around your budget — every itinerary starts as a conversation, not a catalogue pick.",
+      "Flexible tour packages built around your budget. Every itinerary starts as a conversation, not a catalogue pick.",
   },
   {
     icon: Compass,
@@ -49,7 +49,7 @@ const values = [
     icon: Users,
     title: "24×7 support, quick response",
     description:
-      "Quick acknowledgement on every enquiry, and a dedicated travel expert reachable throughout your trip — not just until the invoice is paid.",
+      "Quick acknowledgement on every enquiry, and a dedicated travel expert reachable throughout your trip, not just until the invoice is paid.",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
           <p className="text-lg text-muted-foreground">
             {siteConfig.legalName} started with a simple frustration: too many &ldquo;customised&rdquo;
             itineraries were really just the same template with a new name on it. Since{" "}
-            {siteConfig.founded}, we&rsquo;ve built our business the other way around — every trip
+            {siteConfig.founded}, we&rsquo;ve built our business the other way around: every trip
             begins with your budget, your pace and your interests, and the itinerary is built to
             match.
           </p>
@@ -152,7 +152,7 @@ export default function AboutPage() {
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 We never ask travellers to transfer money to a personal bank account. All payments
-                run through a secure, verified gateway — if anything looks off, contact us
+                run through a secure, verified gateway. If anything looks off, contact us
                 directly at {siteConfig.contact.email}.
               </p>
             </div>

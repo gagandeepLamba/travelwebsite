@@ -39,7 +39,7 @@ export default function DoDhamYatraPage() {
       <PageBanner
         eyebrow="Kedarnath & Badrinath"
         title="Do Dham Yatra Packages"
-        description="The two-shrine pilgrimage — Kedarnath and Badrinath — with routes from Haridwar or Delhi, and add-ons from Auli to Valley of Flowers."
+        description="The two-shrine pilgrimage, Kedarnath and Badrinath, with routes from Haridwar or Delhi, and add-ons from Auli to Valley of Flowers."
         image={banner.url}
         imageAlt={banner.alt}
       />

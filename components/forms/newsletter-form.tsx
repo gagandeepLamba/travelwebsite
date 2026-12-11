@@ -31,7 +31,7 @@ export function NewsletterForm({ className }: { className?: string }) {
       });
       if (!res.ok) throw new Error("Request failed");
       trackEvent("newsletter_signup");
-      toast.success("You're subscribed — welcome aboard!");
+      toast.success("You're subscribed: welcome aboard!");
       reset();
     } catch {
       toast.error("Something went wrong. Please try again.");

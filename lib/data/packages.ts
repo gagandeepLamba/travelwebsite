@@ -33,7 +33,7 @@ const coreTourPackages: TourPackage[] = [
     destinations: ["Delhi", "Agra", "Jaipur"],
     price: { amount: 24999, currency: "INR", unit: "per person" },
     summary:
-      "India's most iconic circuit — Delhi's monuments, the Taj Mahal at sunrise, and Jaipur's pink-hued forts and palaces.",
+      "India's most iconic circuit: Delhi's monuments, the Taj Mahal at sunrise, and Jaipur's pink-hued forts and palaces.",
     highlights: [
       "Sunrise visit to the Taj Mahal",
       "Amber Fort elephant/jeep ride",
@@ -67,7 +67,7 @@ const coreTourPackages: TourPackage[] = [
     destinations: ["Yamunotri", "Gangotri", "Kedarnath", "Badrinath"],
     price: { amount: 45999, currency: "INR", unit: "per person" },
     summary:
-      "Yamunotri, Gangotri, Kedarnath and Badrinath in twelve days from Haridwar — the full Garhwal circuit by road, with the Kedarnath trek or helicopter arranged and drivers who know these mountain roads.",
+      "Yamunotri, Gangotri, Kedarnath and Badrinath in twelve days from Haridwar. The full Garhwal circuit by road, with the Kedarnath trek or helicopter arranged and drivers who know these mountain roads.",
     highlights: [
       "All four Dhams covered in one circuit",
       "Comfortable hill-station stays",
@@ -91,7 +91,7 @@ const coreTourPackages: TourPackage[] = [
       { day: 8, title: "Drive to Badrinath", description: "Drive to Badrinath via Joshimath, the winter seat of Lord Badrinath, and settle in for the evening aarti." },
       { day: 9, title: "Badrinath Darshan", description: "A dip in the Tapt Kund hot spring and darshan at Badrinath temple, then Mana, the last Indian village before the Tibet border." },
       { day: 10, title: "Drive to Rudraprayag", description: "Begin the drive back down the Alaknanda valley to Rudraprayag, where it meets the Mandakini." },
-      { day: 11, title: "Drive to Haridwar/Rishikesh", description: "The last stretch down to the plains, in time for the evening Ganga Aarti at Har Ki Pauri — a fitting end to the yatra." },
+      { day: 11, title: "Drive to Haridwar/Rishikesh", description: "The last stretch down to the plains, in time for the evening Ganga Aarti at Har Ki Pauri. A fitting end to the yatra." },
       { day: 12, title: "Departure", description: "Check out after breakfast. Transfer to Dehradun's Jolly Grant airport or Haridwar station for your journey home." },
     ],
     inclusions: ["11 nights hotel/guesthouse stay", "Daily breakfast & dinner", "Private vehicle for the full circuit", "All toll & parking charges"],
@@ -106,7 +106,7 @@ const coreTourPackages: TourPackage[] = [
     destinations: ["Jaipur", "Jodhpur", "Udaipur", "Jaisalmer", "Pushkar"],
     price: { amount: 68999, currency: "INR", unit: "per person" },
     summary:
-      "Forts, palaces, desert dunes and lakeside romance — the definitive grand tour of Rajasthan's royal heritage.",
+      "Forts, palaces, desert dunes and lakeside romance. The definitive grand tour of Rajasthan's royal heritage.",
     highlights: [
       "Overnight desert camp in Jaisalmer",
       "Boat ride on Lake Pichola, Udaipur",
@@ -143,7 +143,7 @@ const coreTourPackages: TourPackage[] = [
     destinations: ["Kochi", "Munnar", "Alleppey", "Kumarakom"],
     price: { amount: 32999, currency: "INR", unit: "per person" },
     summary:
-      "Misty tea gardens, houseboat cruises and swaying palms — God's Own Country at its most relaxing.",
+      "Misty tea gardens, houseboat cruises and swaying palms: God's Own Country at its most relaxing.",
     highlights: [
       "Overnight private houseboat in Alleppey",
       "Munnar tea plantation walk",
@@ -177,7 +177,7 @@ const coreTourPackages: TourPackage[] = [
     duration: { nights: 4, days: 5 },
     destinations: ["North Goa", "South Goa"],
     price: { amount: 18999, currency: "INR", unit: "per person" },
-    summary: "Sun, sand and Portuguese heritage — a laid-back coastal break for beach lovers and nightlife alike.",
+    summary: "Sun, sand and Portuguese heritage. A laid-back coastal break for beach lovers and nightlife alike.",
     highlights: ["Beach-facing resort stay", "Old Goa churches heritage tour", "Sunset cruise on the Mandovi", "Free day for water sports"],
     heroImage: img("photo-1512343879784-a960bf40e7f2", "Palm-fringed beach in Goa"),
     gallery: [
@@ -185,7 +185,7 @@ const coreTourPackages: TourPackage[] = [
       img("photo-1548574505-5e239809ee19", "Coastal shoreline, Goa", 1200),
     ],
     itinerary: [
-      { day: 1, title: "Arrive Goa", description: "Land in Goa and check in at your beach resort. The rest of the day is for the beach — sunset is the Goan welcome." },
+      { day: 1, title: "Arrive Goa", description: "Land in Goa and check in at your beach resort. The rest of the day is for the beach: sunset is the Goan welcome." },
       { day: 2, title: "North Goa Tour", description: "Fort Aguada, Baga & Calangute beaches, flea market (seasonal)." },
       { day: 3, title: "South Goa & Old Goa", description: "Basilica of Bom Jesus, Se Cathedral, quieter southern beaches." },
       { day: 4, title: "Leisure / Sunset Cruise", description: "Free day, optional evening cruise on the Mandovi River." },
@@ -203,7 +203,7 @@ const coreTourPackages: TourPackage[] = [
     destinations: ["Leh", "Nubra Valley", "Pangong Lake"],
     price: { amount: 39999, currency: "INR", unit: "per person" },
     summary: "High-altitude monasteries, moon-like landscapes and the impossibly blue Pangong Lake.",
-    highlights: ["Khardung La — one of the world's highest motorable passes", "Overnight camp by Pangong Lake", "Nubra Valley double-hump camel ride", "Monastery visits at Thiksey & Hemis"],
+    highlights: ["Khardung La. One of the world's highest motorable passes", "Overnight camp by Pangong Lake", "Nubra Valley double-hump camel ride", "Monastery visits at Thiksey & Hemis"],
     heroImage: img("photo-1626621341517-bbf3d9990a23", "Mountain lake and peaks in Ladakh"),
     gallery: [
       img("photo-1626621341517-bbf3d9990a23", "Ladakh valley landscape", 1200),
@@ -211,11 +211,11 @@ const coreTourPackages: TourPackage[] = [
     ],
     itinerary: [
       { day: 1, title: "Arrive Leh", description: "Acclimatisation day, gentle local market walk." },
-      { day: 2, title: "Leh Local Sightseeing", description: "An easy day for acclimatising: Shanti Stupa, Leh Palace and a slow walk through the old town's markets. Don't rush this day — the passes ahead are above 5,000 m." },
+      { day: 2, title: "Leh Local Sightseeing", description: "An easy day for acclimatising: Shanti Stupa, Leh Palace and a slow walk through the old town's markets. Don't rush this day. The passes ahead are above 5,000 m." },
       { day: 3, title: "Leh to Nubra Valley", description: "Cross Khardung La, camel ride at Hunder dunes." },
       { day: 4, title: "Nubra to Pangong Lake", description: "Drive from Nubra to Pangong Lake along the Shyok river, with a permit we arrange, and spend the night in a lakeside camp. It gets very cold after dark, even in summer." },
       { day: 5, title: "Pangong to Leh", description: "Drive back to Leh over Chang La, one of the highest passes on the route, with the evening free in town." },
-      { day: 6, title: "Monastery Circuit", description: "Thiksey monastery for morning prayers, Hemis — the largest in Ladakh — and Shey Palace on the way back." },
+      { day: 6, title: "Monastery Circuit", description: "Thiksey monastery for morning prayers, Hemis, the largest in Ladakh, and Shey Palace on the way back." },
       { day: 7, title: "Leisure Day", description: "Optional Magnetic Hill & Sangam point excursion." },
       { day: 8, title: "Departure", description: "Check out and transfer to Leh airport. Flights leave early in the day to avoid afternoon winds." },
     ],
@@ -230,9 +230,9 @@ const coreTourPackages: TourPackage[] = [
     duration: { nights: 7, days: 8 },
     destinations: ["Delhi", "Jaipur", "Jaisalmer", "Jodhpur", "Udaipur", "Bharatpur", "Agra"],
     price: { amount: 189999, currency: "INR", unit: "per person" },
-    summary: "India's most legendary luxury train — royal cabins, onboard fine dining and a week of Rajasthan's grandest sights.",
+    summary: "India's most legendary luxury train: royal cabins, onboard fine dining and a week of Rajasthan's grandest sights.",
     highlights: ["Ex-maharaja saloon-inspired cabins", "Onboard restaurant & lounge bar", "Spa car with Ayurvedic treatments", "All sightseeing across 6 destinations"],
-    heroImage: img("photo-1599661046289-e31897846e41", "Amber Fort — the royal Rajasthan heritage behind the Palace on Wheels"),
+    heroImage: img("photo-1599661046289-e31897846e41", "Amber Fort, part of the royal Rajasthan heritage behind the Palace on Wheels"),
     gallery: [
       img("photo-1599661046289-e31897846e41", "Amber Fort, Rajasthan", 1200),
       img("photo-1564507592333-c60657eea523", "The Taj Mahal, one of the journey's stops", 1200),
@@ -242,7 +242,7 @@ const coreTourPackages: TourPackage[] = [
       { day: 1, title: "Board in Delhi", description: "Board the train in Delhi in the evening, with a traditional welcome on the platform and dinner in the restaurant car as you pull out." },
       { day: 2, title: "Jaipur", description: "Amber Fort in the morning, the City Palace after, and an hour in the old city's bazaars before you re-board." },
       { day: 3, title: "Jaisalmer", description: "Jaisalmer Fort, still lived in, and the carved Patwon ki Haveli, with dinner back on board." },
-      { day: 4, title: "Jodhpur", description: "Mehrangarh Fort — one of the best museums in India — and a walk down through the blue lanes of the old city." },
+      { day: 4, title: "Jodhpur", description: "Mehrangarh Fort, one of the best museums in India, and a walk down through the blue lanes of the old city." },
       { day: 5, title: "Udaipur", description: "Udaipur's City Palace and a boat on Lake Pichola past the Lake Palace." },
       { day: 6, title: "Bharatpur", description: "A morning by cycle-rickshaw through Keoladeo National Park, a UNESCO bird sanctuary that fills with migratory birds in winter." },
       { day: 7, title: "Agra", description: "The Taj Mahal in the late-afternoon light, then Agra Fort before the farewell dinner on board." },
@@ -255,7 +255,7 @@ const coreTourPackages: TourPackage[] = [
   },
   {
     slug: "yoga-teacher-training-rishikesh",
-    title: "Yoga Teacher Training — Rishikesh",
+    title: "Yoga Teacher Training: Rishikesh",
     category: "yoga-retreats",
     duration: { nights: 14, days: 15 },
     destinations: ["Rishikesh"],
@@ -354,7 +354,7 @@ const coreTourPackages: TourPackage[] = [
       { day: 3, title: "Bangkok to Pattaya", description: "Drive to Pattaya, about two hours, and see the Alcazar cabaret show in the evening." },
       { day: 4, title: "Coral Island", description: "A speedboat to Coral Island (Koh Larn) for a day of beaches, snorkelling and watersports." },
       { day: 5, title: "Pattaya to Phuket", description: "Fly to Phuket, check in, and spend the rest of the day on the beach." },
-      { day: 6, title: "Phi Phi Islands", description: "A full day by speedboat around the Phi Phi islands — Maya Bay, snorkelling stops and lunch on the islands." },
+      { day: 6, title: "Phi Phi Islands", description: "A full day by speedboat around the Phi Phi islands: Maya Bay, snorkelling stops and lunch on the islands." },
       { day: 7, title: "Departure", description: "Check out and transfer to Phuket airport." },
     ],
     inclusions: ["6 nights hotel stay", "Daily breakfast", "Island tours as listed", "Domestic flight Pattaya–Phuket"],
@@ -419,7 +419,7 @@ const coreTourPackages: TourPackage[] = [
     duration: { nights: 5, days: 6 },
     destinations: ["Kuala Lumpur", "Genting Highlands", "Langkawi"],
     price: { amount: 58999, currency: "INR", unit: "per person" },
-    summary: "Twin Towers skylines, cool highland casinos and island beaches — Malaysia's best in one easy loop.",
+    summary: "Twin Towers skylines, cool highland casinos and island beaches: Malaysia's best in one easy loop.",
     highlights: ["Petronas Towers 86th-floor observation deck", "Genting Highlands cable car & theme park", "Langkawi Sky Bridge", "Island-hopping boat tour"],
     heroImage: img("photo-1596422846543-75c6fc197f07", "Petronas Towers, Kuala Lumpur"),
     gallery: [
@@ -445,7 +445,7 @@ const coreTourPackages: TourPackage[] = [
     duration: { nights: 6, days: 7 },
     destinations: ["Srinagar", "Gulmarg", "Pahalgam", "Sonmarg"],
     price: { amount: 34999, currency: "INR", unit: "per person" },
-    summary: "Houseboats on Dal Lake, gondola rides over Gulmarg's snowfields and pine-fringed valleys — Kashmir at its most postcard-perfect.",
+    summary: "Houseboats on Dal Lake, gondola rides over Gulmarg's snowfields and pine-fringed valleys: Kashmir at its most postcard-perfect.",
     highlights: ["Overnight houseboat stay on Dal Lake", "Gulmarg Gondola ride", "Betaab Valley & Pahalgam sightseeing", "Shikara sunset ride"],
     heroImage: img("photo-1454496522488-7a8e488e8606", "Snow-capped Himalayan peaks above Kashmir"),
     gallery: [
@@ -458,7 +458,7 @@ const coreTourPackages: TourPackage[] = [
       { day: 3, title: "Srinagar to Pahalgam", description: "Drive via Awantipora ruins and saffron fields." },
       { day: 4, title: "Pahalgam Sightseeing", description: "Betaab and Aru valleys and the snow bridges at Chandanwari, by local Pahalgam taxi (outside cars aren't allowed in)." },
       { day: 5, title: "Pahalgam to Sonmarg", description: "Drive along the Sindh river to Sonmarg, and walk or ride a pony up to the Thajiwas glacier." },
-      { day: 6, title: "Sonmarg to Srinagar", description: "Drive back to Srinagar, with the evening free for the old city's markets — papier-mâché, walnut-wood carving and saffron." },
+      { day: 6, title: "Sonmarg to Srinagar", description: "Drive back to Srinagar, with the evening free for the old city's markets: papier-mâché, walnut-wood carving and saffron." },
       { day: 7, title: "Departure", description: "Check out and transfer to Srinagar airport. Security checks here are thorough, so we leave plenty of time." },
     ],
     inclusions: ["6 nights stay incl. 1 night houseboat", "Daily breakfast", "Private vehicle throughout", "Gondola tickets (Phase 1)"],
@@ -499,7 +499,7 @@ const coreTourPackages: TourPackage[] = [
     duration: { nights: 6, days: 7 },
     destinations: ["Bodh Gaya", "Rajgir", "Nalanda", "Varanasi", "Sarnath"],
     price: { amount: 29999, currency: "INR", unit: "per person" },
-    summary: "A pilgrimage through the Buddha's life — from enlightenment at Bodh Gaya to the first sermon at Sarnath.",
+    summary: "A pilgrimage through the Buddha's life, from enlightenment at Bodh Gaya to the first sermon at Sarnath.",
     highlights: ["Mahabodhi Temple, Bodh Gaya", "Nalanda University ruins", "Evening Ganga Aarti in Varanasi", "Sarnath deer park & stupa"],
     heroImage: img("photo-1477587458883-47145ed94245", "Ancient Indian heritage architecture on the Buddhist circuit"),
     gallery: [
@@ -511,7 +511,7 @@ const coreTourPackages: TourPackage[] = [
       { day: 2, title: "Bodh Gaya to Rajgir & Nalanda", description: "Drive to Rajgir for Vulture's Peak, where the Buddha preached, and on to the ruins of Nalanda, the ancient university." },
       { day: 3, title: "Rajgir to Varanasi", description: "A long drive to Varanasi, arriving in time for the evening Ganga Aarti at Dashashwamedh Ghat." },
       { day: 4, title: "Varanasi & Sarnath", description: "Sunrise boat ride on the Ganges, Sarnath deer park." },
-      { day: 5, title: "Varanasi Sightseeing", description: "A walk through Varanasi's old lanes — Kashi Vishwanath, the silk weavers and a lassi stop." },
+      { day: 5, title: "Varanasi Sightseeing", description: "A walk through Varanasi's old lanes: Kashi Vishwanath, the silk weavers and a lassi stop." },
       { day: 6, title: "Leisure Day", description: "A free day. Ramnagar Fort across the river is a good half-day, or simply sit on the ghats and watch the city go by." },
       { day: 7, title: "Departure", description: "Check out and transfer to Varanasi airport." },
     ],
@@ -527,7 +527,7 @@ const coreTourPackages: TourPackage[] = [
     destinations: ["Ayodhya", "Varanasi", "Prayagraj"],
     price: { amount: 19999, currency: "INR", unit: "per person" },
     summary:
-      "Three of India's holiest cities in one trip — darshan at the Ram Janmabhoomi temple in Ayodhya, the ghats and Ganga Aarti of Varanasi, and a boat to the Triveni Sangam at Prayagraj.",
+      "Three of India's holiest cities in one trip: darshan at the Ram Janmabhoomi temple in Ayodhya, the ghats and Ganga Aarti of Varanasi, and a boat to the Triveni Sangam at Prayagraj.",
     highlights: [
       "Ram Mandir darshan, Ayodhya",
       "Evening Ganga Aarti at Dashashwamedh Ghat, Varanasi",
@@ -559,7 +559,7 @@ const coreTourPackages: TourPackage[] = [
     duration: { nights: 6, days: 7 },
     destinations: ["Colombo", "Kandy", "Nuwara Eliya", "Bentota"],
     price: { amount: 62999, currency: "INR", unit: "per person" },
-    summary: "Tea-country hills, ancient temples and a golden coastline — Sri Lanka's highlights in one easy loop.",
+    summary: "Tea-country hills, ancient temples and a golden coastline: Sri Lanka's highlights in one easy loop.",
     highlights: ["Temple of the Tooth, Kandy", "Nuwara Eliya tea plantation tour", "Pinnawala Elephant Orphanage", "Bentota beach & river safari"],
     heroImage: img("photo-1573790387438-4da905039392", "Coastal cliffs and turquoise water, Sri Lanka"),
     gallery: [
@@ -594,11 +594,11 @@ const coreTourPackages: TourPackage[] = [
       img("photo-1486870591958-9b9d0d1dda99", "Himalayan valley, Bhutan", 1200),
     ],
     itinerary: [
-      { day: 1, title: "Arrive Paro to Thimphu", description: "Fly into Paro — one of the world's most dramatic landings — and drive to Thimphu, about an hour." },
+      { day: 1, title: "Arrive Paro to Thimphu", description: "Fly into Paro, one of the world's most dramatic landings, and drive to Thimphu, about an hour." },
       { day: 2, title: "Thimphu Sightseeing", description: "Buddha Dordenma, weekend market, local monasteries." },
       { day: 3, title: "Thimphu to Punakha", description: "Over Dochula pass and its 108 chortens to Punakha Dzong, where two rivers meet." },
       { day: 4, title: "Punakha to Paro", description: "Drive back to Leh over Chang La, one of the highest passes on the route, with the evening free in town." },
-      { day: 5, title: "Tiger's Nest Hike", description: "The hike up to Paro Taktsang, the Tiger's Nest monastery on a cliff 900 m above the valley — about five hours return." },
+      { day: 5, title: "Tiger's Nest Hike", description: "The hike up to Paro Taktsang, the Tiger's Nest monastery on a cliff 900 m above the valley: about five hours return." },
       { day: 6, title: "Departure", description: "Check out and transfer to Paro airport." },
     ],
     inclusions: ["5 nights hotel stay", "All meals (as per Bhutan tourism norms)", "Private vehicle & licensed guide", "Sustainable Development Fee"],

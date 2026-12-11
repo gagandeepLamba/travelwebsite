@@ -18,7 +18,7 @@ const banner = placePhoto("Udaipur", 0);
 export const metadata: Metadata = withSocial({
   title: "Hotel Booking",
   description:
-    "Book hotels across India at discounted rates with Plan Our Travel India — comfort, care and a reply within 3 hours.",
+    "Book hotels across India at discounted rates with Plan Our Travel India: comfort, care and a reply within 3 hours.",
   alternates: { canonical: "/hotel-booking" },
 });
 
@@ -57,7 +57,7 @@ export default function HotelBookingPage() {
       <PageBanner
         eyebrow="Hotel booking"
         title="Best hotel deals across India"
-        description="A wide range of hotels throughout India at special, discounted rates — comfort and care, guaranteed."
+        description="A wide range of hotels throughout India at special, discounted rates: comfort and care, guaranteed."
         image={banner.url}
         imageAlt={banner.alt}
       />
@@ -66,7 +66,7 @@ export default function HotelBookingPage() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-muted-foreground">
             Tell us your stay dates, city and preferences and we&rsquo;ll come back with the best
-            options — acknowledged within 3 hours, sooner for urgent requests over phone or
+            options: acknowledged within 3 hours, sooner for urgent requests over phone or
             WhatsApp.
           </p>
         </Reveal>
@@ -90,7 +90,7 @@ export default function HotelBookingPage() {
         <Reveal delay={0.1}>
           <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center">
             <h2 className="font-heading text-xl font-semibold text-foreground">
-              Contact our experts to get the best deal — guaranteed
+              Contact our experts to get the best deal: guaranteed
             </h2>
             <p className="text-sm text-muted-foreground">
               Send your check-in and check-out dates, city and number of guests, and we&rsquo;ll

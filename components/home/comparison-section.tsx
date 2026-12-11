@@ -42,7 +42,7 @@ export function ComparisonSection() {
             {siteConfig.shortName} vs. a generic booking site
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Marketplaces sell you a listing. We build you a trip — and stay with you the whole
+            Marketplaces sell you a listing. We build you a trip, and stay with you the whole
             way through.
           </p>
         </Reveal>

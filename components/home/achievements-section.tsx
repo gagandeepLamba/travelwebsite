@@ -20,7 +20,7 @@ export function AchievementsSection() {
             {yearsActive}+ years of planning trips
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Families, pilgrims, honeymooners and solo travellers — planned one trip at a time.
+            Families, pilgrims, honeymooners and solo travellers: planned one trip at a time.
           </p>
         </Reveal>
 

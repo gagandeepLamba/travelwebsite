@@ -120,7 +120,7 @@ export function CustomItineraryForm() {
           <Check className="size-7" />
         </span>
         <h3 className="font-heading text-xl font-semibold text-foreground">
-          Thanks — your custom itinerary request is in!
+          Thanks. Your custom itinerary request is in!
         </h3>
         <p className="max-w-sm text-sm text-muted-foreground">
           One of our travel experts will review your day-by-day plan and get back to you with a

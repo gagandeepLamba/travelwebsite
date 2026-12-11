@@ -19,7 +19,7 @@ const banner = placePhoto("Kedarnath", 0);
 export const metadata: Metadata = withSocial({
   title: "Char Dham Yatra Packages",
   description:
-    "Every Char Dham Yatra package in one place — from Haridwar or Delhi, by road or helicopter, plus combinations with Rishikesh, Auli, Valley of Flowers and more.",
+    "Every Char Dham Yatra package in one place. From Haridwar or Delhi, by road or helicopter, plus combinations with Rishikesh, Auli, Valley of Flowers and more.",
   alternates: { canonical: "/char-dham-yatra" },
 });
 
@@ -39,7 +39,7 @@ export default function CharDhamYatraPage() {
       <PageBanner
         eyebrow="Himalayan pilgrimage"
         title="Char Dham Yatra Packages"
-        description="Yamunotri, Gangotri, Kedarnath and Badrinath — choose your starting city, pace and add-ons below."
+        description="Yamunotri, Gangotri, Kedarnath and Badrinath: choose your starting city, pace and add-ons below."
         image={banner.url}
         imageAlt={banner.alt}
       />

@@ -37,9 +37,9 @@ export default function UttarakhandTourPage() {
         ])}
       />
       <PageBanner
-        eyebrow="Devbhoomi — land of the gods"
+        eyebrow="Devbhoomi: land of the gods"
         title="Uttarakhand Tour Packages"
-        description="Lake towns, riverside temples and Himalayan meadows — pick a duration below, from a quick Nainital break to the full Grand Uttarakhand Tour."
+        description="Lake towns, riverside temples and Himalayan meadows: pick a duration below, from a quick Nainital break to the full Grand Uttarakhand Tour."
         image={banner.url}
         imageAlt={banner.alt}
       />

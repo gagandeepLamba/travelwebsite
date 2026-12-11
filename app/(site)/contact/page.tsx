@@ -14,7 +14,7 @@ const banner = placePhoto("Munnar", 0);
 
 export const metadata: Metadata = withSocial({
   title: "Contact Us",
-  description: `Get in touch with ${siteConfig.name} — call, WhatsApp or start our trip planner and a travel expert will reach out with a tailored itinerary.`,
+  description: `Get in touch with ${siteConfig.name}: call, WhatsApp or start our trip planner and a travel expert will reach out with a tailored itinerary.`,
   alternates: { canonical: "/contact" },
 });
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
       <PageBanner
         eyebrow="Contact us"
         title="Let’s plan your trip"
-        description="Answer a few quick questions and a travel expert will reach out with a tailored itinerary — or reach us directly using the details below."
+        description="Answer a few quick questions and a travel expert will reach out with a tailored itinerary, or reach us directly using the details below."
         image={banner.url}
         imageAlt={banner.alt}
       />

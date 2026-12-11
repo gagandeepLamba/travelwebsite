@@ -15,7 +15,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
     },
     {
       label: "Share on WhatsApp",
-      href: `https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`,
+      href: `https://wa.me/?text=${encodeURIComponent(`${title}: ${url}`)}`,
       icon: Send,
     },
   ];
@@ -26,7 +26,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // clipboard API unavailable — ignore silently
+      // clipboard API unavailable: ignore silently
     }
   }
 

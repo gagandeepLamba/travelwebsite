@@ -1,6 +1,6 @@
 /**
  * Approximate coordinates [lat, lon] for route stops. Used only to judge
- * whether a hop between two stops is a drive or a flight/train — never shown.
+ * whether a hop between two stops is a drive or a flight/train: never shown.
  */
 export const placeCoords: Record<string, [number, number]> = {
   Delhi: [28.61, 77.21], Agra: [27.18, 78.01], Jaipur: [26.91, 75.79], Jodhpur: [26.24, 73.02],

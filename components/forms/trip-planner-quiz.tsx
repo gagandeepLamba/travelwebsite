@@ -101,7 +101,7 @@ export function TripPlannerQuiz() {
           <Check className="size-7" />
         </span>
         <h3 className="font-heading text-xl font-semibold text-foreground">
-          Thanks — your trip request is in!
+          Thanks. Your trip request is in!
         </h3>
         <p className="max-w-sm text-sm text-muted-foreground">
           A travel expert will reach out within one business day with a tailored itinerary. In the

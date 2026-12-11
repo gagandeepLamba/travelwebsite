@@ -39,7 +39,7 @@ export default function HimachalTourPage() {
       <PageBanner
         eyebrow="Land of snow"
         title="Himachal Pradesh Tour Packages"
-        description="Shimla's colonial charm, Manali's valleys and the high-desert drama of Spiti — pick a duration below, from a quick Shimla break to the full Complete Himachal Tour."
+        description="Shimla's colonial charm, Manali's valleys and the high-desert drama of Spiti: pick a duration below, from a quick Shimla break to the full Complete Himachal Tour."
         image={banner.url}
         imageAlt={banner.alt}
       />

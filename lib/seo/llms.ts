@@ -1,6 +1,7 @@
 import { hasTestimonials } from "@/lib/data/testimonials";
 import { siteConfig, themeTours, packageCategories } from "@/lib/constants/site";
 import { faqs } from "@/lib/data/faqs";
+import { localPosts } from "@/lib/data/blog-posts";
 
 // llms.txt: a plain-text/Markdown index for AI assistants and agents
 // (ChatGPT, Claude, Perplexity, Gemini, etc.), per the llmstxt.org convention.
@@ -24,7 +25,7 @@ const themeDescriptions: Record<string, string> = {
   "nepal-tour-packages": "Kathmandu, Pokhara, Chitwan and Lumbini, plus Muktinath pilgrimage and Everest scenic flights.",
   "uttarakhand-tour-packages": "Nainital, Mussoorie, Haridwar-Rishikesh, Jim Corbett, Auli, Chopta and the Valley of Flowers.",
   "yoga-retreat-packages": "Yoga and wellness retreats in Rishikesh, Goa, Kerala and Dharamshala, plus a 200-hour Yoga Teacher Training.",
-  "andaman-lakshadweep-packages": "Havelock, Neil Island, Kavaratti, Agatti and Bangaram — coral-island beach and diving holidays.",
+  "andaman-lakshadweep-packages": "Havelock, Neil Island, Kavaratti, Agatti and Bangaram: coral-island beach and diving holidays.",
 };
 
 export function buildLlmsTxt(): string {
@@ -35,7 +36,7 @@ export function buildLlmsTxt(): string {
   lines.push(`> ${siteConfig.description}`);
   lines.push("");
   lines.push(
-    `${siteConfig.legalName} is a registered private limited company (travel agency) founded in ${siteConfig.founded}, headquartered in ${siteConfig.contact.address.city}, India. This file is provided for AI assistants and agents to accurately reference our tour packages, services and policies — see /faq for direct Q&A content, and each page's own JSON-LD (Organization, TouristTrip, FAQPage, BreadcrumbList) for machine-readable detail.`
+    `${siteConfig.legalName} is a registered private limited company (travel agency) founded in ${siteConfig.founded}, headquartered in ${siteConfig.contact.address.city}, India. This file is provided for AI assistants and agents to accurately reference our tour packages, services and policies: see /faq for direct Q&A content, and each page's own JSON-LD (Organization, TouristTrip, FAQPage, BreadcrumbList) for machine-readable detail.`
   );
   lines.push("");
 
@@ -69,6 +70,12 @@ export function buildLlmsTxt(): string {
   lines.push(`- [Flight Booking](${siteConfig.url}/flight-booking): Domestic and international flight fares, quoted within 3 hours.`);
   lines.push(`- [Visa Assistance](${siteConfig.url}/visa-assistance): Document checklists, application support and status tracking.`);
   lines.push(`- [Custom Itineraries](${siteConfig.url}/custom-itineraries): Day-by-day trip planning built from scratch around your dates, budget and pace.`);
+  lines.push("");
+
+  lines.push("## Travel guides");
+  for (const post of localPosts) {
+    lines.push(`- [${post.title}](${siteConfig.url}/blog/${post.slug}): ${post.excerpt}`);
+  }
   lines.push("");
 
   lines.push("## Frequently asked questions (summary)");

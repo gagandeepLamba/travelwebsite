@@ -15,7 +15,7 @@ type Category = (typeof packageCategories)[number];
 const banner = placePhoto("Jaipur", 1);
 
 export const ALL_PACKAGES_DESCRIPTION =
-  "Browse India tours, international getaways, yoga retreats, luxury trains and honeymoon packages — all handpicked and fully customisable.";
+  "Browse India tours, international getaways, yoga retreats, luxury trains and honeymoon packages. All handpicked and fully customisable.";
 
 /** The package grid shared by /packages and /packages/{category}. */
 export function PackagesListing({ category }: { category?: Category }) {
@@ -41,7 +41,7 @@ export function PackagesListing({ category }: { category?: Category }) {
         description={
           category
             ? category.description
-            : "Every itinerary here is a starting point — share your dates and interests and we'll tailor it just for you."
+            : "Every itinerary here is a starting point: share your dates and interests and we'll tailor it just for you."
         }
         image={banner.url}
         imageAlt={banner.alt}
@@ -61,7 +61,7 @@ export function PackagesListing({ category }: { category?: Category }) {
           </StaggerGroup>
         ) : (
           <p className="mt-12 text-center text-muted-foreground">
-            No packages found in this category yet — check back soon or ask us for a custom itinerary.
+            No packages found in this category yet. Check back soon or ask us for a custom itinerary.
           </p>
         )}
       </Container>

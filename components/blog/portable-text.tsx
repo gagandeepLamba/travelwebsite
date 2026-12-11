@@ -34,6 +34,14 @@ const components: PortableTextComponents = {
       <p className="mt-4 leading-relaxed text-foreground/90">{children}</p>
     ),
   },
+  list: {
+    bullet: ({ children }) => <ul className="mt-4 list-disc space-y-2 pl-6 text-foreground/90">{children}</ul>,
+    number: ({ children }) => <ol className="mt-4 list-decimal space-y-2 pl-6 text-foreground/90">{children}</ol>,
+  },
+  listItem: {
+    bullet: ({ children }) => <li className="leading-relaxed">{children}</li>,
+    number: ({ children }) => <li className="leading-relaxed">{children}</li>,
+  },
   marks: {
     link: ({ children, value }) => {
       const href = safeHref(value?.href);

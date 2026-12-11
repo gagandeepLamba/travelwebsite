@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { BlogListing } from "@/components/blog/blog-listing";
-import { getAllCategories } from "@/lib/sanity/queries";
-import { isSanityConfigured } from "@/sanity/env";
+import { getAllCategories } from "@/lib/journal";
 
 // One blog category: /blog/category/{category}.
 export async function generateStaticParams() {
-  if (!isSanityConfigured) return [];
   const categories = await getAllCategories();
   return categories.map((c) => ({ category: c.slug }));
 }
 
 async function findCategory(slug: string) {
-  if (!isSanityConfigured) return undefined;
   return (await getAllCategories()).find((c) => c.slug === slug);
 }
 

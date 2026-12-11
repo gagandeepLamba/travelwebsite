@@ -17,7 +17,7 @@ const banner = placePhoto("Munnar", 1);
 
 export const metadata: Metadata = withSocial({
   title: "Traveller Testimonials",
-  description: `Read what travellers say about booking with ${siteConfig.name} — real trips, real feedback.`,
+  description: `Read what travellers say about booking with ${siteConfig.name}: real trips, real feedback.`,
   alternates: { canonical: "/testimonials" },
 });
 

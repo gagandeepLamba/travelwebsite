@@ -4,11 +4,10 @@ import { Container } from "@/components/layout/container";
 import { BlogCard } from "@/components/blog/blog-card";
 import { Reveal, StaggerGroup } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { getLatestPosts } from "@/lib/sanity/queries";
-import { isSanityConfigured } from "@/sanity/env";
+import { getLatestPosts } from "@/lib/journal";
 
 export async function BlogPreview() {
-  const posts = isSanityConfigured ? await getLatestPosts(3) : [];
+  const posts = await getLatestPosts(3);
 
   if (posts.length === 0) return null;
 
@@ -31,7 +30,7 @@ export async function BlogPreview() {
 
         <StaggerGroup className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, i) => (
-            <Reveal key={post._id} delay={Math.min(i * 0.05, 0.2)}>
+            <Reveal key={post.id} delay={Math.min(i * 0.05, 0.2)}>
               <BlogCard post={post} />
             </Reveal>
           ))}

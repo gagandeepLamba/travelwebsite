@@ -8,7 +8,7 @@ const points = [
   {
     icon: HeartHandshake,
     title: "Tailored to you",
-    description: "Every itinerary is a starting point — we adjust pace, hotels and budget to fit.",
+    description: "Every itinerary is a starting point. We adjust pace, hotels and budget to fit.",
   },
   {
     icon: Clock,
@@ -40,7 +40,7 @@ export function QuoteSection() {
           </h2>
           <p className="mt-4 max-w-md text-muted-foreground">
             From a weekend in Goa to a three-week grand tour of India, our travel experts turn
-            your wishlist into a real itinerary — no obligation, no spam.
+            your wishlist into a real itinerary. No obligation, no spam.
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">

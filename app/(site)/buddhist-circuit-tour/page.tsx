@@ -39,7 +39,7 @@ export default function BuddhistCircuitTourPage() {
       <PageBanner
         eyebrow="In the footsteps of the Buddha"
         title="Buddhist Circuit Tour Packages"
-        description="Enlightenment at Bodh Gaya, the first sermon at Sarnath, and Buddha's final resting place at Kushinagar — pick a duration below, or extend to Lumbini and the Taj Mahal."
+        description="Enlightenment at Bodh Gaya, the first sermon at Sarnath, and Buddha's final resting place at Kushinagar: pick a duration below, or extend to Lumbini and the Taj Mahal."
         image={banner.url}
         imageAlt={banner.alt}
       />

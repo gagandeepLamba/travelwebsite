@@ -39,7 +39,7 @@ export default function LehLadakhTourPage() {
       <PageBanner
         eyebrow="High-altitude desert"
         title="Leh Ladakh Tour Packages"
-        description="Moon-like landscapes, high mountain passes and impossibly blue lakes — pick a duration below, from a quick 5-day taster to the full Ultimate Ladakh Expedition."
+        description="Moon-like landscapes, high mountain passes and impossibly blue lakes: pick a duration below, from a quick 5-day taster to the full Ultimate Ladakh Expedition."
         image={banner.url}
         imageAlt={banner.alt}
       />

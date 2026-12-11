@@ -39,7 +39,7 @@ export default function NepalTourPage() {
       <PageBanner
         eyebrow="Rooftop of the world"
         title="Nepal Tour Packages"
-        description="Kathmandu's temples, Pokhara's lakeside views and the birthplace of the Buddha at Lumbini — pick a duration below."
+        description="Kathmandu's temples, Pokhara's lakeside views and the birthplace of the Buddha at Lumbini: pick a duration below."
         image={banner.url}
         imageAlt={banner.alt}
       />

@@ -12,19 +12,12 @@ import { Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { estimateReadingTime } from "@/lib/blog";
-import { urlForImage } from "@/lib/sanity/image";
-import {
-  getAllPostSlugs,
-  getPostBySlug,
-  getRelatedPosts,
-} from "@/lib/sanity/queries";
-import { isSanityConfigured } from "@/sanity/env";
+import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/journal";
 import { siteConfig } from "@/lib/constants/site";
 
 export async function generateStaticParams() {
-  if (!isSanityConfigured) return [];
-  const slugs = await getAllPostSlugs();
-  return slugs.map((s) => ({ slug: s.slug }));
+  const posts = await getAllPosts();
+  return posts.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -33,12 +26,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = isSanityConfigured ? await getPostBySlug(slug) : null;
+  const post = await getPostBySlug(slug);
   if (!post) return {};
-
-  const imageUrl = post.mainImage
-    ? urlForImage(post.mainImage)?.width(1200).height(630).fit("crop").url()
-    : undefined;
 
   return withSocial({
     title: post.title,
@@ -48,7 +37,7 @@ export async function generateMetadata({
       type: "article",
       title: post.title,
       description: post.excerpt,
-      images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: post.title }] : undefined,
+      images: post.image ? [{ url: post.image.url, alt: post.image.alt }] : undefined,
       publishedTime: post.publishedAt,
     },
   });
@@ -60,18 +49,12 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = isSanityConfigured ? await getPostBySlug(slug) : null;
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const heroUrl = post.mainImage
-    ? urlForImage(post.mainImage)?.width(1600).height(900).fit("crop").url()
-    : null;
+  const heroUrl = post.image?.url ?? null;
   const readingTime = estimateReadingTime(post.body);
-  const related = await getRelatedPosts(
-    post.categories.map((c) => c.slug),
-    post.slug,
-    3
-  );
+  const related = await getRelatedPosts(post, 3);
   const postUrl = `${siteConfig.url}/blog/${post.slug}`;
 
   return (
@@ -81,7 +64,7 @@ export default async function BlogPostPage({
           title: post.title,
           description: post.excerpt,
           slug: post.slug,
-          image: heroUrl ?? undefined,
+          image: heroUrl ? new URL(heroUrl, siteConfig.url).toString() : undefined,
           publishedAt: post.publishedAt,
           authorName: post.author?.name,
         })}
@@ -118,7 +101,7 @@ export default async function BlogPostPage({
             <div className="relative mx-auto mt-8 aspect-video max-w-4xl overflow-hidden rounded-3xl">
               <Image
                 src={heroUrl}
-                alt={post.mainImage?.alt ?? post.title}
+                alt={post.image?.alt ?? post.title}
                 fill
                 priority
                 sizes="(min-width: 1024px) 56rem, 100vw"
@@ -146,7 +129,7 @@ export default async function BlogPostPage({
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
-              <BlogCard key={r._id} post={r} />
+              <BlogCard key={r.id} post={r} />
             ))}
           </div>
         </Container>

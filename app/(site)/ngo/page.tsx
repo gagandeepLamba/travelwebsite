@@ -17,7 +17,7 @@ const banner = placePhoto("Varanasi", 1);
 export const metadata: Metadata = withSocial({
   title: "Our NGO Initiative",
   description:
-    "Plan Our Travel's social initiative — supporting rural education, health and wellness camps across India.",
+    "Plan Our Travel's social initiative: supporting rural education, health and wellness camps across India.",
   alternates: { canonical: "/ngo" },
 });
 
@@ -54,7 +54,7 @@ export default function NgoPage() {
       <PageBanner
         eyebrow="Our initiative"
         title="A small contribution to society"
-        description="Real happiness is in sharing and spreading happiness — real joy of life is to enjoy together."
+        description="Real happiness is in sharing and spreading happiness: real joy of life is to enjoy together."
         image={banner.url}
         imageAlt={banner.alt}
       />
@@ -63,7 +63,7 @@ export default function NgoPage() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-muted-foreground">
             In a world driven by greed and restlessness, we believe in giving back. Good health of
-            the citizens of any nation is the sign of its development and prosperity — and every
+            the citizens of any nation is the sign of its development and prosperity, and every
             small contribution towards that health, education and wellness matters.
           </p>
         </Reveal>
@@ -92,7 +92,7 @@ export default function NgoPage() {
             </h2>
             <p className="text-sm text-muted-foreground">
               Individuals and groups are welcome to contribute, volunteer or participate in our
-              camps — reach out and we&rsquo;ll get you involved.
+              camps: reach out and we&rsquo;ll get you involved.
             </p>
           </div>
         </Reveal>
