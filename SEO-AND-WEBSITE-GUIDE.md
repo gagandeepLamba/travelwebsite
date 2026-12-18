@@ -396,3 +396,23 @@ and accurate, helpful travel information matter too.
   [`lib/seo/schema.ts`](./lib/seo/schema.ts)
 - Cookie-controlled Google Analytics:
   [`components/seo/google-analytics.tsx`](./components/seo/google-analytics.tsx)
+
+## Search and enquiry plan for the existing catalogue
+
+Run `node_modules/.bin/tsx.cmd scripts/check-seo.ts` on Windows after editing tours or guides. This checks uniqueness, links and form rules and refreshes [the keyword map](seo-keyword-map.csv). The map covers local content. Check Sanity overrides separately before publication. Its topics are editorial targets. Search volume and ranking positions still need measurement.
+
+### Which page should rank?
+
+- Send broad destination and price comparisons to the destination listing. Keep package names, duration, stops and actual starting price on the specific itinerary. For example, Kerala tour packages belongs on the Kerala listing, while Munnar and Alleppey with a duration belongs on the matching itinerary.
+- Use the guide for planning questions. A traveller comparing North and South Goa can move from the guide to the Goa collection and then request a quote on a specific trip. Keep the first paragraph focused on the decision, and link to the relevant comparison where it helps.
+- Use the flight and hotel pages for standalone quote enquiries. Keep seasonal fares and room prices out of evergreen copy unless availability can be maintained.
+- Before adding a URL, search the map and check Search Console for another page already earning impressions for the same query. Improve that page first.
+
+### Research and measurement
+
+The initial search sample included [a six-day Golden Triangle itinerary](https://www.arabiers.in/golden-triangle-tour-packages/6-days-golden-triangle-tour), [Kerala trip costs for couples](https://melotours.com/guides/kerala-trip-cost-for-couples), [Goa accommodation comparisons](https://suzutravels.com/north-goa-vs-south-goa/) and [Char Dham packages from Delhi](https://www.mahalaxmitravels.com/char-dham-delhi.html). Use these as query patterns. Prices and inclusions must come from the company's own catalogue.
+
+1. At release, record the date and export the previous 28 days of Search Console queries by landing page, country and device. Separate brand terms from destination queries. Save organic sessions and successful enquiries for the same period.
+2. Verify production SMTP and submit an authorised test for each form. Confirm the team receives the selected tour or route, dates and party size. With analytics consent, verify one GA4 generate_lead event per successful request. Filter by form and landing page. Exclude test leads.
+3. Weekly, review high-impression queries in positions 4 to 20. Compare click-through rates at similar positions. If two URLs compete, check whether one answers a planning question and the other offers a quote. Adjust headings and internal links to clarify their roles.
+4. After 28 days, compare equivalent windows and the previous year where available. Track non-brand clicks, guide-to-package visits, successful organic enquiries per organic session and confirmed bookings per enquiry. Investigate form failures before rewriting a page that earns clicks but few leads. Record changes and repeat monthly.

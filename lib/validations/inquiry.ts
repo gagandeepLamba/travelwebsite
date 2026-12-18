@@ -4,10 +4,37 @@ export const quickInquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your full name").max(100, "Name is too long"),
   email: z.email("Enter a valid email address").max(254),
   phone: z.string().trim().min(8, "Enter a valid phone number").max(25, "Enter a valid phone number").regex(/^[0-9+()\-.\s]+$/, "Enter a valid phone number"),
-  travelDate: z.string().max(30).optional(),
+  service: z.enum(["flight", "hotel", "package"]).optional(),
+  tour: z.string().trim().max(200).optional(),
+  origin: z.string().trim().max(100).optional(),
+  destination: z.string().trim().max(100).optional(),
+  travelDate: z.iso.date().or(z.literal("")).optional(),
+  endDate: z.iso.date().or(z.literal("")).optional(),
+  rooms: z.string().regex(/^[1-9]\d{0,2}$/, "Enter a valid room count").optional(),
   days: z.string().max(10).optional(),
-  persons: z.string().max(10).optional(),
+  persons: z.string().regex(/^[1-9]\d{0,2}$/, "Enter a valid traveller count").or(z.literal("")).optional(),
   comments: z.string().max(1000).optional(),
+}).superRefine((data, ctx) => {
+  const error = (field: string, message: string) =>
+    ctx.addIssue({ code: "custom", path: [field], message });
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date());
+  if (data.travelDate && data.travelDate < today) error("travelDate", "Choose today or a future date");
+  if (!data.service) return;
+  if (!data.persons) error("persons", "Enter the number of travellers");
+  if (data.service === "package") {
+    if (!data.tour) error("tour", "Choose a package");
+    return;
+  }
+  const hotel = data.service === "hotel";
+  if (!data.destination) error("destination", "Enter a destination");
+  if (!hotel && !data.origin) error("origin", "Enter your departure city");
+  if (!hotel && data.origin && data.origin.toLowerCase() === data.destination?.toLowerCase())
+    error("destination", "Choose a different arrival city");
+  if (!data.travelDate) error("travelDate", "Choose a date");
+  if (hotel && !data.rooms) error("rooms", "Enter the number of rooms");
+  if (hotel && !data.endDate) error("endDate", "Choose a check-out date");
+  if (data.endDate && data.travelDate && (hotel ? data.endDate <= data.travelDate : data.endDate < data.travelDate))
+    error("endDate", hotel ? "Check out after check-in" : "Return on or after departure");
 });
 
 export type QuickInquiryInput = z.infer<typeof quickInquirySchema>;

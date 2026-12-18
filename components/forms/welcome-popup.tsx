@@ -34,7 +34,7 @@ export function WelcomePopup() {
   } = useForm<WelcomePopupInput>({ resolver: zodResolver(welcomePopupSchema) });
 
   useEffect(() => {
-    if (SKIP_PATHS.some((p) => pathname?.startsWith(p))) return;
+    if (document.getElementById("enquiry") || SKIP_PATHS.some((p) => pathname?.startsWith(p))) return;
     try {
       if (sessionStorage.getItem(SEEN_KEY) || localStorage.getItem(ENQUIRED_KEY)) return;
     } catch {
@@ -44,6 +44,7 @@ export function WelcomePopup() {
     const start = () => {
       if (timer) return;
       timer = setTimeout(() => {
+        if (document.getElementById("enquiry")) return;
         setOpen(true);
         try {
           sessionStorage.setItem(SEEN_KEY, "1");

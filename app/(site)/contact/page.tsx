@@ -3,7 +3,7 @@ import { withSocial } from "@/lib/seo/metadata";
 import { Building2, Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { PageBanner } from "@/components/layout/page-banner";
-import { TripPlannerQuiz } from "@/components/forms/trip-planner-quiz";
+import { QuickInquiryForm } from "@/components/forms/quick-inquiry-form";
 import { Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
@@ -14,7 +14,7 @@ const banner = placePhoto("Munnar", 0);
 
 export const metadata: Metadata = withSocial({
   title: "Contact Us",
-  description: `Get in touch with ${siteConfig.name}: call, WhatsApp or start our trip planner and a travel expert will reach out with a tailored itinerary.`,
+  description: `Get in touch with ${siteConfig.name}: call, WhatsApp or request a trip quote and a travel expert will reach out with a tailored itinerary.`,
   alternates: { canonical: "/contact" },
 });
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
       <PageBanner
         eyebrow="Contact us"
         title="Let’s plan your trip"
-        description="Answer a few quick questions and a travel expert will reach out with a tailored itinerary, or reach us directly using the details below."
+        description="Send your trip details and a travel expert will reach out with a tailored itinerary, or reach us directly using the details below."
         image={banner.url}
         imageAlt={banner.alt}
       />
@@ -38,7 +38,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-5">
           <div className="lg:col-span-3">
             <Reveal>
-              <TripPlannerQuiz />
+              <QuickInquiryForm />
             </Reveal>
           </div>
 

@@ -1,3 +1,4 @@
+import { destinationActivities } from "@/lib/data/destination-knowledge";
 import type { TourPackage, TourImage, ItineraryDay } from "@/lib/types";
 import type { PackageCategorySlug } from "@/lib/constants/site";
 import { getPlace, type PlaceGuide } from "@/lib/data/places";
@@ -73,6 +74,8 @@ function fallbackDay(city: string, n: number, seed: number, retreat: boolean): D
   const place = getPlace(city);
   if (retreat) return { title: `Practice day in ${city}`, description: pick(RETREAT_FALLBACK, seed + n)(city) };
   if (place?.mountain) return { title: `Buffer day in ${city}`, description: pick(BUFFER_DAY_LINES, seed + n)(city) };
+  const activity = destinationActivities[city]?.[n];
+  if (activity) return { title: "Free day in " + city, description: "Today is free for your own plans. One option is to " + activity + "." };
   return { title: `Free day in ${city}`, description: pick(SLOW_DAY_LINES, seed + n)(city) };
 }
 

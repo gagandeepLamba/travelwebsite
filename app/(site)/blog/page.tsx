@@ -3,9 +3,9 @@ import { withSocial } from "@/lib/seo/metadata";
 import { BlogListing } from "@/components/blog/blog-listing";
 
 export const metadata: Metadata = withSocial({
-  title: "Travel Blog",
+  title: "India Travel Guides, Trip Costs & Itineraries",
   description:
-    "Practical travel guides, itinerary ideas and planning advice from our team for trips in India and abroad.",
+    "Plan your India trip with seasonal guides, route comparisons and travel costs for Kerala, Goa, Rajasthan, Ladakh and Himalayan pilgrimages.",
   alternates: { canonical: "/blog" },
 });
 

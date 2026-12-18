@@ -14,7 +14,7 @@ function lower(items: string[]): string[] {
 }
 
 function durationLabel(pkg: TourPackage): string {
-  return `${pkg.duration.nights} nights`;
+  return pkg.duration.days === 1 ? "1 day" : pkg.duration.days + " days";
 }
 
 export function packageMetaTitle(pkg: TourPackage): string {
@@ -23,7 +23,9 @@ export function packageMetaTitle(pkg: TourPackage): string {
 
 /** Use the package's own description so search snippets differ by actual trip. */
 export function packageMetaDescription(pkg: TourPackage): string {
-  return pkg.summary.trim();
+  const route = [...new Set(pkg.destinations)].slice(0, 3).join(", ");
+  const offer = pkg.title + " from " + inr(pkg.price.amount) + " " + pkg.price.unit + ".";
+  return offer + " Explore " + route + ". Check the " + pkg.duration.days + "-day itinerary, inclusions and availability for your dates.";
 }
 
 /**

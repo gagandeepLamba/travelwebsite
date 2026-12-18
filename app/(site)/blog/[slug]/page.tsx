@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { themeRegistry } from "@/lib/data/theme-registry";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo/metadata";
 import Image from "next/image";
@@ -54,6 +56,7 @@ export default async function BlogPostPage({
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
+  const themes = post.relatedPages?.map((path) => themeRegistry.find((t) => "/" + t.path === path)).filter((t) => !!t);
   const heroUrl = post.image?.url ?? null;
   const readingTime = estimateReadingTime(post.body);
   const related = await getRelatedPosts(post, 3);
@@ -133,6 +136,15 @@ export default async function BlogPostPage({
                   ))}
                 </Accordion>
               </section>
+            )}
+            {!!themes?.length && (
+              <aside className="mt-10 rounded-2xl bg-muted p-6">
+                <h2 className="font-heading text-xl font-semibold">Compare routes and prices</h2>
+                <p className="mt-2 text-sm">Choose an itinerary to see what is included and request a quote for your dates.</p>
+                {themes.map((theme) => (
+                  <Link key={theme.path} href={"/" + theme.path} className="mt-3 block font-semibold text-primary underline">{theme.label}</Link>
+                ))}
+              </aside>
             )}
             <div className="mt-10 flex items-center justify-between border-t border-border pt-6">
               <p className="text-sm font-medium text-foreground">Share this article</p>

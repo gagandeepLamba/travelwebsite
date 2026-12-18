@@ -10,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { QuickInquiryForm } from "@/components/forms/quick-inquiry-form";
 import { packageCategories, siteConfig } from "@/lib/constants/site";
 import type { TourPackage } from "@/lib/types";
 import { packageFaqs } from "@/lib/seo/package-seo";
@@ -101,7 +101,7 @@ export function PackageDetail({
             <Reveal delay={0.15}>
               <section className="mt-10">
                 <h2 className="font-heading text-2xl font-semibold text-foreground">
-                  Day-by-day itinerary
+                  {pkg.itinerary.length === pkg.duration.days ? "Day-by-day itinerary" : "Itinerary highlights"}
                 </h2>
                 <Accordion defaultValue={[pkg.itinerary[0]?.day]} className="mt-4">
                   {pkg.itinerary.map((day) => (
@@ -151,6 +151,7 @@ export function PackageDetail({
                 <h2 className="font-heading text-2xl font-semibold text-foreground">
                   Questions about this trip
                 </h2>
+                <Link href="#enquiry" className="mt-4 block text-primary underline">Request a quote for {pkg.title}</Link>
                 <Accordion className="mt-4">
                   {packageFaqs(pkg).map((faq, i) => (
                     <AccordionItem key={faq.question} value={i}>
@@ -163,22 +164,15 @@ export function PackageDetail({
             </Reveal>
           </div>
 
-          <div className="lg:col-span-1">
-            <div className="sticky top-24 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/5">
+          <div className="order-first min-w-0 lg:order-last lg:col-span-1">
+            <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/5">
               <p className="text-xs text-muted-foreground">Starting from</p>
               <p className="font-heading text-3xl font-semibold text-foreground">
                 ₹{pkg.price.amount.toLocaleString("en-IN")}
                 <span className="text-sm font-normal text-muted-foreground"> /{pkg.price.unit}</span>
               </p>
               <p className="mt-1 text-xs text-muted-foreground">Best season: {pkg.bestSeason}</p>
-              <Button
-                size="lg"
-                className="mt-5 w-full rounded-full"
-                nativeButton={false}
-                render={<Link href="/contact" />}
-              >
-                Enquire Now
-              </Button>
+              <QuickInquiryForm key={pkg.slug} tour={pkg.title} className="mt-5 border-0 p-0 shadow-none sm:p-0 lg:grid-cols-1 lg:[&>*]:col-span-1 [&_div]:min-w-0" />
               <a
                 href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
                   `Hi, I'm interested in the ${pkg.title} package.`

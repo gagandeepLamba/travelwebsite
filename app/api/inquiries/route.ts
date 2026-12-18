@@ -12,7 +12,7 @@ import { deliver } from "@/lib/server/deliver";
 import { guardFormRequest } from "@/lib/server/request-guard";
 
 const inquirySchema = z.union([
-  quickInquirySchema.extend({ source: z.literal("quick-inquiry") }),
+  quickInquirySchema.safeExtend({ source: z.literal("quick-inquiry") }),
   tripPlannerSchema.extend({ source: z.literal("trip-planner") }),
   chatbotInquirySchema.extend({ source: z.literal("chatbot") }),
   customItinerarySchema.extend({ source: z.literal("custom-itinerary") }),

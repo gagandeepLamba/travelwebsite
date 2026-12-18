@@ -14,14 +14,16 @@ export function ThemeTourTabs({ packages }: { packages: TourPackage[] }) {
 
   if (packages.length === 0) return null;
 
+  const lowest = packages.reduce((a, b) => a.price.amount <= b.price.amount ? a : b);
+  const days = packages.map((pkg) => pkg.duration.days);
   return (
     <div>
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
-            Choose your itinerary
+            Compare package prices and itineraries
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">{packages.length} packages</p>
+          <p className="mt-1 text-sm text-muted-foreground">{packages.length} packages from &#8377;{lowest.price.amount.toLocaleString("en-IN")} {lowest.price.unit} &middot; {Math.min(...days) === Math.max(...days) ? days[0] : Math.min(...days) + " to " + Math.max(...days)} {Math.max(...days) === 1 ? "day" : "days"}</p>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-border p-1">
           <button

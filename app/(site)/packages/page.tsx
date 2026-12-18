@@ -4,7 +4,7 @@ import { ALL_PACKAGES_DESCRIPTION, PackagesListing } from "@/components/packages
 
 // One category's packages live at /packages/{category}.
 export const metadata: Metadata = withSocial({
-  title: "All Tour Packages",
+  title: "India & International Tour Packages | Prices",
   description: ALL_PACKAGES_DESCRIPTION,
   alternates: { canonical: "/packages" },
 });

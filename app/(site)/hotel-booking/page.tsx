@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo/metadata";
+import { QuickInquiryForm } from "@/components/forms/quick-inquiry-form";
 import Link from "next/link";
 import { BadgePercent, BedDouble, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/container";
@@ -17,9 +18,8 @@ import { placePhoto } from "@/lib/data/package-images";
 const banner = placePhoto("Udaipur", 0);
 
 export const metadata: Metadata = withSocial({
-  title: "Hotel Booking in India",
-  description:
-    "Tell us your destination, dates and room preferences. We'll check hotel availability across India and send you options, usually within three hours.",
+  title: "Hotel Booking in India | Request a Quote",
+  description: "Request hotel rates in India for your dates and group size. Compare room types, meal plans, taxes and cancellation terms before booking.",
   alternates: { canonical: "/hotel-booking" },
 });
 
@@ -57,20 +57,23 @@ export default function HotelBookingPage() {
       />
       <PageBanner
         eyebrow="Hotel booking"
-        title="Find a hotel for your trip"
+        title="Hotel Booking in India"
         description="Share your destination, dates and room preferences. We'll check availability and send you options, usually within three hours."
         image={banner.url}
         imageAlt={banner.alt}
       />
 
       <Container className="pt-12 sm:pt-16">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-muted-foreground">
-            Tell us your city, stay dates, budget and room preferences. We&rsquo;ll check what&rsquo;s
-            available and get back to you, usually within three hours. For urgent requests, call
-            or message us on WhatsApp.
-          </p>
-        </Reveal>
+        <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
+          <section className="space-y-5 leading-relaxed text-muted-foreground">
+            <h2 className="font-heading text-2xl font-semibold text-foreground">How to compare hotel rates</h2>
+            <p>Tell us which neighbourhood or landmark you want to stay near. Include the number of adults and children per room, children&rsquo;s ages, and whether you need twin beds or an extra bed.</p>
+            <p>Compare the total for the entire stay, including taxes, meals and extra beds. A room with breakfast may cost less overall than paying separately each morning.</p>
+            <p>Check the cancellation deadline and the property&rsquo;s check-in time. If you arrive early or leave late, ask about availability and extra charges before confirming.</p>
+            <Link className="font-semibold text-primary underline" href="/flight-booking">Compare flights for your trip</Link>
+          </section>
+          <QuickInquiryForm service="hotel" />
+        </div>
 
         <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
@@ -91,14 +94,14 @@ export default function HotelBookingPage() {
         <Reveal delay={0.1}>
           <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center">
             <h2 className="font-heading text-xl font-semibold text-foreground">
-              Need help finding a place to stay?
+              Need help finding a place to stay&rsquo;
             </h2>
             <p className="text-sm text-muted-foreground">
               Send your check-in and check-out dates, city and number of guests, and we&rsquo;ll
               take it from there.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Button size="lg" className="rounded-full" nativeButton={false} render={<Link href="/contact" />}>
+              <Button size="lg" className="rounded-full" nativeButton={false} render={<Link href="#enquiry" />}>
                 Get hotel rates
               </Button>
               <a

@@ -90,7 +90,7 @@ const drafts: Draft[] = [
       { question: "Can you stay overnight in the Valley of Flowers?", answer: "No. Camping and overnight stays inside the valley aren't allowed. Visitors stay in Ghangaria and walk in and out the same day." },
       { question: "How difficult is the Valley of Flowers trek?", answer: "Moderate. The climb to Ghangaria takes most of a day, and the valley itself is a gentler walk. Anyone reasonably fit can do it at an easy pace." },
     ],
-    title: "Valley of Flowers: when to go and how the trek works",
+    title: "Valley of Flowers trek guide: best time and route",
     excerpt:
       "A high meadow in Uttarakhand that bursts into colour for a few weeks each monsoon. When the flowers are at their best, how the trek from Govindghat works, and how to add Hemkund Sahib.",
     photo: ["Badrinath", 1],
@@ -139,7 +139,7 @@ Because the valley sits on the Badrinath road, it fits neatly onto a Badrinath v
       { question: "Is a medical certificate needed for the Amarnath Yatra?", answer: "Yes. Every pilgrim needs a Compulsory Health Certificate from an authorised doctor or hospital, and must register before the yatra." },
       { question: "Which route is easier, Baltal or Pahalgam?", answer: "Baltal is much shorter but steep, and can be done up and back in a day or two. The Pahalgam route is longer and more gradual, usually taking three to five days for the round trip." },
     ],
-    title: "Amarnath Yatra 2027: registration, routes and how to prepare",
+    title: "Amarnath Yatra 2027 registration and routes",
     excerpt:
       "The yatra to the Amarnath cave runs for only a few weeks each summer, and preparing starts months before. The health certificate, the choice between Baltal and Pahalgam, and how to get fit for the climb.",
     photo: ["Pahalgam", 0],
@@ -203,7 +203,7 @@ Many pilgrims combine the yatra with a few days in Srinagar, Pahalgam or Gulmarg
       { question: "Which Jyotirlingas can be visited together?", answer: "Mahakaleshwar and Omkareshwar in Madhya Pradesh; Trimbakeshwar, Bhimashankar and Grishneshwar in Maharashtra; Somnath and Nageshwar in Gujarat. These groups make natural short trips." },
       { question: "Do I need to book the Bhasma Aarti at Ujjain?", answer: "Yes. The pre-dawn Bhasma Aarti at Mahakaleshwar needs advance booking, and places fill up quickly, especially on festivals and weekends." },
     ],
-    title: "Planning a Jyotirlinga yatra: how to group the twelve shrines",
+    title: "12 Jyotirlinga Yatra routes by region",
     excerpt:
       "The twelve Jyotirlingas are spread from Kedarnath to Rameswaram. Here's how pilgrims usually group them into practical trips, and which pairs fit into a long weekend.",
     photo: ["Ujjain", 0],
@@ -251,7 +251,7 @@ Our [Jyotirlinga Yatra packages](/jyotirlinga-yatra) cover each regional group, 
       { question: "What is the best time to visit Goa?", answer: "November to February is the main season, with dry, pleasant weather. The monsoon from June to September is green and quiet, but many beach shacks close and the sea is rough." },
       { question: "Which airport is closer: Mopa or Dabolim?", answer: "Mopa (Manohar International Airport) is in the far north and suits North Goa. Dabolim is in the centre-south and is closer to South Goa." },
     ],
-    title: "North Goa or South Goa: which one suits your trip?",
+    title: "North Goa vs South Goa: where to stay",
     excerpt:
       "Goa is small, but its two halves feel like different holidays. Where to stay for nightlife, quiet beaches, families and couples, and which airport to fly into.",
     photo: ["South Goa", 0],
@@ -319,7 +319,7 @@ Our [Goa tour packages](/goa-tour-packages) cover North, South and split stays. 
       { question: "When is the Manali–Leh highway open?", answer: "Usually from around late May or June until October or November, depending on snow. Opening dates change every year." },
       { question: "Is it better to stay at Jispa or Sarchu?", answer: "Jispa is lower, so most people sleep better there. Sarchu is much higher and nights there can bring on altitude sickness." },
     ],
-    title: "Manali to Leh by road: what the drive is really like",
+    title: "Manali to Leh road trip: route and stops",
     excerpt:
       "One of the great mountain drives in the world, over passes above 5,000 metres. Where to stop overnight, how altitude affects you on the way, and when the road is open.",
     photo: ["Manali", 0],
@@ -379,7 +379,7 @@ A favourite plan is to drive in from Manali and fly out of Leh, or the reverse. 
       { question: "Is a yoga retreat the same as yoga teacher training?", answer: "No. A retreat is a few days to two weeks of practice and rest for any level. Teacher training is an intensive course, usually 200 hours over about four weeks, for people who want to teach." },
       { question: "Can beginners join a yoga retreat in Rishikesh?", answer: "Yes. Most retreats welcome beginners. Tell the school your level before you book so classes can be adjusted." },
     ],
-    title: "Your first yoga retreat in Rishikesh: how to choose one",
+    title: "How to choose a yoga retreat in Rishikesh",
     excerpt:
       "Hundreds of schools, a dozen styles and very different price tags. How to tell a retreat from teacher training, what a normal day looks like, and the questions worth asking first.",
     photo: ["Rishikesh", 0],
@@ -438,7 +438,7 @@ Our [yoga retreat packages](/yoga-retreat-packages) are with schools we know wel
       { question: "Do I need yatra registration to book the Kedarnath helicopter?", answer: "Yes. You need a valid Char Dham yatra registration before you can book a helicopter seat." },
       { question: "What happens if the Kedarnath helicopter is cancelled for weather?", answer: "Flights are often paused in cloud or rain. Keep a spare day in your plan, and have the walk, a pony or a palki as a fallback." },
     ],
-    title: "Kedarnath by helicopter: how booking works, and what to do if you miss out",
+    title: "Kedarnath helicopter booking and alternatives",
     excerpt:
       "Helicopter seats to Kedarnath are sold in batches on one official website and vanish in minutes. How the booking works, the scams to avoid, and a plan B that still gets you there.",
     photo: ["Kedarnath", 1],
@@ -491,7 +491,7 @@ Our [Char Dham](/char-dham-yatra) and [Do Dham](/do-dham-yatra) packages can be 
       { question: "How many days does the Char Dham Yatra take?", answer: "A comfortable road trip from Haridwar takes ten to twelve days. Shorter versions are possible but leave little time to rest or absorb weather delays." },
       { question: "What is usually not included in a Char Dham package?", answer: "Ponies, palkis and pithus at Kedarnath and Yamunotri, helicopter tickets unless stated, temple puja fees, lunches, and personal expenses are commonly paid separately." },
     ],
-    title: "What a Char Dham Yatra really costs: the choices that change the price",
+    title: "Char Dham Yatra cost: what affects the price?",
     excerpt:
       "Two Char Dham quotes for the same dates can be very far apart. Here's what's actually behind the difference, and what to check before comparing prices.",
     photo: ["Badrinath", 0],
@@ -546,7 +546,7 @@ We'll give you a clear, itemised quote for your group and dates, with nothing le
       { question: "Is it worth visiting Kerala in the monsoon?", answer: "Yes, if you don't mind rain. June to August is the traditional season for Ayurvedic treatments, the landscape is at its greenest and prices are lower." },
       { question: "When is Eravikulam National Park in Munnar closed?", answer: "It usually closes for a few weeks around February and March for the Nilgiri tahr calving season. Exact dates are announced each year." },
     ],
-    title: "The best time to visit Kerala, month by month",
+    title: "Best time to visit Kerala by month",
     excerpt:
       "Kerala doesn't really have a bad season, just different ones. What each part of the year is like, from the dry winter to the monsoon, and the festivals worth timing a trip around.",
     photo: ["Munnar", 0],
@@ -592,7 +592,7 @@ Our [Kerala tour packages](/kerala-tour-packages) run through the year. Tell us 
       { question: "Is the Manali–Leh highway open in winter?", answer: "No. It usually opens around late May or June and closes in October or November, depending on snow. Leh can still be reached by air all year." },
       { question: "How many days do I need to acclimatise in Leh?", answer: "Plan at least one full day of complete rest after flying in, and ideally two before going over high passes like Khardung La or Chang La." },
     ],
-    title: "The best time to visit Ladakh: a month-by-month guide",
+    title: "Best time to visit Ladakh by month",
     excerpt:
       "When the roads open, when the crowds come, and what Ladakh is like in the deep cold of winter. A practical guide to picking your month, with the altitude advice we give everyone.",
     photo: ["Pangong Lake", 0],
@@ -641,7 +641,7 @@ Our [Leh Ladakh tour packages](/leh-ladakh-tour-packages) all build in acclimati
       { question: "Alleppey or Kumarakom: which is better for a houseboat?", answer: "Alleppey has far more boats, so more choice at every budget, but the main channels get busy. Kumarakom, across Vembanad Lake, is quieter and suits a slower stay." },
       { question: "When is the best time for the Kerala backwaters?", answer: "September to March is the most comfortable. June to August is the monsoon, very green but with heavy rain and some days when boats don't sail." },
     ],
-    title: "Kerala backwaters: overnight houseboat or a day cruise?",
+    title: "Kerala houseboat vs day cruise in the backwaters",
     excerpt:
       "An overnight houseboat is the trip most people picture, but it isn't right for everyone. Here's how the two options actually compare, and where Kumarakom fits in.",
     photo: ["Alleppey", 0],
@@ -698,7 +698,7 @@ Our [Kerala tour packages](/kerala-tour-packages) include both styles, and we're
       { question: "Is the Taj Mahal open on Fridays?", answer: "No. On Fridays it opens only for prayers at the mosque inside the complex, not for sightseeing. Plan to be in Agra on another day." },
       { question: "What is the best time to do the Golden Triangle?", answer: "October to March. From late December into January, morning fog can delay trains and flights and hide the Taj at sunrise, so keep the plan flexible." },
     ],
-    title: "How many days do you need for the Golden Triangle?",
+    title: "Golden Triangle India itinerary: how many days?",
     excerpt:
       "Delhi, Agra and Jaipur can be done in three days, but should they be? A planner's honest answer, with the timings and closing days that catch people out.",
     photo: ["Taj Mahal", 0],
@@ -759,7 +759,7 @@ Our [Golden Triangle tour](/golden-triangle-tour) page has itineraries from thre
       { question: "Should I book the Gulmarg Gondola in advance?", answer: "Yes, especially around Christmas, New Year and weekends. Tickets are sold online on the official booking site and peak days sell out." },
       { question: "What is Chillai Kalan?", answer: "The coldest forty days of the Kashmiri winter, from 21 December to the end of January, when night temperatures in Srinagar regularly drop below freezing." },
     ],
-    title: "Kashmir in winter: a practical guide to Gulmarg and Pahalgam in the snow",
+    title: "Kashmir in winter: snow in Gulmarg and Pahalgam",
     excerpt:
       "December to February is when Kashmir turns white. What the cold is really like, how the Gulmarg Gondola works, and why we always add a spare day.",
     photo: ["Gulmarg", 0],
@@ -805,7 +805,7 @@ Our [Kashmir tour packages](/kashmir-tour-packages) run through the winter, with
       { question: "Is 7 days enough for Rajasthan?", answer: "Seven days covers Jaipur, Jodhpur and Udaipur at a comfortable pace. Add two or three days if you want Jaisalmer and a night in the desert." },
       { question: "Can non-Jains visit the Ranakpur temple?", answer: "Yes, from around midday. Leather items aren't allowed inside and modest dress is expected." },
     ],
-    title: "Rajasthan in winter: a relaxed 7-day route through Jaipur, Jodhpur and Udaipur",
+    title: "7-day Rajasthan itinerary for winter",
     excerpt:
       "November to February is Rajasthan's best season. A seven-day route that doesn't rush, the drive worth breaking at Ranakpur, and when to add Jaisalmer.",
     photo: ["Udaipur", 0],
@@ -857,7 +857,7 @@ Have a look at our [Rajasthan tour packages](/rajasthan-tour-packages) for longe
       { question: "Is registration compulsory for the Char Dham Yatra?", answer: "Yes. Every pilgrim must register with the Uttarakhand government before travelling, and registrations are checked on the route." },
       { question: "How long is the Kedarnath trek?", answer: "About 16 km uphill from Gaurikund. Most people take six to eight hours. Ponies, palkis and pithus are available, or you can fly by helicopter." },
     ],
-    title: "Planning the Char Dham Yatra for 2027: what to do this winter",
+    title: "Char Dham Yatra 2027 planning guide",
     excerpt:
       "The four temples are closed for winter, but the best yatra plans are made now. Opening dates, registration, the Kedarnath trek and helicopter tickets, explained.",
     photo: ["Kedarnath", 0],

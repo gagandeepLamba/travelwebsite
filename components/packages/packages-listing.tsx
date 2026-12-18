@@ -15,7 +15,7 @@ type Category = (typeof packageCategories)[number];
 const banner = placePhoto("Jaipur", 1);
 
 export const ALL_PACKAGES_DESCRIPTION =
-  "Browse India tours, international getaways, yoga retreats, luxury trains and honeymoon packages. All handpicked and fully customisable.";
+  "Compare India and international tour packages by price, duration and route. Review hotel stays, transfers and inclusions, then request a personalised quote.";
 
 /** The package grid shared by /packages and /packages/{category}. */
 export function PackagesListing({ category }: { category?: Category }) {

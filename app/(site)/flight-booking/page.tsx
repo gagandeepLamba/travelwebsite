@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo/metadata";
+import { QuickInquiryForm } from "@/components/forms/quick-inquiry-form";
 import Link from "next/link";
 import { BadgePercent, Clock3, MessageCircle, Phone, Users } from "lucide-react";
 import { Container } from "@/components/layout/container";
@@ -17,9 +18,8 @@ import { placePhoto } from "@/lib/data/package-images";
 const banner = placePhoto("Leh", 0);
 
 export const metadata: Metadata = withSocial({
-  title: "Flight Booking",
-  description:
-    "Share your route, dates and passenger details with our flight-booking team. We'll check available options and send you a quote, usually within three hours.",
+  title: "Domestic & International Flight Booking | Request a Quote",
+  description: "Request a one-way or return flight quote. Compare domestic and international fares, baggage allowances, connections and change fees for your dates.",
   alternates: { canonical: "/flight-booking" },
 });
 
@@ -57,20 +57,23 @@ export default function FlightBookingPage() {
       />
       <PageBanner
         eyebrow="Flight booking"
-        title="Flight booking with personal help"
+        title="Domestic & International Flight Booking"
         description="Tell us where and when you want to fly. We'll check available options and usually send a quote within three hours."
         image={banner.url}
         imageAlt={banner.alt}
       />
 
       <Container className="pt-12 sm:pt-16">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-muted-foreground">
-            Share your route, dates and passenger count. We&rsquo;ll compare available flights
-            and send a quote. Airline prices and seat availability can change until a booking
-            is confirmed.
-          </p>
-        </Reveal>
+        <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
+          <section className="space-y-5 leading-relaxed text-muted-foreground">
+            <h2 className="font-heading text-2xl font-semibold text-foreground">How to compare flight fares</h2>
+            <p>For a one-way ticket, leave the return date blank. For a multi-city trip, list the remaining stops and dates in the notes. Include the ages of children and infants so we can check the right fares.</p>
+            <p>Compare the total fare with checked baggage, seat selection and taxes. For connecting flights, check the layover, airport changes and whether you need to collect your bags between flights.</p>
+            <p>If your plans might change, ask about date changes, fare differences and refund rules. Prices and seats can change until ticketing.</p>
+            <Link className="font-semibold text-primary underline" href="/hotel-booking">Check hotel rates for your dates</Link>
+          </section>
+          <QuickInquiryForm service="flight" />
+        </div>
 
         <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
@@ -91,14 +94,14 @@ export default function FlightBookingPage() {
         <Reveal delay={0.1}>
           <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center">
             <h2 className="font-heading text-xl font-semibold text-foreground">
-              Need help comparing flight options?
+              Need help comparing flight options&rsquo;
             </h2>
             <p className="text-sm text-muted-foreground">
               Send your departure and arrival cities, travel dates and passenger count, and
               we&rsquo;ll take it from there.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Button size="lg" className="rounded-full" nativeButton={false} render={<Link href="/contact" />}>
+              <Button size="lg" className="rounded-full" nativeButton={false} render={<Link href="#enquiry" />}>
                 Get a fare quote
               </Button>
               <a

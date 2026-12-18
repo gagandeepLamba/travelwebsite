@@ -7,7 +7,7 @@ import { getAllCategories, getAllPosts } from "@/lib/journal";
 import { amarnathDates2027, charDhamDates2027 } from "@/lib/data/yatra-dates";
 
 // Bump when package or guide content is edited, so crawlers re-fetch.
-const CONTENT_UPDATED = new Date("2026-12-08");
+const CONTENT_UPDATED = new Date("2026-12-18");
 
 // Next.js writes image URLs into <image:loc> without XML-escaping them, so a
 // raw "&" (as in Unsplash query strings) makes the whole sitemap unparseable.
